@@ -2,25 +2,25 @@
 
 Course material for PLC programming with CODESYS V3.5 and IEC 61131-3 Structured Text (ST). The repository holds 20 short examples, one topic each, and 10 projects that grow from a single conveyor to a complete machine with state machines, reusable function blocks, alarms and an operator screen. Every project runs in the CODESYS simulation, so no controller is needed.
 
-> **Not a real machine.** This is course and training material. The machines, their I/O, timings and alarms are invented scenarios for teaching. None of them was commissioned or run on a real machine.
+> **Not A Real Machine.** This is course and training material. The machines, their I/O, timings and alarms are invented scenarios for teaching. None of them was commissioned or run on a real machine.
 
-> **Not a safety design.** Emergency stop buttons and interlocks in these projects only show how a program reacts to them. A real emergency stop belongs in a hardwired safety chain (safety relay or safety PLC). This code is not a safety design and does not replace a risk assessment.
+> **Not A Safety Design.** Emergency stop buttons and interlocks in these projects only show how a program reacts to them. A real emergency stop belongs in a hardwired safety chain (safety relay or safety PLC). This code is not a safety design and does not replace a risk assessment.
 
 ## Requirements
 
 - CODESYS V3.5 SP21 (the projects are saved with this version; open them with SP21 or newer)
 - No hardware: start the simulation with **Online > Simulation**, then log in and start the application
 
-> **Windows with Turkish regional format (tr-TR):** CODESYS 3.5.21.0 then reports C138 "No matching 'FB_Init' method found" for the visualization objects. Start CODESYS with the en-US culture, for example with a startup script (`--runscript`) that sets `CultureInfo.DefaultThreadCurrentCulture` to en-US, or set the Windows format to English.
+> **Windows With Turkish Regional Format (tr-TR):** CODESYS 3.5.21.0 then reports C138 "No matching 'FB_Init' method found" for the visualization objects. Start CODESYS with the en-US culture, for example with a startup script (`--runscript`) that sets `CultureInfo.DefaultThreadCurrentCulture` to en-US, or set the Windows format to English.
 
 ## Repository Layout
 
 ```
-examples/ex_NN_<topic>/       one language feature per project
-projects/project_NN_<name>/   complete machine programs
-    <name>.project            the CODESYS project (open this one)
-    st/                       the code as plain .st text, one file per object
-    xml/                      the same project as PLCopenXML
+examples/ex_NN_<topic>/       One Language Feature Per Project
+projects/project_NN_<name>/   Complete Machine Programs
+    <name>.project            The CODESYS Project (Open This One)
+    st/                       The Code as Plain .st Text, One File Per Object
+    xml/                      The Same Project as PLCopenXML
 ```
 
 `st/` and `xml/` are generated from the `.project` file and are meant for reading and reviewing changes on GitHub. Change code only in CODESYS; the text files are written again on every export.
@@ -29,41 +29,41 @@ projects/project_NN_<name>/   complete machine programs
 
 | No. | Topic |
 | --- | --- |
-| 01 | Button and motor |
+| 01 | Button and Motor |
 | 02 | Exclusive OR (XOR) |
-| 03 | On-delay timer (TON) |
-| 04 | Up counter (CTU) |
-| 05 | Set and reset |
-| 06 | Self-holding (sealing) circuit |
-| 07 | FOR loop |
-| 08 | Struct (DUT) and arrays |
+| 03 | On-Delay Timer (TON) |
+| 04 | Up Counter (CTU) |
+| 05 | Set and Reset |
+| 06 | Self-Holding (Sealing) Circuit |
+| 07 | FOR Loop |
+| 08 | Struct (DUT) and Arrays |
 | 09 | Visualization |
 | 10 | CASE OF |
 | 11 | WHILE DO |
 | 12 | Action |
 | 13 | Function |
-| 14 | Function block |
-| 15 | Edge detection (R_TRIG, F_TRIG) |
-| 16 | IF ELSIF counter |
-| 17 | Global variables |
-| 18 | Star-delta motor starter (ladder) |
-| 19 | Two-motor sequence control (ladder) |
+| 14 | Function Block |
+| 15 | Edge Detection (R_TRIG, F_TRIG) |
+| 16 | IF ELSIF Counter |
+| 17 | Global Variables |
+| 18 | Star-Delta Motor Starter (Ladder) |
+| 19 | Two-Motor Sequence Control (Ladder) |
 | 20 | Hysteresis |
 
 ## Projects
 
 | No. | Project | What It Shows |
 | --- | --- | --- |
-| 01 | Conveyor system | Three conveyors with product counters and a piston, in ST, ladder and CFC |
-| 02 | Car entry and exit control | Sensor sequence, edge detection and red / green lights |
-| 03 | Machine velocity | The same machine logic written four times: ST, ladder, FBD and CFC |
-| 04 | Simplified elevator | Floor buttons, elevator commands and a simulated elevator |
-| 05 | Processing and sorting machine (FSM) | One state machine for a whole machine, with hold and stop handling |
-| 06 | Processing and sorting machine (modular) | The machine split into station programs with a common station state |
-| 07 | Generic device | One function block for every two-position actuator, with feedback and fault detection |
-| 08 | Processing and sorting machine (generic) | Project 06 built on the generic device block |
-| 09 | Processing and sorting machine | Project 08 with signal monitoring, alarm handling and an alarm list |
-| 10 | Bottle filling and capping machine | Filling and capping stations as function blocks, line state machine, fault handling and an operator screen |
+| 01 | Conveyor System | Three Conveyors With Product Counters and A Piston, In ST, Ladder and CFC |
+| 02 | Car Entry and Exit Control | Sensor Sequence, Edge Detection and Red / Green Lights |
+| 03 | Machine Velocity | The Same Machine Logic Written Four Times: ST, Ladder, FBD and CFC |
+| 04 | Simplified Elevator | Floor Buttons, Elevator Commands and A Simulated Elevator |
+| 05 | Processing and Sorting Machine (FSM) | One State Machine for A Whole Machine, With Hold and Stop Handling |
+| 06 | Processing and Sorting Machine (Modular) | The Machine Split Into Station Programs With A Common Station State |
+| 07 | Generic Device | One Function Block for Every Two-Position Actuator, With Feedback and Fault Detection |
+| 08 | Processing and Sorting Machine (Generic) | Project 06 Built on the Generic Device Block |
+| 09 | Processing and Sorting Machine | Project 08 With Signal Monitoring, Alarm Handling and An Alarm List |
+| 10 | Bottle Filling and Capping Machine | Filling and Capping Stations as Function Blocks, Line State Machine, Fault Handling and An Operator Screen |
 
 Each machine project contains a `PRG_Simulation` program that moves the actuators and sets the sensors, so the logic can be tested in the CODESYS simulation without a machine.
 
@@ -71,12 +71,12 @@ Each machine project contains a `PRG_Simulation` program that moves the actuator
 
 All code follows one Structured Text standard:
 
-- A header box on every object (name, project, brief, version, date, author, copyright)
-- Prefixes for objects (`PRG_`, `FB_`, `FN_`, `ST_`, `EN_`, `GVL_`) and variables (`i_`, `o_`, `l_`, `g_`, `c_` scope; `x`, `i`, `r`, `t`, `e`, `st`, `fb` type)
-- English Title Case comments on every declaration
-- TAB indentation and TAB alignment, one parameter per line in calls
-- Enumerations with explicit values, arrays indexed by enumeration values
-- Every `CASE` has an `ELSE` that returns to a safe state
+- A Header Box on Every Object (Name, Project, Brief, Version, Date, Author, Copyright)
+- Prefixes for Objects (`PRG_`, `FB_`, `FN_`, `ST_`, `EN_`, `GVL_`) and Variables (`i_`, `o_`, `l_`, `g_`, `c_` Scope; `x`, `i`, `r`, `t`, `e`, `st`, `fb` Type)
+- English Title Case Comments on Every Declaration
+- TAB Indentation and TAB Alignment, One Parameter Per Line In Calls
+- Enumerations With Explicit Values, Arrays Indexed by Enumeration Values
+- Every `CASE` Has An `ELSE` That Returns to A Safe State
 
 ## License
 
