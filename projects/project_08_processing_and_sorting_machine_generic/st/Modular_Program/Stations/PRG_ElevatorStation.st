@@ -1,0 +1,190 @@
+(*******************************************************************************
+* Name		: PRG_ElevatorStation
+* Project	: Codesys Course Project 08
+* Brief		: Elevator Station Program
+* Version	: v1.0.0
+* Date		: 2026-12-05
+* Author	: Ridvan Kahraman
+* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+*******************************************************************************)
+
+/// Elevator Station Program
+
+PROGRAM PRG_ElevatorStation
+
+VAR
+	
+	// Station Sequence
+	uiState			: UINT;	// State
+	uiHoldState		: UINT;	// Hold State
+	xHoldRequest	: BOOL;	// Hold Request
+	
+END_VAR
+
+VAR_INPUT
+	
+	// Station Commands
+	i_xStart		: BOOL;	// Start
+	i_xStop			: BOOL;	// Stop
+	i_xHold			: BOOL;	// Hold
+	i_xEmergency	: BOOL;	// Emergency
+	
+END_VAR
+
+VAR_OUTPUT
+	
+	// Station Status
+	o_eStationState	: EN_StationState;	// Station State
+	
+END_VAR
+
+
+// --- Main Logic ---
+
+CASE (uiState) OF
+	
+	0:	// Disabled
+		
+		IF	i_xStart			AND
+			NOT i_xStop			AND
+			NOT i_xEmergency	AND
+			NOT i_xHold			THEN
+			
+			uiState := 10;
+			
+		END_IF
+		
+	10:	// Wait for Lever Left
+		
+		IF GVL_GenericDevices.g_fbLeverDevice.o_eDeviceState = EN_DeviceState.Disabled THEN
+			
+			GVL_GenericDevices.g_fbElevatorDevice.i_xEnableGenericDevice	:= TRUE;
+			uiState															:= 20;
+			
+		END_IF
+		
+	20:	// Move Elevator Down to Bottom Sensor
+		
+		GVL_GenericDevices.g_fbElevatorDevice.i_xDeviceCmd := FALSE;
+		IF GVL_GenericDevices.g_fbElevatorDevice.o_eDeviceState = EN_DeviceState.Disabled THEN
+			
+			uiState := 30;
+			
+		END_IF
+		
+	30:	// Wait for Product and Elevator Ready
+		
+		IF	GVL_Sensors.g_xProductOnElevator											AND
+			GVL_GenericDevices.g_fbLeverDevice.o_eDeviceState = EN_DeviceState.Disabled	AND
+			NOT GVL_Sensors.g_xProductOnDrillingStation									THEN
+			
+			uiState := 40;
+			
+		END_IF
+		
+	40:	// Move Elevator Up
+		
+		GVL_GenericDevices.g_fbElevatorDevice.i_xDeviceCmd := TRUE;
+		IF GVL_GenericDevices.g_fbElevatorDevice.o_eDeviceState = EN_DeviceState.Enabled THEN
+			
+			uiState := 50;
+			
+		END_IF
+		
+	50:	// Wait for Product to Be Unloaded Onto the Drilling Station
+		
+		IF NOT GVL_Sensors.g_xProductOnElevator THEN
+			
+			uiState := 10;
+			
+		END_IF
+		
+	500:	// Hold State
+		
+		IF NOT i_xHold THEN
+			
+			uiState		:= uiHoldState;
+			uiHoldState	:= 0;
+			
+		END_IF
+		
+	1000:	// Stopping State
+		
+		IF	GVL_GenericDevices.g_fbElevatorDevice.o_eDeviceState = EN_DeviceState.Disabled	OR
+			GVL_GenericDevices.g_fbElevatorDevice.o_eDeviceState = EN_DeviceState.Enabled	THEN
+			
+			uiState := 0;
+			
+		END_IF
+	
+ELSE
+	
+	uiState := 0;	// Unknown State: Back to 0
+	
+END_CASE
+
+
+
+// --- Emergency Management ---
+
+IF uiState <> UINT#0 AND i_xEmergency THEN
+	
+	uiState															:= 0;
+	GVL_GenericDevices.g_fbElevatorDevice.i_xEnableGenericDevice	:= FALSE;
+	
+END_IF
+
+
+
+// --- Stop Management ---
+
+IF	uiState <> UINT#0		AND
+	uiState <> UINT#1000	AND
+	i_xStop					THEN
+	
+	uiState := 1000;
+	
+END_IF
+
+
+
+// --- Hold Management ---
+
+IF	uiState <> UINT#0		AND
+	uiState <> UINT#500		AND
+	uiState <> UINT#1000	AND
+	i_xHold					THEN
+	
+	xHoldRequest := TRUE;
+	
+END_IF
+
+IF	uiState <> UINT#500	AND
+	uiState <> UINT#20	AND
+	uiState <> UINT#40	AND
+	xHoldRequest		THEN
+	
+	xHoldRequest	:= FALSE;
+	uiHoldState		:= uiState;
+	uiState			:= 500;
+	
+END_IF
+
+// Station State Management
+IF (uiState = UINT#0) THEN
+	
+	o_eStationState := EN_StationState.NotRunning;
+	
+ELSIF (uiState = UINT#500) THEN
+	
+	o_eStationState := EN_StationState.Holding;
+	
+ELSIF (uiState = UINT#1000) THEN
+	
+	o_eStationState := EN_StationState.Stopping;
+	
+ELSE
+	
+	o_eStationState := EN_StationState.Running;
+	
+END_IF

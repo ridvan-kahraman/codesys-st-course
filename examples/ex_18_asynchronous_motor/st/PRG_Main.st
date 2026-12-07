@@ -1,0 +1,28 @@
+(*******************************************************************************
+* Name		: PRG_Main
+* Project	: Codesys Course Example 18
+* Brief		: Star-Delta Motor Starter (Ladder)
+* Version	: v1.0.0
+* Date		: 2026-12-05
+* Author	: Ridvan Kahraman
+* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+*******************************************************************************)
+
+/// Star-Delta Motor Starter (Ladder)
+
+PROGRAM PRG_Main
+
+VAR
+	
+	// Start Button and Motor
+	xStart			: BOOL;				// Start Button
+	xStop			: BOOL;				// Stop Button
+	xMainContact	: BOOL;				// Main Contactor
+	xStarContact	: BOOL;				// Star Contactor
+	xDeltaContact	: BOOL;				// Delta Contactor
+	tonTimer1		: TON;				// Star to Delta Timer
+	tPresetTime		: TIME := T#10S;	// Star to Delta Time
+	tElapsedTime	: TIME;				// Elapsed Time
+	iMemory			: INT;				// Memory
+	
+END_VAR

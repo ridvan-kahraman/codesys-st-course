@@ -1,0 +1,2293 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5 SP21" creationDateTime="1970-01-01T00:00:00" />
+  <contentHeader name="project_10.project" modificationDateTime="1970-01-01T00:00:00">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous />
+  </types>
+  <instances>
+    <configurations>
+      <configuration name="Device">
+        <resource name="Application">
+          <task name="MainTask" interval="PT0.02S" priority="1">
+            <pouInstance name="PRG_Main" typeName="">
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </documentation>
+            </pouInstance>
+            <pouInstance name="PRG_Simulation" typeName="">
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </documentation>
+            </pouInstance>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/tasksettings" handleUnknown="implementation">
+                <TaskSettings KindOfTask="Cyclic" Interval="t#20ms" IntervalUnit="ms" WithinSPSTimeSlicing="true">
+                  <Watchdog Enabled="false" TimeUnit="ms" Sensitivity="1" />
+                </TaskSettings>
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>36c0c98f-5945-4bc8-8209-69368265c86d</ObjectId>
+              </data>
+            </addData>
+          </task>
+          <task name="VISU_TASK" interval="PT0.1S" priority="31">
+            <pouInstance name="VisuElems.Visu_Prg" typeName="">
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </documentation>
+            </pouInstance>
+            <pouInstance name="PRG_HmiLine" typeName="">
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </documentation>
+            </pouInstance>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/tasksettings" handleUnknown="implementation">
+                <TaskSettings KindOfTask="Cyclic" Interval="100" IntervalUnit="ms" WithinSPSTimeSlicing="true">
+                  <Watchdog Enabled="false" TimeUnit="ms" />
+                </TaskSettings>
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>4321ed5e-e543-4797-b3c9-b1e93036523f</ObjectId>
+              </data>
+            </addData>
+          </task>
+          <globalVars name="GVL_Buttons">
+            <variable name="g_xStart">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Button (NO)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xStop">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop Button (Pressed = TRUE)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xReset">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Fault Reset Button (NO)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xEmergencyOk">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Stop Circuit Closed (NC, TRUE = Safe)</xhtml>
+              </documentation>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                <Attributes>
+                  <Attribute Name="qualified_only" Value="" />
+                </Attributes>
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>57d7fa87-5395-4087-9227-a6f63c19b894</ObjectId>
+              </data>
+            </addData>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Operator Buttons of the Line</xhtml>
+            </documentation>
+          </globalVars>
+          <globalVars name="GVL_Actuators">
+            <variable name="g_xConveyorRun">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Conveyor Motor Run</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xFillStopper">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Fill Stopper Out (Holds the Bottle)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xNozzleLower">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Lower the Filling Nozzle (Spring Return Up)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xFillValve">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Fill Valve Open</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xCapStopper">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Cap Stopper Out (Holds the Bottle)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xCapperLower">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Lower the Capping Head (Spring Return Up)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xCapperTwist">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Capping Spindle Turns</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xLampRun">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Green Lamp: Line Running</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xLampFault">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Red Lamp: Line Fault (Blinks Until Reset)</xhtml>
+              </documentation>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                <Attributes>
+                  <Attribute Name="qualified_only" Value="" />
+                </Attributes>
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>6cb57eda-c5c1-48ba-840f-b015109330d3</ObjectId>
+              </data>
+            </addData>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Actuators and Lamps of the Filling and Capping Line</xhtml>
+            </documentation>
+          </globalVars>
+          <globalVars name="GVL_LineCfg" constant="true">
+            <variable name="c_tBottleSettle">
+              <type>
+                <TIME />
+              </type>
+              <initialValue>
+                <simpleValue value="TIME#300ms" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Bottle Settles Against the Stopper</xhtml>
+              </documentation>
+            </variable>
+            <variable name="c_tMoveTimeout">
+              <type>
+                <TIME />
+              </type>
+              <initialValue>
+                <simpleValue value="TIME#3s0ms" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Nozzle or Capping Head Travel Limit</xhtml>
+              </documentation>
+            </variable>
+            <variable name="c_tFillTimeout">
+              <type>
+                <TIME />
+              </type>
+              <initialValue>
+                <simpleValue value="TIME#10s0ms" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Longest Filling Time for One Bottle</xhtml>
+              </documentation>
+            </variable>
+            <variable name="c_tTwist">
+              <type>
+                <TIME />
+              </type>
+              <initialValue>
+                <simpleValue value="TIME#1s500ms" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Spindle Time to Screw One Cap on</xhtml>
+              </documentation>
+            </variable>
+            <variable name="c_tLeaveTimeout">
+              <type>
+                <TIME />
+              </type>
+              <initialValue>
+                <simpleValue value="TIME#3s0ms" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Bottle Must Leave the Station In This Time</xhtml>
+              </documentation>
+            </variable>
+            <variable name="c_uiMagazineSize">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="50" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Caps In A Full Magazine</xhtml>
+              </documentation>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                <Attributes>
+                  <Attribute Name="qualified_only" Value="" />
+                </Attributes>
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>73f87443-86e8-41d6-af43-3188b50bb820</ObjectId>
+              </data>
+            </addData>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Times and Limits of the Filling and Capping Line</xhtml>
+            </documentation>
+          </globalVars>
+          <globalVars name="GVL_Line">
+            <variable name="g_eMachineState">
+              <type>
+                <derived name="EN_MachineState" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine State (From PRG_Main)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xLineRunning">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine State Running (For the HMI)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xLineStopping">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine State Stopping (For the HMI)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xLineFault">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine State Fault (For the HMI)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_eFault">
+              <type>
+                <derived name="EN_LineFault" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> First Fault That Stopped the Line</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_eFillStep">
+              <type>
+                <derived name="EN_FillStep" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Filling Station Step (From FB_FillStation)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_eCapStep">
+              <type>
+                <derived name="EN_CapStep" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Capping Station Step (From FB_CapStation)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_udiBottlesFilled">
+              <type>
+                <UDINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Bottles Filled Since Power on</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_udiBottlesCapped">
+              <type>
+                <UDINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Bottles Capped Since Power on</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_rFillLevel">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Level In the Bottle at the Filler In % (From PRG_Simulation)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_uiCapsInMagazine">
+              <type>
+                <UINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Caps Left In the Magazine (From PRG_Simulation)</xhtml>
+              </documentation>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                <Attributes>
+                  <Attribute Name="qualified_only" Value="" />
+                </Attributes>
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>d705c5df-f2e4-4eb7-8bc8-697622c9b47e</ObjectId>
+              </data>
+            </addData>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Line State, Fault and Production Counters</xhtml>
+            </documentation>
+          </globalVars>
+          <globalVars name="GVL_Sensors">
+            <variable name="g_xBottleAtFill">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Bottle In Front of the Fill Stopper (Photo Eye)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xNozzleUp">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Filling Nozzle In Upper End Position</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xNozzleDown">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Filling Nozzle In Lower End Position</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xLevelHigh">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Bottle Full (Level Sensor on the Nozzle)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xBottleAtCap">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Bottle In Front of the Cap Stopper (Photo Eye)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xCapperUp">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Capping Head In Upper End Position</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xCapperDown">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Capping Head In Lower End Position</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xCapAvailable">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Cap Ready In the Capping Head (Magazine Not Empty)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xBottleAtExit">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Finished Bottle at the Line Exit (Photo Eye)</xhtml>
+              </documentation>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                <Attributes>
+                  <Attribute Name="qualified_only" Value="" />
+                </Attributes>
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>2677bd41-5fb6-4d91-873e-8c988d8dabc0</ObjectId>
+              </data>
+            </addData>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Sensors of the Filling and Capping Line</xhtml>
+            </documentation>
+          </globalVars>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="EN_MachineState">
+                <baseType>
+                  <enum>
+                    <values>
+                      <value name="Stopped" value="0" />
+                      <value name="Running" value="1" />
+                      <value name="Stopping" value="2" />
+                      <value name="Fault" value="3" />
+                    </values>
+                    <baseType>
+                      <USINT />
+                    </baseType>
+                  </enum>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/enumvaluedocumentation" handleUnknown="implementation">
+                    <EnumValueDocumentation>
+                      <EnumValue>
+                        <Name>Stopped</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Line Stopped, Ready to Start</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Running</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Line Running, Stations Work Bottles</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Stopping</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop Requested, Stations Finish Their Bottle</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Fault</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Fault or Emergency Stop, Reset Needed</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                    </EnumValueDocumentation>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                    <Attributes>
+                      <Attribute Name="qualified_only" Value="" />
+                      <Attribute Name="strict" Value="" />
+                    </Attributes>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>c5fee142-b1e3-46cf-b621-900eff4298b4</ObjectId>
+                  </data>
+                </addData>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine State of the Bottle Filling and Capping Line</xhtml>
+                </documentation>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="EN_LineFault">
+                <baseType>
+                  <enum>
+                    <values>
+                      <value name="NoFault" value="0" />
+                      <value name="EmergencyStop" value="1" />
+                      <value name="NozzleTimeout" value="2" />
+                      <value name="FillTimeout" value="3" />
+                      <value name="CapperTimeout" value="4" />
+                      <value name="NoCap" value="5" />
+                      <value name="BottleJam" value="6" />
+                    </values>
+                    <baseType>
+                      <USINT />
+                    </baseType>
+                  </enum>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/enumvaluedocumentation" handleUnknown="implementation">
+                    <EnumValueDocumentation>
+                      <EnumValue>
+                        <Name>NoFault</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> No Fault</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>EmergencyStop</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Stop Circuit Open</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>NozzleTimeout</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Filling Nozzle Did Not Reach Its End Position</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>FillTimeout</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Level High Not Reached In the Filling Time</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>CapperTimeout</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Capping Head Did Not Reach Its End Position</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>NoCap</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Cap Magazine Empty</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>BottleJam</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Bottle Did Not Leave the Station</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                    </EnumValueDocumentation>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                    <Attributes>
+                      <Attribute Name="qualified_only" Value="" />
+                      <Attribute Name="strict" Value="" />
+                    </Attributes>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>cbbae186-9cfa-4d19-a6fb-b8955675a6a5</ObjectId>
+                  </data>
+                </addData>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Fault Codes of the Filling and Capping Line</xhtml>
+                </documentation>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="EN_CapStep">
+                <baseType>
+                  <enum>
+                    <values>
+                      <value name="Idle" value="0" />
+                      <value name="WaitBottle" value="1" />
+                      <value name="LowerCapper" value="2" />
+                      <value name="Twist" value="3" />
+                      <value name="RaiseCapper" value="4" />
+                      <value name="Release" value="5" />
+                      <value name="Fault" value="6" />
+                    </values>
+                    <baseType>
+                      <USINT />
+                    </baseType>
+                  </enum>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/enumvaluedocumentation" handleUnknown="implementation">
+                    <EnumValueDocumentation>
+                      <EnumValue>
+                        <Name>Idle</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Station Off</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>WaitBottle</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stopper Out, Wait for A Filled Bottle</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>LowerCapper</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Lower the Capping Head With A Cap</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Twist</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Turn the Spindle to Screw the Cap on</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>RaiseCapper</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop the Spindle and Raise the Head</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Release</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Retract the Stopper, Let the Bottle Go</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Fault</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Station Fault, Reset Needed</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                    </EnumValueDocumentation>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                    <Attributes>
+                      <Attribute Name="qualified_only" Value="" />
+                      <Attribute Name="strict" Value="" />
+                    </Attributes>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>24216597-4558-4c60-b935-c39318efbf54</ObjectId>
+                  </data>
+                </addData>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Steps of the Capping Station Sequence</xhtml>
+                </documentation>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="EN_FillStep">
+                <baseType>
+                  <enum>
+                    <values>
+                      <value name="Idle" value="0" />
+                      <value name="WaitBottle" value="1" />
+                      <value name="LowerNozzle" value="2" />
+                      <value name="Fill" value="3" />
+                      <value name="RaiseNozzle" value="4" />
+                      <value name="Release" value="5" />
+                      <value name="Fault" value="6" />
+                    </values>
+                    <baseType>
+                      <USINT />
+                    </baseType>
+                  </enum>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/enumvaluedocumentation" handleUnknown="implementation">
+                    <EnumValueDocumentation>
+                      <EnumValue>
+                        <Name>Idle</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Station Off</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>WaitBottle</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stopper Out, Wait for A Bottle</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>LowerNozzle</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Lower the Filling Nozzle Into the Bottle</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Fill</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Fill Valve Open Until Level High</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>RaiseNozzle</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Close the Valve and Raise the Nozzle</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Release</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Retract the Stopper, Let the Bottle Go</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Fault</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Station Fault, Reset Needed</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                    </EnumValueDocumentation>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                    <Attributes>
+                      <Attribute Name="qualified_only" Value="" />
+                      <Attribute Name="strict" Value="" />
+                    </Attributes>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>d27ad7ce-4009-4e94-8156-d6a16d209f63</ObjectId>
+                  </data>
+                </addData>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Steps of the Filling Station Sequence</xhtml>
+                </documentation>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="PRG_HmiLine" pouType="program">
+                <interface>
+                  <localVars>
+                    <variable name="iMachine">
+                      <type>
+                        <INT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine State: 0 Stopped, 1 Fault, 2 Stopping, 3 Running</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="sV1">
+                      <type>
+                        <string length="80" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Bottles Filled as Text (GVL_Line.g_udiBottlesFilled)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="sV2">
+                      <type>
+                        <string length="80" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Bottles Capped as Text (GVL_Line.g_udiBottlesCapped)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rV3">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Fill Level Bar (GVL_Line.g_rFillLevel)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rV4">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Caps In Magazine on the Capper Tile (GVL_Line.g_uiCapsInMagazine)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rV5">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Fill Level on the Filler Tile (GVL_Line.g_rFillLevel)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="iP6">
+                      <type>
+                        <INT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Fill Level Scale Pointer In Degrees (0..270)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rV7">
+                      <type>
+                        <REAL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Caps In Magazine Card (GVL_Line.g_uiCapsInMagazine)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="iP8">
+                      <type>
+                        <INT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Caps In Magazine Scale Pointer In Degrees (0..270)</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Values for the Line Screen (Generated by the HMI Export)</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Machine State ---
+
+IF GVL_Line.g_xLineFault THEN
+	
+	iMachine := INT#1;
+	
+ELSIF GVL_Line.g_xLineStopping THEN
+	
+	iMachine := INT#2;
+	
+ELSIF GVL_Line.g_xLineRunning THEN
+	
+	iMachine := INT#3;
+	
+ELSE
+	
+	iMachine := INT#0;
+	
+END_IF
+
+
+
+// --- Values ---
+
+sV1	:= TO_STRING(GVL_Line.g_udiBottlesFilled);
+sV2	:= TO_STRING(GVL_Line.g_udiBottlesCapped);
+rV3	:= ANY_TO_REAL(GVL_Line.g_rFillLevel);
+rV4	:= ANY_TO_REAL(GVL_Line.g_uiCapsInMagazine);
+rV5	:= ANY_TO_REAL(GVL_Line.g_rFillLevel);
+rV7	:= ANY_TO_REAL(GVL_Line.g_uiCapsInMagazine);
+
+
+
+// --- Scale Pointers ---
+
+iP6	:= REAL_TO_INT(LIMIT(REAL#0.0, ANY_TO_REAL(GVL_Line.g_rFillLevel) / REAL#100.0, REAL#1.0) * REAL#270.0);
+iP8	:= REAL_TO_INT(LIMIT(REAL#0.0, ANY_TO_REAL(GVL_Line.g_uiCapsInMagazine) / REAL#50.0, REAL#1.0) * REAL#270.0);
+
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>5f39be28-8531-4c4b-86dd-b2a37673140d</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="PRG_Simulation" pouType="program">
+                <interface>
+                  <localVars>
+                    <variable name="tonFeed">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Next Empty Bottle Reaches the Fill Stopper</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="tonToCap">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Filled Bottle Travels to the Cap Stopper</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="tonToExit">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Capped Bottle Travels to the Line Exit</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="tonExit">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Bottle Leaves the Exit Photo Eye</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="tonNozzle">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Nozzle Travel Time</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="tonCapper">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Capping Head Travel Time</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xBottleToCap">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> A Filled Bottle Is Between Filler and Capper</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xBottleToExit">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> A Capped Bottle Is Between Capper and Exit</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xCapTaken">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Cap of This Bottle Taken From the Magazine</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rtReset">
+                      <type>
+                        <derived name="R_TRIG" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reset Button Edge (Refills the Magazine)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xInit">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> First Cycle Done</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <localVars constant="true">
+                    <variable name="c_rFillRate">
+                      <type>
+                        <REAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="1.5" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Level Rise Per Cycle In % (MainTask Cycle)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="c_tTravel">
+                      <type>
+                        <TIME />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TIME#1s500ms" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Conveyor Time Between Two Positions</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="c_tStroke">
+                      <type>
+                        <TIME />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TIME#600ms" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Nozzle and Capping Head Stroke Time</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Plant Model: Bottles on the Conveyor, Nozzle, Level and Capper</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Start Values ---
+
+IF NOT xInit THEN
+	
+	GVL_Line.g_uiCapsInMagazine	:= GVL_LineCfg.c_uiMagazineSize;
+	xInit						:= TRUE;
+	
+END_IF
+
+rtReset(
+	CLK	:= GVL_Buttons.g_xReset);
+
+IF rtReset.Q THEN
+	
+	GVL_Line.g_uiCapsInMagazine := GVL_LineCfg.c_uiMagazineSize;
+	
+END_IF
+
+
+
+// --- Conveyor and Bottles ---
+
+// Empty Bottles Arrive One After Another While the Conveyor Runs
+tonFeed(
+	IN	:= GVL_Actuators.g_xConveyorRun AND NOT GVL_Sensors.g_xBottleAtFill,
+	PT	:= c_tTravel);
+
+IF tonFeed.Q THEN
+	
+	GVL_Sensors.g_xBottleAtFill	:= TRUE;
+	GVL_Line.g_rFillLevel		:= REAL#0.0;
+	
+END_IF
+
+// Fill Stopper Retracted: the Bottle Moves on to the Capper
+IF	GVL_Sensors.g_xBottleAtFill			AND
+	GVL_Actuators.g_xConveyorRun		AND
+	NOT GVL_Actuators.g_xFillStopper	THEN
+	
+	GVL_Sensors.g_xBottleAtFill	:= FALSE;
+	xBottleToCap				:= TRUE;
+	
+END_IF
+
+tonToCap(
+	IN	:=	xBottleToCap					AND
+			GVL_Actuators.g_xConveyorRun	AND
+			NOT GVL_Sensors.g_xBottleAtCap,
+	PT	:= c_tTravel);
+
+IF tonToCap.Q THEN
+	
+	xBottleToCap				:= FALSE;
+	GVL_Sensors.g_xBottleAtCap	:= TRUE;
+	xCapTaken					:= FALSE;
+	
+END_IF
+
+// Cap Stopper Retracted: the Bottle Moves on to the Exit
+IF	GVL_Sensors.g_xBottleAtCap		AND
+	GVL_Actuators.g_xConveyorRun	AND
+	NOT GVL_Actuators.g_xCapStopper	THEN
+	
+	GVL_Sensors.g_xBottleAtCap	:= FALSE;
+	xBottleToExit				:= TRUE;
+	
+END_IF
+
+tonToExit(
+	IN	:= xBottleToExit AND GVL_Actuators.g_xConveyorRun,
+	PT	:= c_tTravel);
+
+IF tonToExit.Q THEN
+	
+	xBottleToExit				:= FALSE;
+	GVL_Sensors.g_xBottleAtExit	:= TRUE;
+	
+END_IF
+
+tonExit(
+	IN	:= GVL_Sensors.g_xBottleAtExit,
+	PT	:= T#500MS);
+
+IF tonExit.Q THEN
+	
+	GVL_Sensors.g_xBottleAtExit := FALSE;
+	
+END_IF
+
+
+
+// --- Filling Nozzle and Level ---
+
+tonNozzle(
+	IN	:= GVL_Actuators.g_xNozzleLower XOR GVL_Sensors.g_xNozzleDown,
+	PT	:= c_tStroke);
+
+IF tonNozzle.Q THEN
+	
+	GVL_Sensors.g_xNozzleDown := GVL_Actuators.g_xNozzleLower;
+	
+END_IF
+GVL_Sensors.g_xNozzleUp := NOT GVL_Sensors.g_xNozzleDown AND NOT GVL_Actuators.g_xNozzleLower;
+
+IF GVL_Actuators.g_xFillValve AND GVL_Sensors.g_xBottleAtFill THEN
+	
+	GVL_Line.g_rFillLevel := MIN(GVL_Line.g_rFillLevel + c_rFillRate, REAL#100.0);
+	
+END_IF
+GVL_Sensors.g_xLevelHigh := GVL_Sensors.g_xBottleAtFill AND GVL_Line.g_rFillLevel &gt;= REAL#100.0;
+
+
+
+// --- Capping Head and Magazine ---
+
+tonCapper(
+	IN	:= GVL_Actuators.g_xCapperLower XOR GVL_Sensors.g_xCapperDown,
+	PT	:= c_tStroke);
+
+IF tonCapper.Q THEN
+	
+	GVL_Sensors.g_xCapperDown := GVL_Actuators.g_xCapperLower;
+	
+END_IF
+GVL_Sensors.g_xCapperUp := NOT GVL_Sensors.g_xCapperDown AND NOT GVL_Actuators.g_xCapperLower;
+
+// One Cap Leaves the Magazine When the Spindle Starts on A Bottle
+IF	GVL_Actuators.g_xCapperTwist			AND
+	NOT xCapTaken							AND
+	GVL_Line.g_uiCapsInMagazine &gt; UINT#0	THEN
+	
+	GVL_Line.g_uiCapsInMagazine	:= GVL_Line.g_uiCapsInMagazine - UINT#1;
+	xCapTaken					:= TRUE;
+	
+END_IF
+GVL_Sensors.g_xCapAvailable := GVL_Line.g_uiCapsInMagazine &gt; UINT#0;</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>b1029b15-63e7-455e-97f1-47d6b14c72fb</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="FB_FillStation" pouType="functionBlock">
+                <interface>
+                  <inputVars>
+                    <variable name="i_xEnable">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Take New Bottles (Line Running)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xSafe">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Stop Circuit Closed</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xReset">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Fault Reset (Rising Edge)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xBottle">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Bottle at the Stopper (Photo Eye)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xNozzleUp">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Nozzle In Upper End Position</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xNozzleDown">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Nozzle In Lower End Position</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xLevelHigh">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Bottle Full</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xConveyorRun">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Conveyor Runs (A Released Bottle Can Leave)</xhtml>
+                      </documentation>
+                    </variable>
+                  </inputVars>
+                  <outputVars>
+                    <variable name="o_xStopper">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stopper Out</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_xNozzleLower">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Lower the Nozzle</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_xValve">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Fill Valve Open</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_xIdle">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> No Bottle In Work</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_xFault">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Station Fault</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_eFault">
+                      <type>
+                        <derived name="EN_LineFault" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Fault Code</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_eStep">
+                      <type>
+                        <derived name="EN_FillStep" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Active Step</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_udiFilled">
+                      <type>
+                        <UDINT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Bottles Filled</xhtml>
+                      </documentation>
+                    </variable>
+                  </outputVars>
+                  <localVars>
+                    <variable name="l_eStep">
+                      <type>
+                        <derived name="EN_FillStep" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Active Step</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_tonSettle">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Bottle Settle Time Against the Stopper</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_tonStep">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Step Watchdog</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_rtReset">
+                      <type>
+                        <derived name="R_TRIG" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reset Edge</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_eLastStep">
+                      <type>
+                        <derived name="EN_FillStep" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Step In the Last Cycle (Restarts the Watchdog)</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Filling Station Sequence: Stop, Fill to Level, Release</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Inputs ---
+
+l_rtReset(
+	CLK	:= i_xReset);
+
+// Watchdog Restarts on Every Step Change
+l_tonStep(
+	IN	:= l_eStep = l_eLastStep,
+	PT	:= T#1H);
+
+l_eLastStep := l_eStep;
+
+
+
+// --- Emergency Stop ---
+
+IF NOT i_xSafe AND l_eStep &lt;&gt; EN_FillStep.Idle THEN
+	
+	l_eStep		:= EN_FillStep.Fault;
+	o_eFault	:= EN_LineFault.EmergencyStop;
+	
+END_IF
+
+
+
+// --- Sequence ---
+
+CASE l_eStep OF
+	
+	EN_FillStep.Idle:
+		
+		IF i_xEnable AND i_xSafe THEN
+			
+			l_eStep := EN_FillStep.WaitBottle;
+			
+		END_IF
+		
+	EN_FillStep.WaitBottle:
+		
+		l_tonSettle(
+			IN	:= i_xBottle,
+			PT	:= GVL_LineCfg.c_tBottleSettle);
+		
+		IF NOT i_xEnable THEN
+			
+			l_eStep := EN_FillStep.Idle;
+			
+		ELSIF l_tonSettle.Q THEN
+			
+			l_tonSettle(
+				IN	:= FALSE);
+			
+			l_eStep := EN_FillStep.LowerNozzle;
+			
+		END_IF
+		
+	EN_FillStep.LowerNozzle:
+		
+		IF i_xNozzleDown THEN
+			
+			l_eStep := EN_FillStep.Fill;
+			
+		ELSIF l_tonStep.ET &gt;= GVL_LineCfg.c_tMoveTimeout THEN
+			
+			o_eFault	:= EN_LineFault.NozzleTimeout;
+			l_eStep		:= EN_FillStep.Fault;
+			
+		END_IF
+		
+	EN_FillStep.Fill:
+		
+		IF i_xLevelHigh THEN
+			
+			l_eStep := EN_FillStep.RaiseNozzle;
+			
+		ELSIF l_tonStep.ET &gt;= GVL_LineCfg.c_tFillTimeout THEN
+			
+			o_eFault	:= EN_LineFault.FillTimeout;
+			l_eStep		:= EN_FillStep.Fault;
+			
+		END_IF
+		
+	EN_FillStep.RaiseNozzle:
+		
+		IF i_xNozzleUp THEN
+			
+			l_eStep := EN_FillStep.Release;
+			
+		ELSIF l_tonStep.ET &gt;= GVL_LineCfg.c_tMoveTimeout THEN
+			
+			o_eFault	:= EN_LineFault.NozzleTimeout;
+			l_eStep		:= EN_FillStep.Fault;
+			
+		END_IF
+		
+	EN_FillStep.Release:
+		
+		IF NOT i_xBottle THEN
+			
+			o_udiFilled	:= o_udiFilled + UDINT#1;
+			l_eStep		:= EN_FillStep.WaitBottle;
+			
+		ELSIF NOT i_xConveyorRun THEN
+			
+			// Conveyor Stands: The Bottle Cannot Leave, the Watchdog Waits
+			l_tonStep(
+				IN	:= FALSE);
+			
+		ELSIF l_tonStep.ET &gt;= GVL_LineCfg.c_tLeaveTimeout THEN
+			
+			o_eFault	:= EN_LineFault.BottleJam;
+			l_eStep		:= EN_FillStep.Fault;
+			
+		END_IF
+		
+	EN_FillStep.Fault:
+		
+		IF l_rtReset.Q AND i_xSafe THEN
+			
+			o_eFault	:= EN_LineFault.NoFault;
+			l_eStep		:= EN_FillStep.Idle;
+			
+		END_IF
+	
+ELSE
+	
+	l_eStep := EN_FillStep.Fault;
+	
+END_CASE
+
+
+
+// --- Outputs ---
+
+o_xStopper		:= l_eStep &lt;&gt; EN_FillStep.Release;	// Stopper Out Except to Let A Bottle Go
+o_xNozzleLower	:= l_eStep = EN_FillStep.LowerNozzle OR l_eStep = EN_FillStep.Fill;
+o_xValve		:=
+	l_eStep = EN_FillStep.Fill	AND
+	i_xNozzleDown				AND
+	i_xSafe;
+o_xIdle			:=
+	l_eStep = EN_FillStep.Idle			OR
+	l_eStep = EN_FillStep.WaitBottle	OR
+	l_eStep = EN_FillStep.Fault;
+o_xFault		:= l_eStep = EN_FillStep.Fault;
+o_eStep			:= l_eStep;</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>770fa680-a511-46f7-9205-8d2d061f8b86</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="FB_CapStation" pouType="functionBlock">
+                <interface>
+                  <inputVars>
+                    <variable name="i_xEnable">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Take New Bottles (Line Running)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xSafe">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Stop Circuit Closed</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xReset">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Fault Reset (Rising Edge)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xBottle">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Bottle at the Stopper (Photo Eye)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xCapperUp">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Capping Head In Upper End Position</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xCapperDown">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Capping Head In Lower End Position</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xCapAvailable">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Cap Ready In the Capping Head</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xConveyorRun">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Conveyor Runs (A Released Bottle Can Leave)</xhtml>
+                      </documentation>
+                    </variable>
+                  </inputVars>
+                  <outputVars>
+                    <variable name="o_xStopper">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stopper Out</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_xCapperLower">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Lower the Capping Head</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_xTwist">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Capping Spindle Turns</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_xIdle">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> No Bottle In Work</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_xFault">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Station Fault</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_eFault">
+                      <type>
+                        <derived name="EN_LineFault" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Fault Code</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_eStep">
+                      <type>
+                        <derived name="EN_CapStep" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Active Step</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_udiCapped">
+                      <type>
+                        <UDINT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Bottles Capped</xhtml>
+                      </documentation>
+                    </variable>
+                  </outputVars>
+                  <localVars>
+                    <variable name="l_eStep">
+                      <type>
+                        <derived name="EN_CapStep" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Active Step</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_tonSettle">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Bottle Settle Time Against the Stopper</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_tonStep">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Step Watchdog</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_rtReset">
+                      <type>
+                        <derived name="R_TRIG" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reset Edge</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_eLastStep">
+                      <type>
+                        <derived name="EN_CapStep" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Step In the Last Cycle (Restarts the Watchdog)</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Capping Station Sequence: Stop, Screw the Cap on, Release</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Inputs ---
+
+l_rtReset(
+	CLK	:= i_xReset);
+
+// Watchdog Restarts on Every Step Change
+l_tonStep(
+	IN	:= l_eStep = l_eLastStep,
+	PT	:= T#1H);
+
+l_eLastStep := l_eStep;
+
+
+
+// --- Emergency Stop ---
+
+IF NOT i_xSafe AND l_eStep &lt;&gt; EN_CapStep.Idle THEN
+	
+	l_eStep		:= EN_CapStep.Fault;
+	o_eFault	:= EN_LineFault.EmergencyStop;
+	
+END_IF
+
+
+
+// --- Sequence ---
+
+CASE l_eStep OF
+	
+	EN_CapStep.Idle:
+		
+		IF i_xEnable AND i_xSafe THEN
+			
+			l_eStep := EN_CapStep.WaitBottle;
+			
+		END_IF
+		
+	EN_CapStep.WaitBottle:
+		
+		l_tonSettle(
+			IN	:= i_xBottle,
+			PT	:= GVL_LineCfg.c_tBottleSettle);
+		
+		IF NOT i_xEnable THEN
+			
+			l_eStep := EN_CapStep.Idle;
+			
+		ELSIF l_tonSettle.Q AND NOT i_xCapAvailable THEN
+			
+			o_eFault	:= EN_LineFault.NoCap;
+			l_eStep		:= EN_CapStep.Fault;
+			
+		ELSIF l_tonSettle.Q THEN
+			
+			l_tonSettle(
+				IN	:= FALSE);
+			
+			l_eStep := EN_CapStep.LowerCapper;
+			
+		END_IF
+		
+	EN_CapStep.LowerCapper:
+		
+		IF i_xCapperDown THEN
+			
+			l_eStep := EN_CapStep.Twist;
+			
+		ELSIF l_tonStep.ET &gt;= GVL_LineCfg.c_tMoveTimeout THEN
+			
+			o_eFault	:= EN_LineFault.CapperTimeout;
+			l_eStep		:= EN_CapStep.Fault;
+			
+		END_IF
+		
+	EN_CapStep.Twist:
+		
+		IF l_tonStep.ET &gt;= GVL_LineCfg.c_tTwist THEN
+			
+			l_eStep := EN_CapStep.RaiseCapper;
+			
+		END_IF
+		
+	EN_CapStep.RaiseCapper:
+		
+		IF i_xCapperUp THEN
+			
+			l_eStep := EN_CapStep.Release;
+			
+		ELSIF l_tonStep.ET &gt;= GVL_LineCfg.c_tMoveTimeout THEN
+			
+			o_eFault	:= EN_LineFault.CapperTimeout;
+			l_eStep		:= EN_CapStep.Fault;
+			
+		END_IF
+		
+	EN_CapStep.Release:
+		
+		IF NOT i_xBottle THEN
+			
+			o_udiCapped	:= o_udiCapped + UDINT#1;
+			l_eStep		:= EN_CapStep.WaitBottle;
+			
+		ELSIF NOT i_xConveyorRun THEN
+			
+			// Conveyor Stands: The Bottle Cannot Leave, the Watchdog Waits
+			l_tonStep(
+				IN	:= FALSE);
+			
+		ELSIF l_tonStep.ET &gt;= GVL_LineCfg.c_tLeaveTimeout THEN
+			
+			o_eFault	:= EN_LineFault.BottleJam;
+			l_eStep		:= EN_CapStep.Fault;
+			
+		END_IF
+		
+	EN_CapStep.Fault:
+		
+		IF l_rtReset.Q AND i_xSafe THEN
+			
+			o_eFault	:= EN_LineFault.NoFault;
+			l_eStep		:= EN_CapStep.Idle;
+			
+		END_IF
+	
+ELSE
+	
+	l_eStep := EN_CapStep.Fault;
+	
+END_CASE
+
+
+
+// --- Outputs ---
+
+o_xStopper		:= l_eStep &lt;&gt; EN_CapStep.Release;	// Stopper Out Except to Let A Bottle Go
+o_xCapperLower	:= l_eStep = EN_CapStep.LowerCapper OR l_eStep = EN_CapStep.Twist;
+o_xTwist		:=
+	l_eStep = EN_CapStep.Twist	AND
+	i_xCapperDown				AND
+	i_xSafe;
+o_xIdle			:=
+	l_eStep = EN_CapStep.Idle		OR
+	l_eStep = EN_CapStep.WaitBottle	OR
+	l_eStep = EN_CapStep.Fault;
+o_xFault		:= l_eStep = EN_CapStep.Fault;
+o_eStep			:= l_eStep;</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>0494e68b-f7bb-4e35-9113-51392a0e62d6</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="PRG_Main" pouType="program">
+                <interface>
+                  <localVars>
+                    <variable name="fbFill">
+                      <type>
+                        <derived name="FB_FillStation" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Filling Station Sequence</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="fbCap">
+                      <type>
+                        <derived name="FB_CapStation" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Capping Station Sequence</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="rtStart">
+                      <type>
+                        <derived name="R_TRIG" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Button Edge</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="fbBlink">
+                      <type>
+                        <derived name="BLINK" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Fault Lamp Blinker</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xStationsEnable">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stations May Take New Bottles</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xStationsIdle">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Both Stations Have No Bottle In Work</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xStationFault">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> One of the Stations Is In Fault</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xConveyorRun">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Conveyor May Run: Line Running Or Stopping</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Bottle Filling and Capping Line Control</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Inputs ---
+
+rtStart(
+	CLK	:= GVL_Buttons.g_xStart);
+
+
+
+// --- Machine State ---
+
+CASE GVL_Line.g_eMachineState OF
+	
+	EN_MachineState.Stopped:
+		
+		IF	rtStart.Q					AND
+			GVL_Buttons.g_xEmergencyOk	AND
+			NOT GVL_Buttons.g_xStop		THEN
+			
+			GVL_Line.g_eMachineState := EN_MachineState.Running;
+			
+		END_IF
+		
+	EN_MachineState.Running:
+		
+		IF GVL_Buttons.g_xStop THEN
+			
+			GVL_Line.g_eMachineState := EN_MachineState.Stopping;
+			
+		END_IF
+		
+	EN_MachineState.Stopping:
+		
+		IF xStationsIdle THEN
+			
+			GVL_Line.g_eMachineState := EN_MachineState.Stopped;
+			
+		END_IF
+		
+	EN_MachineState.Fault:
+		
+		// Reset Is Read as A Level: the Stations Clear Their Faults on the Edge First
+		IF	GVL_Buttons.g_xReset		AND
+			GVL_Buttons.g_xEmergencyOk	AND
+			NOT fbFill.o_xFault			AND
+			NOT fbCap.o_xFault			THEN
+			
+			GVL_Line.g_eFault			:= EN_LineFault.NoFault;
+			GVL_Line.g_eMachineState	:= EN_MachineState.Stopped;
+			
+		END_IF
+	
+ELSE
+	
+	GVL_Line.g_eMachineState := EN_MachineState.Fault;
+	
+END_CASE
+
+// Emergency Stop and Station Faults Win Over Every State
+xStationFault := fbFill.o_xFault OR fbCap.o_xFault;
+IF NOT GVL_Buttons.g_xEmergencyOk OR xStationFault THEN
+	
+	IF GVL_Line.g_eFault = EN_LineFault.NoFault THEN
+		
+		IF NOT GVL_Buttons.g_xEmergencyOk THEN
+			
+			GVL_Line.g_eFault := EN_LineFault.EmergencyStop;
+			
+		ELSIF fbFill.o_xFault THEN
+			
+			GVL_Line.g_eFault := fbFill.o_eFault;
+			
+		ELSE
+			
+			GVL_Line.g_eFault := fbCap.o_eFault;
+			
+		END_IF
+		
+	END_IF
+	GVL_Line.g_eMachineState := EN_MachineState.Fault;
+	
+END_IF
+
+
+
+// --- Stations ---
+
+xStationsEnable := GVL_Line.g_eMachineState = EN_MachineState.Running;
+
+// Conveyor Runs While Bottles Are Worked; It Stops on A Fault
+xConveyorRun := GVL_Line.g_eMachineState = EN_MachineState.Running OR GVL_Line.g_eMachineState = EN_MachineState.Stopping;
+
+fbFill(
+	i_xEnable		:= xStationsEnable,
+	i_xSafe			:= GVL_Buttons.g_xEmergencyOk,
+	i_xReset		:= GVL_Buttons.g_xReset,
+	i_xBottle		:= GVL_Sensors.g_xBottleAtFill,
+	i_xNozzleUp		:= GVL_Sensors.g_xNozzleUp,
+	i_xNozzleDown	:= GVL_Sensors.g_xNozzleDown,
+	i_xLevelHigh	:= GVL_Sensors.g_xLevelHigh,
+	i_xConveyorRun	:= xConveyorRun);
+
+fbCap(
+	i_xEnable		:= xStationsEnable,
+	i_xSafe			:= GVL_Buttons.g_xEmergencyOk,
+	i_xReset		:= GVL_Buttons.g_xReset,
+	i_xBottle		:= GVL_Sensors.g_xBottleAtCap,
+	i_xCapperUp		:= GVL_Sensors.g_xCapperUp,
+	i_xCapperDown	:= GVL_Sensors.g_xCapperDown,
+	i_xCapAvailable	:= GVL_Sensors.g_xCapAvailable,
+	i_xConveyorRun	:= xConveyorRun);
+
+xStationsIdle := fbFill.o_xIdle AND fbCap.o_xIdle;
+
+
+
+// --- Outputs ---
+
+GVL_Actuators.g_xConveyorRun	:= xConveyorRun;
+GVL_Actuators.g_xFillStopper	:= fbFill.o_xStopper;
+GVL_Actuators.g_xNozzleLower	:= fbFill.o_xNozzleLower;
+GVL_Actuators.g_xFillValve		:= fbFill.o_xValve;
+GVL_Actuators.g_xCapStopper		:= fbCap.o_xStopper;
+GVL_Actuators.g_xCapperLower	:= fbCap.o_xCapperLower;
+GVL_Actuators.g_xCapperTwist	:= fbCap.o_xTwist;
+
+fbBlink(
+	ENABLE		:= GVL_Line.g_eMachineState = EN_MachineState.Fault,
+	TIMELOW		:= T#500MS,
+	TIMEHIGH	:= T#500MS);
+
+GVL_Actuators.g_xLampRun	:= GVL_Line.g_eMachineState = EN_MachineState.Running;
+GVL_Actuators.g_xLampFault	:= fbBlink.OUT;
+
+// Status for the HMI
+GVL_Line.g_xLineRunning			:= GVL_Line.g_eMachineState = EN_MachineState.Running;
+GVL_Line.g_xLineStopping		:= GVL_Line.g_eMachineState = EN_MachineState.Stopping;
+GVL_Line.g_xLineFault			:= GVL_Line.g_eMachineState = EN_MachineState.Fault;
+GVL_Line.g_eFillStep			:= fbFill.o_eStep;
+GVL_Line.g_eCapStep				:= fbCap.o_eStep;
+GVL_Line.g_udiBottlesFilled		:= fbFill.o_udiFilled;
+GVL_Line.g_udiBottlesCapped		:= fbCap.o_udiCapped;</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>0e4c8f48-6f4b-43bf-b6c5-325e5f64f59d</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/libraries" handleUnknown="implementation">
+              <Libraries>
+                <Library Name="#BreakpointLogging" Namespace="BPLog" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="Breakpoint Logging Functions, * (3S - Smart Software Solutions GmbH)" />
+                <Library Name="#IoStandard" Namespace="IoStandard" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="true" DefaultResolution="IoStandard, 3.5.17.0 (System)" />
+                <Library Name="#3SLicense" Namespace="_3S_LICENSE" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="3SLicense, 0.0.0.0 (CODESYS)" ResolverGuid="97c3b452-d9fa-4ac2-9d0c-3d420aa6d95b" />
+                <Library Name="#CAA Device Diagnosis" Namespace="DED" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="CAA Device Diagnosis, 3.5.21.0 (CAA Technical Workgroup)" />
+                <Library Name="#Standard" Namespace="Standard" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="false" LinkAllContent="false" DefaultResolution="Standard, * (System)" />
+                <Library Name="#System_VisuElems" Namespace="VisuElems" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElems, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+                <Library Name="#System_VisuElemMeter" Namespace="VisuElemMeter" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemMeter, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+                <Library Name="#System_VisuElemsSpecialControls" Namespace="VisuElemsSpecialControls" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemsSpecialControls, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+                <Library Name="#System_VisuElemsWinControls" Namespace="VisuElemsWinControls" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemsWinControls, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+                <Library Name="#System_VisuElemTextEditor" Namespace="VisuElemTextEditor" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemTextEditor, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+                <Library Name="#System_VisuElemTrace" Namespace="VisuElemTrace" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemTrace, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+                <Library Name="#System_VisuNativeControl" Namespace="VisuNativeControl" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuNativeControl, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+                <Library Name="#System_VisuElemsAlarm" Namespace="VisuElemsAlarm" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemsAlarm, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+                <Library Name="#System_VisuElemCamDisplayer" Namespace="VisuElemCamDisplayer" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemCamDisplayer, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+                <Library Name="#System_VisuElem3DPath" Namespace="VisuElem3DPath" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElem3DPath, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+                <Library Name="#System_VisuElemsDateTime" Namespace="VisuElemsDateTime" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemsDateTime, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+                <Library Name="#System_VisuElemXYChart" Namespace="VisuElemXYChart" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemXYChart, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+                <Library Name="#System_VisuInputs" Namespace="VisuInputs" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuInputs, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+                <Library Name="#CAA Storage Imp" Namespace="STI" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="false" LinkAllContent="false" DefaultResolution="3S Storage, * (3S - Smart Software Solutions GmbH)" />
+                <Library Name="#Util" Namespace="Util" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="false" LinkAllContent="false" DefaultResolution="Util, * (System)" />
+                <Library Name="#System_VisuElemBase" Namespace="VisuElemBase" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="false" LinkAllContent="false" DefaultResolution="VisuElemBase, * (System)" />
+                <PlaceholderRedirections>
+                  <PlaceholderRedirection Placeholder="VisuSymbols" Redirection="VisuSymbols, 4.5.0.0 (System)" />
+                  <PlaceholderRedirection Placeholder="Standard" Redirection="Standard, 3.5.18.0 (System)" />
+                  <PlaceholderRedirection Placeholder="Standard64" Redirection="Standard64, 3.5.20.0 (System)" />
+                  <PlaceholderRedirection Placeholder="Util" Redirection="Util, 3.5.21.0 (System)" />
+                  <PlaceholderRedirection Placeholder="StringUtils" Redirection="StringUtils, 3.5.20.0 (System)" />
+                  <PlaceholderRedirection Placeholder="Collections" Redirection="Collections, 3.5.17.0 (System)" />
+                  <PlaceholderRedirection Placeholder="FloatingPointUtils" Redirection="FloatingPointUtils, 3.5.21.0 (System)" />
+                </PlaceholderRedirections>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>769d290f-25be-4017-9d81-7dc362fc093f</ObjectId>
+                  </data>
+                </addData>
+              </Libraries>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/buildproperties" handleUnknown="implementation">
+              <BuildProperties>
+                <CompilerDefines>VISU_USEPROPERTYINFO</CompilerDefines>
+              </BuildProperties>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+              <ObjectId>7befe8f3-3cdb-4b67-a833-47749f893fa1</ObjectId>
+            </data>
+          </addData>
+        </resource>
+        <addData>
+          <data name="Device" handleUnknown="discard">
+            <Device xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="">
+              <DeviceType>
+                <DeviceIdentification>
+                  <Type>4096</Type>
+                  <Id>0000 0004</Id>
+                  <Version>3.5.21.0</Version>
+                </DeviceIdentification>
+                <Connector moduleType="256" interface="Common.PCI" connectorId="0">
+                  <HostParameterSet />
+                </Connector>
+                <Connector moduleType="769" interface="SafetyInterface" connectorId="1">
+                  <HostParameterSet />
+                </Connector>
+                <DeviceParameterSet />
+              </DeviceType>
+            </Device>
+          </data>
+          <data name="configurations" handleUnknown="discard">
+            <configurations />
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>ba669940-5514-4046-aa6f-8e9ce32400b9</ObjectId>
+          </data>
+        </addData>
+      </configuration>
+    </configurations>
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/libraries" handleUnknown="implementation">
+      <Libraries>
+        <Library Name="#VisuSymbols" Namespace="VisuSymbols" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="false" LinkAllContent="false" DefaultResolution="VisuSymbols, 4.5.0.0 (System)" />
+        <Library Name="#System_VisuElems" Namespace="VisuElems" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElems, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+        <Library Name="#System_VisuElemMeter" Namespace="VisuElemMeter" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemMeter, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+        <Library Name="#System_VisuElemsSpecialControls" Namespace="VisuElemsSpecialControls" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemsSpecialControls, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+        <Library Name="#System_VisuElemsWinControls" Namespace="VisuElemsWinControls" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemsWinControls, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+        <Library Name="#System_VisuElemTextEditor" Namespace="VisuElemTextEditor" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemTextEditor, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+        <Library Name="#System_VisuElemTrace" Namespace="VisuElemTrace" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemTrace, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+        <Library Name="#System_VisuNativeControl" Namespace="VisuNativeControl" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuNativeControl, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+        <Library Name="#System_VisuElemsAlarm" Namespace="VisuElemsAlarm" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemsAlarm, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+        <Library Name="#System_VisuElemCamDisplayer" Namespace="VisuElemCamDisplayer" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemCamDisplayer, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+        <Library Name="#System_VisuElem3DPath" Namespace="VisuElem3DPath" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElem3DPath, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+        <Library Name="#System_VisuElemsDateTime" Namespace="VisuElemsDateTime" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemsDateTime, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+        <Library Name="#System_VisuElemXYChart" Namespace="VisuElemXYChart" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemXYChart, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+        <Library Name="#System_VisuInputs" Namespace="VisuInputs" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuInputs, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+        <PlaceholderRedirections>
+          <PlaceholderRedirection Placeholder="CmpTraceMgr" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="FloatingPointUtils" Redirection="FloatingPointUtils, 3.5.21.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysCpuHandling" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpDynamicText" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="Standard64" Redirection="Standard64, 3.5.20.0 (System)" />
+          <PlaceholderRedirection Placeholder="System_VisuElems" Redirection="VisuElems, 4.9.0.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpVisuHandler" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpIecTask" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="System_VisuElem3DPath" Redirection="VisuElem3DPath, 4.7.0.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysTimeCore" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysShm" Redirection="SysShm, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="System_VisuElemCamDisplayer" Redirection="VisuElemCamDisplayer, 4.7.0.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysTarget" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpTargetVisu" Redirection="CmpTargetVisu, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpSchedule" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpBinTagUtilIec" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpCrypto Implementation" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpBitmapPool" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpApp" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysSem" Redirection="SysSem, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysProcess" Redirection="SysProcess, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpUserMgr Implementation" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysTask" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="System_VisuElemsSpecialControls" Redirection="VisuElemsSpecialControls, 4.7.0.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysShm Implementation" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysSem Implementation" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="System_VisuElemsWinControls" Redirection="VisuElemsWinControls, 4.9.0.0 (System)" />
+          <PlaceholderRedirection Placeholder="System_VisuNativeControl" Redirection="VisuNativeControl, 4.9.0.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysFile" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="VisuSymbols" Redirection="VisuSymbols, 4.5.0.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysTimeRtc" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysTime" Redirection="SysTime, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysProcess Implementation" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CAA Storage Imp" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CAA Storage" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CAA MemBlockMan" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpSrv" Redirection="CmpSrv, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="System_VisuElemsAlarm" Redirection="VisuElemsAlarm, 4.9.0.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpLog" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="System_VisuInputs" Redirection="VisuInputs, 4.7.0.0 (System)" />
+          <PlaceholderRedirection Placeholder="Util" Redirection="Util, 3.5.21.0 (System)" />
+          <PlaceholderRedirection Placeholder="Component Manager" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpEventMgr" Redirection="CmpEventMgr, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="System_VisuElemsDateTime" Redirection="VisuElemsDateTime, 4.9.0.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpCodeMeter" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="StringUtils" Redirection="StringUtils, 3.5.20.0 (System)" />
+          <PlaceholderRedirection Placeholder="Rts Service Handler" Redirection="Rts Service Handler, 3.5.17.0 (3S - Smart Software Solutions GmbH)" />
+          <PlaceholderRedirection Placeholder="System_VisuElemMeter" Redirection="VisuElemMeter, 4.9.0.0 (System)" />
+          <PlaceholderRedirection Placeholder="Standard" Redirection="Standard, 3.5.18.0 (System)" />
+          <PlaceholderRedirection Placeholder="CAA FB Factory" Redirection="CAA FB Factory, 3.5.19.0 (CAA Technical Workgroup)" />
+          <PlaceholderRedirection Placeholder="System_VisuElemXYChart" Redirection="VisuElemXYChart, 4.8.0.0 (System)" />
+          <PlaceholderRedirection Placeholder="System_VisuElemTrace" Redirection="VisuElemTrace, 4.9.0.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpEventMgr Implementation" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CAA Types" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="Collections" Redirection="Collections, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="System_VisuElemTextEditor" Redirection="VisuElemTextEditor, 4.8.0.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysMem" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+        </PlaceholderRedirections>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>c26f8574-b685-4b04-9d97-e676b3254aad</ObjectId>
+          </data>
+        </addData>
+      </Libraries>
+    </data>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Object Name="Device" ObjectId="ba669940-5514-4046-aa6f-8e9ce32400b9">
+          <Object Name="Application" ObjectId="7befe8f3-3cdb-4b67-a833-47749f893fa1">
+            <Object Name="Library Manager" ObjectId="769d290f-25be-4017-9d81-7dc362fc093f" />
+            <Object Name="MainTask" ObjectId="36c0c98f-5945-4bc8-8209-69368265c86d" />
+            <Object Name="VISU_TASK" ObjectId="4321ed5e-e543-4797-b3c9-b1e93036523f" />
+            <Folder Name="Types">
+              <Object Name="EN_MachineState" ObjectId="c5fee142-b1e3-46cf-b621-900eff4298b4" />
+              <Object Name="EN_LineFault" ObjectId="cbbae186-9cfa-4d19-a6fb-b8955675a6a5" />
+              <Object Name="EN_CapStep" ObjectId="24216597-4558-4c60-b935-c39318efbf54" />
+              <Object Name="EN_FillStep" ObjectId="d27ad7ce-4009-4e94-8156-d6a16d209f63" />
+            </Folder>
+            <Folder Name="GVLs">
+              <Object Name="GVL_Buttons" ObjectId="57d7fa87-5395-4087-9227-a6f63c19b894" />
+              <Object Name="GVL_Actuators" ObjectId="6cb57eda-c5c1-48ba-840f-b015109330d3" />
+              <Object Name="GVL_LineCfg" ObjectId="73f87443-86e8-41d6-af43-3188b50bb820" />
+              <Object Name="GVL_Line" ObjectId="d705c5df-f2e4-4eb7-8bc8-697622c9b47e" />
+              <Object Name="GVL_Sensors" ObjectId="2677bd41-5fb6-4d91-873e-8c988d8dabc0" />
+            </Folder>
+            <Object Name="PRG_HmiLine" ObjectId="5f39be28-8531-4c4b-86dd-b2a37673140d" />
+            <Folder Name="Logic">
+              <Object Name="FB_FillStation" ObjectId="770fa680-a511-46f7-9205-8d2d061f8b86" />
+              <Object Name="FB_CapStation" ObjectId="0494e68b-f7bb-4e35-9113-51392a0e62d6" />
+              <Object Name="PRG_Main" ObjectId="0e4c8f48-6f4b-43bf-b6c5-325e5f64f59d" />
+            </Folder>
+            <Folder Name="Simulation">
+              <Object Name="PRG_Simulation" ObjectId="b1029b15-63e7-455e-97f1-47d6b14c72fb" />
+            </Folder>
+          </Object>
+        </Object>
+        <Object Name="Library Manager" ObjectId="c26f8574-b685-4b04-9d97-e676b3254aad" />
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>

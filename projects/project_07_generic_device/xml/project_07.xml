@@ -1,0 +1,3456 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5 SP21" creationDateTime="1970-01-01T00:00:00" />
+  <contentHeader name="project_07.project" modificationDateTime="1970-01-01T00:00:00">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous />
+  </types>
+  <instances>
+    <configurations>
+      <configuration name="Device">
+        <resource name="Application">
+          <task name="VISU_TASK" interval="PT0.1S" priority="31">
+            <pouInstance name="VisuElems.Visu_Prg" typeName="">
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </documentation>
+            </pouInstance>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/tasksettings" handleUnknown="implementation">
+                <TaskSettings KindOfTask="Cyclic" Interval="100" IntervalUnit="ms" WithinSPSTimeSlicing="true">
+                  <Watchdog Enabled="false" TimeUnit="ms" />
+                </TaskSettings>
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>0b328bb0-871e-4ca8-8305-8fc3b42ccc7d</ObjectId>
+              </data>
+            </addData>
+          </task>
+          <task name="MainTask" interval="PT0.02S" priority="1">
+            <pouInstance name="PRG_Main" typeName="">
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </documentation>
+            </pouInstance>
+            <pouInstance name="PRG_Simulation" typeName="">
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </documentation>
+            </pouInstance>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/tasksettings" handleUnknown="implementation">
+                <TaskSettings KindOfTask="Cyclic" Interval="t#20ms" IntervalUnit="ms" WithinSPSTimeSlicing="true">
+                  <Watchdog Enabled="false" TimeUnit="ms" Sensitivity="1" />
+                </TaskSettings>
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>6f167c6b-465b-4777-b20a-301b6c19109a</ObjectId>
+              </data>
+            </addData>
+          </task>
+          <globalVars name="GVL_Main">
+            <variable name="g_xPiston1Cmd">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston1 Cmd</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xPiston2Cmd">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston2 Cmd</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xPiston2PositiveLimit">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston2 Positive Limit</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xPiston3Cmd">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston3 Cmd</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xPiston3NegativeLimit">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston3 Negative Limit</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xPiston4Cmd">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston4 Cmd</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xPiston4NegativeLimit">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston4 Negative Limit</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xPiston4PositiveLimit">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston4 Positive Limit</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xPiston5CmdForward">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston5 Cmd Forward</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xPiston5CmdBackward">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston5 Cmd Backward</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xPiston5PositiveLimit">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston5 Positive Limit</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xPiston6CmdForward">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston6 Cmd Forward</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xPiston6CmdBackward">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston6 Cmd Backward</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xPiston6NegativeLimit">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston6 Negative Limit</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xPiston7CmdForward">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston7 Cmd Forward</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xPiston7CmdBackward">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston7 Cmd Backward</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xPiston7NegativeLimit">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston7 Negative Limit</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xPiston7PositiveLimit">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston7 Positive Limit</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xEnablePiston1">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Enable Piston1</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xEnablePiston2">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Enable Piston2</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xEnablePiston3">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Enable Piston3</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xEnablePiston4">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Enable Piston4</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xEnablePiston5">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Enable Piston5</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xEnablePiston6">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Enable Piston6</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xEnablePiston7">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Enable Piston7</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xPiston1DeviceCmd">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston1 Device Cmd</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xPiston2DeviceCmd">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston2 Device Cmd</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xPiston3DeviceCmd">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston3 Device Cmd</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xPiston4DeviceCmd">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston4 Device Cmd</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xPiston5DeviceCmd">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston5 Device Cmd</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xPiston6DeviceCmd">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston6 Device Cmd</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_xPiston7DeviceCmd">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston7 Device Cmd</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_iPiston1DeviceState">
+              <type>
+                <INT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston1 Device State</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_iPiston2DeviceState">
+              <type>
+                <INT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston2 Device State</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_iPiston3DeviceState">
+              <type>
+                <INT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston3 Device State</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_iPiston4DeviceState">
+              <type>
+                <INT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston4 Device State</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_iPiston5DeviceState">
+              <type>
+                <INT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston5 Device State</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_iPiston6DeviceState">
+              <type>
+                <INT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston6 Device State</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_iPiston7DeviceState">
+              <type>
+                <INT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston7 Device State</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_iPiston1DeviceFault">
+              <type>
+                <INT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston1 Device Fault</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_iPiston2DeviceFault">
+              <type>
+                <INT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston2 Device Fault</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_iPiston3DeviceFault">
+              <type>
+                <INT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston3 Device Fault</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_iPiston4DeviceFault">
+              <type>
+                <INT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston4 Device Fault</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_iPiston5DeviceFault">
+              <type>
+                <INT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston5 Device Fault</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_iPiston6DeviceFault">
+              <type>
+                <INT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston6 Device Fault</xhtml>
+              </documentation>
+            </variable>
+            <variable name="g_iPiston7DeviceFault">
+              <type>
+                <INT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston7 Device Fault</xhtml>
+              </documentation>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                <Attributes>
+                  <Attribute Name="qualified_only" Value="" />
+                </Attributes>
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>07f9f25b-c718-47d5-a541-3e170cb43a74</ObjectId>
+              </data>
+            </addData>
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml"> Main Global Variables</xhtml>
+            </documentation>
+          </globalVars>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="EN_DeviceFault">
+                <baseType>
+                  <enum>
+                    <values>
+                      <value name="NoFault" value="0" />
+                      <value name="EnableFeedbackFault" value="10" />
+                      <value name="DisableFeedbackFault" value="20" />
+                      <value name="ActuatorFault" value="30" />
+                      <value name="GenericFault" value="40" />
+                    </values>
+                  </enum>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/enumvaluedocumentation" handleUnknown="implementation">
+                    <EnumValueDocumentation>
+                      <EnumValue>
+                        <Name>NoFault</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> No Fault</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>EnableFeedbackFault</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Enable Feedback Fault</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>DisableFeedbackFault</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Disable Feedback Fault</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>ActuatorFault</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Actuator Fault</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>GenericFault</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Generic Fault</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                    </EnumValueDocumentation>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                    <Attributes>
+                      <Attribute Name="qualified_only" Value="" />
+                      <Attribute Name="strict" Value="" />
+                    </Attributes>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>6694329d-9185-4fbf-8c5b-ef5d4ada5e4d</ObjectId>
+                  </data>
+                </addData>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Device Fault Enumeration</xhtml>
+                </documentation>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="EN_DeviceState">
+                <baseType>
+                  <enum>
+                    <values>
+                      <value name="Off" value="0" />
+                      <value name="Disabled" value="10" />
+                      <value name="Enabling" value="20" />
+                      <value name="Enabled" value="30" />
+                      <value name="Disabling" value="40" />
+                    </values>
+                  </enum>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/enumvaluedocumentation" handleUnknown="implementation">
+                    <EnumValueDocumentation>
+                      <EnumValue>
+                        <Name>Off</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Off</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Disabled</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Disabled</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Enabling</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Enabling</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Enabled</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Enabled</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Disabling</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Disabling</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                    </EnumValueDocumentation>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                    <Attributes>
+                      <Attribute Name="qualified_only" Value="" />
+                      <Attribute Name="strict" Value="" />
+                    </Attributes>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>f14846d2-3be9-44cf-b184-de2c174d87b5</ObjectId>
+                  </data>
+                </addData>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Device State Enumeration</xhtml>
+                </documentation>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="EN_ActuationType">
+                <baseType>
+                  <enum>
+                    <values>
+                      <value name="NoActuation" value="0" />
+                      <value name="SingleActuation" value="10" />
+                      <value name="DoubleActuation" value="20" />
+                    </values>
+                  </enum>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/enumvaluedocumentation" handleUnknown="implementation">
+                    <EnumValueDocumentation>
+                      <EnumValue>
+                        <Name>NoActuation</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> No Actuation</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>SingleActuation</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Single Actuation</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>DoubleActuation</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Double Actuation</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                    </EnumValueDocumentation>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                    <Attributes>
+                      <Attribute Name="qualified_only" Value="" />
+                      <Attribute Name="strict" Value="" />
+                    </Attributes>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>8bdf9087-d824-4755-b36d-1183e65b1495</ObjectId>
+                  </data>
+                </addData>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Actuation Type Enumeration</xhtml>
+                </documentation>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="EN_FeedbackType">
+                <baseType>
+                  <enum>
+                    <values>
+                      <value name="NoFeedback" value="0" />
+                      <value name="SingleEnableFeedback" value="10" />
+                      <value name="SingleDisableFeedback" value="20" />
+                      <value name="DoubleFeedback" value="30" />
+                    </values>
+                  </enum>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/enumvaluedocumentation" handleUnknown="implementation">
+                    <EnumValueDocumentation>
+                      <EnumValue>
+                        <Name>NoFeedback</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> No Feedback</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>SingleEnableFeedback</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Single Enable Feedback</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>SingleDisableFeedback</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Single Disable Feedback</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>DoubleFeedback</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Double Feedback</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                    </EnumValueDocumentation>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                    <Attributes>
+                      <Attribute Name="qualified_only" Value="" />
+                      <Attribute Name="strict" Value="" />
+                    </Attributes>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>89bc894f-24c2-4c0f-8999-b9aaf2f04760</ObjectId>
+                  </data>
+                </addData>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Feedback Type Enumeration</xhtml>
+                </documentation>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="EN_Piston">
+                <baseType>
+                  <enum>
+                    <values>
+                      <value name="Piston1" value="1" />
+                      <value name="Piston2" value="2" />
+                      <value name="Piston3" value="3" />
+                      <value name="Piston4" value="4" />
+                      <value name="Piston5" value="5" />
+                      <value name="Piston6" value="6" />
+                      <value name="Piston7" value="7" />
+                    </values>
+                    <baseType>
+                      <USINT />
+                    </baseType>
+                  </enum>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/enumvaluedocumentation" handleUnknown="implementation">
+                    <EnumValueDocumentation>
+                      <EnumValue>
+                        <Name>Piston1</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 1</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Piston2</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 2</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Piston3</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 3</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Piston4</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 4</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Piston5</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 5</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Piston6</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 6</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                      <EnumValue>
+                        <Name>Piston7</Name>
+                        <Documentation>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 7</xhtml>
+                        </Documentation>
+                      </EnumValue>
+                    </EnumValueDocumentation>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                    <Attributes>
+                      <Attribute Name="qualified_only" Value="" />
+                      <Attribute Name="strict" Value="" />
+                    </Attributes>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>ea224375-bca1-4534-8b25-750998bd5a06</ObjectId>
+                  </data>
+                </addData>
+                <documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Simulated Pistons</xhtml>
+                </documentation>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="PRG_Simulation" pouType="program">
+                <interface>
+                  <localVars>
+                    <variable name="alrPistonPosition">
+                      <type>
+                        <array>
+                          <dimension lower="EN_Piston.Piston1" upper="EN_Piston.Piston7" />
+                          <baseType>
+                            <LREAL />
+                          </baseType>
+                        </array>
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston Position</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xPiston1CmdForceTRUE">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston1 Cmd Force TRUE</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xPiston1CmdForceFALSE">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston1 Cmd Force FALSE</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xPiston2CmdForceTRUE">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston2 Cmd Force TRUE</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xPiston2CmdForceFALSE">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston2 Cmd Force FALSE</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xPiston3CmdForceTRUE">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston3 Cmd Force TRUE</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xPiston3CmdForceFALSE">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston3 Cmd Force FALSE</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xPiston4CmdForceTRUE">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston4 Cmd Force TRUE</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xPiston4CmdForceFALSE">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston4 Cmd Force FALSE</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xPiston5CmdForwardForceTRUE">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston5 Cmd Forward Force TRUE</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xPiston5CmdForwardForceFALSE">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston5 Cmd Forward Force FALSE</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xPiston5CmdBackwardForceTRUE">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston5 Cmd Backward Force TRUE</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xPiston5CmdBackwardForceFALSE">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston5 Cmd Backward Force FALSE</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xPiston6CmdForwardForceTRUE">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston6 Cmd Forward Force TRUE</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xPiston6CmdForwardForceFALSE">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston6 Cmd Forward Force FALSE</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xPiston6CmdBackwardForceTRUE">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston6 Cmd Backward Force TRUE</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xPiston6CmdBackwardForceFALSE">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston6 Cmd Backward Force FALSE</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xPiston7CmdForwardForceTRUE">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston7 Cmd Forward Force TRUE</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xPiston7CmdForwardForceFALSE">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston7 Cmd Forward Force FALSE</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xPiston7CmdBackwardForceTRUE">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston7 Cmd Backward Force TRUE</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xPiston7CmdBackwardForceFALSE">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston7 Cmd Backward Force FALSE</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xPiston2PositiveLimitForceTRUE">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston2 Positive Limit Force TRUE</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xPiston2PositiveLimitForceFALSE">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston2 Positive Limit Force FALSE</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xPiston3NegativeLimitForceTRUE">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston3 Negative Limit Force TRUE</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xPiston3NegativeLimitForceFALSE">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston3 Negative Limit Force FALSE</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xPiston4PositiveLimitForceTRUE">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston4 Positive Limit Force TRUE</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xPiston4PositiveLimitForceFALSE">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston4 Positive Limit Force FALSE</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xPiston4NegativeLimitForceTRUE">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston4 Negative Limit Force TRUE</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xPiston4NegativeLimitForceFALSE">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston4 Negative Limit Force FALSE</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xPiston5PositiveLimitForceTRUE">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston5 Positive Limit Force TRUE</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xPiston5PositiveLimitForceFALSE">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston5 Positive Limit Force FALSE</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xPiston6NegativeLimitForceTRUE">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston6 Negative Limit Force TRUE</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xPiston6NegativeLimitForceFALSE">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston6 Negative Limit Force FALSE</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xPiston7PositiveLimitForceTRUE">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston7 Positive Limit Force TRUE</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xPiston7PositiveLimitForceFALSE">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston7 Positive Limit Force FALSE</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xPiston7NegativeLimitForceTRUE">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston7 Negative Limit Force TRUE</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xPiston7NegativeLimitForceFALSE">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston7 Negative Limit Force FALSE</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="sPiston1FaultString">
+                      <type>
+                        <string />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston1 Fault String</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="sPiston2FaultString">
+                      <type>
+                        <string />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston2 Fault String</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="sPiston3FaultString">
+                      <type>
+                        <string />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston3 Fault String</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="sPiston4FaultString">
+                      <type>
+                        <string />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston4 Fault String</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="sPiston5FaultString">
+                      <type>
+                        <string />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston5 Fault String</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="sPiston6FaultString">
+                      <type>
+                        <string />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston6 Fault String</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="sPiston7FaultString">
+                      <type>
+                        <string />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston7 Fault String</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="sPiston1StateString">
+                      <type>
+                        <string />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston1 State String</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="sPiston2StateString">
+                      <type>
+                        <string />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston2 State String</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="sPiston3StateString">
+                      <type>
+                        <string />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston3 State String</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="sPiston4StateString">
+                      <type>
+                        <string />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston4 State String</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="sPiston5StateString">
+                      <type>
+                        <string />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston5 State String</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="sPiston6StateString">
+                      <type>
+                        <string />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston6 State String</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="sPiston7StateString">
+                      <type>
+                        <string />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston7 State String</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <localVars constant="true">
+                    <variable name="c_lrPistonLowerLimit">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston Lower Limit</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="c_lrPistonUpperLimit">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="180" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston Upper Limit</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="c_lrPistonIncrement">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="2" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston Increment</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Simulation Program</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Main Logic ---
+
+IF xPiston1CmdForceTRUE THEN
+	
+	GVL_Main.g_xPiston1Cmd := TRUE;
+	
+ELSIF xPiston1CmdForceFALSE THEN
+	
+	GVL_Main.g_xPiston1Cmd := FALSE;
+	
+END_IF
+
+IF xPiston2CmdForceTRUE THEN
+	
+	GVL_Main.g_xPiston2Cmd := TRUE;
+	
+ELSIF xPiston2CmdForceFALSE THEN
+	
+	GVL_Main.g_xPiston2Cmd := FALSE;
+	
+END_IF
+
+IF xPiston3CmdForceTRUE THEN
+	
+	GVL_Main.g_xPiston3Cmd := TRUE;
+	
+ELSIF xPiston3CmdForceFALSE THEN
+	
+	GVL_Main.g_xPiston3Cmd := FALSE;
+	
+END_IF
+
+IF xPiston4CmdForceTRUE THEN
+	
+	GVL_Main.g_xPiston4Cmd := TRUE;
+	
+ELSIF xPiston4CmdForceFALSE THEN
+	
+	GVL_Main.g_xPiston4Cmd := FALSE;
+	
+END_IF
+
+IF xPiston5CmdForwardForceTRUE THEN
+	
+	GVL_Main.g_xPiston5CmdForward := TRUE;
+	
+ELSIF xPiston5CmdForwardForceFALSE THEN
+	
+	GVL_Main.g_xPiston5CmdForward := FALSE;
+	
+END_IF
+
+IF xPiston5CmdBackwardForceTRUE THEN
+	
+	GVL_Main.g_xPiston5CmdBackward := TRUE;
+	
+ELSIF xPiston5CmdBackwardForceFALSE THEN
+	
+	GVL_Main.g_xPiston5CmdBackward := FALSE;
+	
+END_IF
+
+IF xPiston6CmdForwardForceTRUE THEN
+	
+	GVL_Main.g_xPiston6CmdForward := TRUE;
+	
+ELSIF xPiston6CmdForwardForceFALSE THEN
+	
+	GVL_Main.g_xPiston6CmdForward := FALSE;
+	
+END_IF
+
+IF xPiston6CmdBackwardForceTRUE THEN
+	
+	GVL_Main.g_xPiston6CmdBackward := TRUE;
+	
+ELSIF xPiston6CmdBackwardForceFALSE THEN
+	
+	GVL_Main.g_xPiston6CmdBackward := FALSE;
+	
+END_IF
+
+IF xPiston7CmdForwardForceTRUE THEN
+	
+	GVL_Main.g_xPiston7CmdForward := TRUE;
+	
+ELSIF xPiston7CmdForwardForceFALSE THEN
+	
+	GVL_Main.g_xPiston7CmdForward := FALSE;
+	
+END_IF
+
+IF xPiston7CmdBackwardForceTRUE THEN
+	
+	GVL_Main.g_xPiston7CmdBackward := TRUE;
+	
+ELSIF xPiston7CmdBackwardForceFALSE THEN
+	
+	GVL_Main.g_xPiston7CmdBackward := FALSE;
+	
+END_IF
+
+
+
+// --- Piston 1 Actuation ---
+
+IF	GVL_Main.g_xPiston1Cmd											AND
+	alrPistonPosition[EN_Piston.Piston1] &lt;= c_lrPistonUpperLimit	THEN
+	
+	alrPistonPosition[EN_Piston.Piston1] := alrPistonPosition[EN_Piston.Piston1] + c_lrPistonIncrement;
+	
+ELSIF	NOT GVL_Main.g_xPiston1Cmd										AND
+		alrPistonPosition[EN_Piston.Piston1] &gt;= c_lrPistonLowerLimit	THEN
+	
+	alrPistonPosition[EN_Piston.Piston1] := alrPistonPosition[EN_Piston.Piston1] - c_lrPistonIncrement;
+	
+END_IF
+
+
+
+// --- Piston 2 Actuation ---
+
+IF	GVL_Main.g_xPiston2Cmd											AND
+	alrPistonPosition[EN_Piston.Piston2] &lt;= c_lrPistonUpperLimit	THEN
+	
+	alrPistonPosition[EN_Piston.Piston2] := alrPistonPosition[EN_Piston.Piston2] + c_lrPistonIncrement;
+	
+ELSIF	NOT GVL_Main.g_xPiston2Cmd										AND
+		alrPistonPosition[EN_Piston.Piston2] &gt;= c_lrPistonLowerLimit	THEN
+	
+	alrPistonPosition[EN_Piston.Piston2] := alrPistonPosition[EN_Piston.Piston2] - c_lrPistonIncrement;
+	
+END_IF
+
+
+
+// --- Piston 3 Actuation ---
+
+IF	GVL_Main.g_xPiston3Cmd											AND
+	alrPistonPosition[EN_Piston.Piston3] &lt;= c_lrPistonUpperLimit	THEN
+	
+	alrPistonPosition[EN_Piston.Piston3] := alrPistonPosition[EN_Piston.Piston3] + c_lrPistonIncrement;
+	
+ELSIF	NOT GVL_Main.g_xPiston3Cmd										AND
+		alrPistonPosition[EN_Piston.Piston3] &gt;= c_lrPistonLowerLimit	THEN
+	
+	alrPistonPosition[EN_Piston.Piston3] := alrPistonPosition[EN_Piston.Piston3] - c_lrPistonIncrement;
+	
+END_IF
+
+
+
+// --- Piston 4 Actuation ---
+
+IF	GVL_Main.g_xPiston4Cmd											AND
+	alrPistonPosition[EN_Piston.Piston4] &lt;= c_lrPistonUpperLimit	THEN
+	
+	alrPistonPosition[EN_Piston.Piston4] := alrPistonPosition[EN_Piston.Piston4] + c_lrPistonIncrement;
+	
+ELSIF	NOT GVL_Main.g_xPiston4Cmd										AND
+		alrPistonPosition[EN_Piston.Piston4] &gt;= c_lrPistonLowerLimit	THEN
+	
+	alrPistonPosition[EN_Piston.Piston4] := alrPistonPosition[EN_Piston.Piston4] - c_lrPistonIncrement;
+	
+END_IF
+
+
+
+// --- Piston 5 Actuation ---
+
+IF	GVL_Main.g_xPiston5CmdForward									AND
+	alrPistonPosition[EN_Piston.Piston5] &lt;= c_lrPistonUpperLimit	THEN
+	
+	alrPistonPosition[EN_Piston.Piston5] := alrPistonPosition[EN_Piston.Piston5] + c_lrPistonIncrement;
+	
+ELSIF	GVL_Main.g_xPiston5CmdBackward									AND
+		alrPistonPosition[EN_Piston.Piston5] &gt;= c_lrPistonLowerLimit	THEN
+	
+	alrPistonPosition[EN_Piston.Piston5] := alrPistonPosition[EN_Piston.Piston5] - c_lrPistonIncrement;
+	
+END_IF
+
+
+
+// --- Piston 6 Actuation ---
+
+IF	GVL_Main.g_xPiston6CmdForward									AND
+	alrPistonPosition[EN_Piston.Piston6] &lt;= c_lrPistonUpperLimit	THEN
+	
+	alrPistonPosition[EN_Piston.Piston6] := alrPistonPosition[EN_Piston.Piston6] + c_lrPistonIncrement;
+	
+ELSIF	GVL_Main.g_xPiston6CmdBackward									AND
+		alrPistonPosition[EN_Piston.Piston6] &gt;= c_lrPistonLowerLimit	THEN
+	
+	alrPistonPosition[EN_Piston.Piston6] := alrPistonPosition[EN_Piston.Piston6] - c_lrPistonIncrement;
+	
+END_IF
+
+
+
+// --- Piston 7 Actuation ---
+
+IF	GVL_Main.g_xPiston7CmdForward									AND
+	alrPistonPosition[EN_Piston.Piston7] &lt;= c_lrPistonUpperLimit	THEN
+	
+	alrPistonPosition[EN_Piston.Piston7] := alrPistonPosition[EN_Piston.Piston7] + c_lrPistonIncrement;
+	
+ELSIF	GVL_Main.g_xPiston7CmdBackward									AND
+		alrPistonPosition[EN_Piston.Piston7] &gt;= c_lrPistonLowerLimit	THEN
+	
+	alrPistonPosition[EN_Piston.Piston7] := alrPistonPosition[EN_Piston.Piston7] - c_lrPistonIncrement;
+	
+END_IF
+
+GVL_Main.g_xPiston2PositiveLimit	:= alrPistonPosition[EN_Piston.Piston2] &gt;= c_lrPistonUpperLimit;
+GVL_Main.g_xPiston3NegativeLimit	:= alrPistonPosition[EN_Piston.Piston3] &lt;= c_lrPistonLowerLimit;
+GVL_Main.g_xPiston4PositiveLimit	:= alrPistonPosition[EN_Piston.Piston4] &gt;= c_lrPistonUpperLimit;
+GVL_Main.g_xPiston4NegativeLimit	:= alrPistonPosition[EN_Piston.Piston4] &lt;= c_lrPistonLowerLimit;
+GVL_Main.g_xPiston5PositiveLimit	:= alrPistonPosition[EN_Piston.Piston5] &gt;= c_lrPistonUpperLimit;
+GVL_Main.g_xPiston6NegativeLimit	:= alrPistonPosition[EN_Piston.Piston6] &lt;= c_lrPistonLowerLimit;
+GVL_Main.g_xPiston7PositiveLimit	:= alrPistonPosition[EN_Piston.Piston7] &gt;= c_lrPistonUpperLimit;
+GVL_Main.g_xPiston7NegativeLimit	:= alrPistonPosition[EN_Piston.Piston7] &lt;= c_lrPistonLowerLimit;
+
+IF xPiston2PositiveLimitForceTRUE THEN
+	
+	GVL_Main.g_xPiston2PositiveLimit := TRUE;
+	
+ELSIF xPiston2PositiveLimitForceFALSE THEN
+	
+	GVL_Main.g_xPiston2PositiveLimit := FALSE;
+	
+END_IF
+
+IF xPiston3NegativeLimitForceTRUE THEN
+	
+	GVL_Main.g_xPiston3NegativeLimit := TRUE;
+	
+ELSIF xPiston3NegativeLimitForceFALSE THEN
+	
+	GVL_Main.g_xPiston3NegativeLimit := FALSE;
+	
+END_IF
+
+IF xPiston4PositiveLimitForceTRUE THEN
+	
+	GVL_Main.g_xPiston4PositiveLimit := TRUE;
+	
+ELSIF xPiston4PositiveLimitForceFALSE THEN
+	
+	GVL_Main.g_xPiston4PositiveLimit := FALSE;
+	
+END_IF
+
+IF xPiston4NegativeLimitForceTRUE THEN
+	
+	GVL_Main.g_xPiston4NegativeLimit := TRUE;
+	
+ELSIF xPiston4NegativeLimitForceFALSE THEN
+	
+	GVL_Main.g_xPiston4NegativeLimit := FALSE;
+	
+END_IF
+
+IF xPiston5PositiveLimitForceTRUE THEN
+	
+	GVL_Main.g_xPiston5PositiveLimit := TRUE;
+	
+ELSIF xPiston5PositiveLimitForceFALSE THEN
+	
+	GVL_Main.g_xPiston5PositiveLimit := FALSE;
+	
+END_IF
+
+IF xPiston6NegativeLimitForceTRUE THEN
+	
+	GVL_Main.g_xPiston6NegativeLimit := TRUE;
+	
+ELSIF xPiston6NegativeLimitForceFALSE THEN
+	
+	GVL_Main.g_xPiston6NegativeLimit := FALSE;
+	
+END_IF
+
+IF xPiston7PositiveLimitForceTRUE THEN
+	
+	GVL_Main.g_xPiston7PositiveLimit := TRUE;
+	
+ELSIF xPiston7PositiveLimitForceFALSE THEN
+	
+	GVL_Main.g_xPiston7PositiveLimit := FALSE;
+	
+END_IF
+
+IF xPiston7NegativeLimitForceTRUE THEN
+	
+	GVL_Main.g_xPiston7NegativeLimit := TRUE;
+	
+ELSIF xPiston7NegativeLimitForceFALSE THEN
+	
+	GVL_Main.g_xPiston7NegativeLimit := FALSE;
+	
+END_IF
+
+IF GVL_Main.g_iPiston1DeviceFault = INT#0 THEN
+	
+	sPiston1FaultString := '';
+	
+ELSIF GVL_Main.g_iPiston1DeviceFault = INT#10 THEN
+	
+	sPiston1FaultString := '';
+	
+ELSIF GVL_Main.g_iPiston1DeviceFault = INT#20 THEN
+	
+	sPiston1FaultString	:= '';
+	
+ELSIF GVL_Main.g_iPiston1DeviceFault = INT#30 THEN
+	
+	sPiston1FaultString	:= '';
+	
+ELSIF GVL_Main.g_iPiston1DeviceFault = INT#40 THEN
+	
+	sPiston1FaultString	:= '';
+	
+END_IF
+
+IF GVL_Main.g_iPiston2DeviceFault = INT#0 THEN
+	
+	sPiston2FaultString := '';
+	
+ELSIF GVL_Main.g_iPiston2DeviceFault = INT#10 THEN
+	
+	sPiston2FaultString := '';
+	
+ELSIF GVL_Main.g_iPiston2DeviceFault = INT#20 THEN
+	
+	sPiston2FaultString	:= '';
+	
+ELSIF GVL_Main.g_iPiston2DeviceFault = INT#30 THEN
+	
+	sPiston2FaultString	:= '';
+	
+ELSIF GVL_Main.g_iPiston2DeviceFault = INT#40 THEN
+	
+	sPiston2FaultString	:= '';
+	
+END_IF
+
+IF GVL_Main.g_iPiston3DeviceFault = INT#0 THEN
+	
+	sPiston3FaultString := '';
+	
+ELSIF GVL_Main.g_iPiston3DeviceFault = INT#10 THEN
+	
+	sPiston3FaultString := '';
+	
+ELSIF GVL_Main.g_iPiston3DeviceFault = INT#20 THEN
+	
+	sPiston3FaultString	:= '';
+	
+ELSIF GVL_Main.g_iPiston3DeviceFault = INT#30 THEN
+	
+	sPiston3FaultString	:= '';
+	
+ELSIF GVL_Main.g_iPiston3DeviceFault = INT#40 THEN
+	
+	sPiston3FaultString	:= '';
+	
+END_IF
+
+IF GVL_Main.g_iPiston4DeviceFault = INT#0 THEN
+	
+	sPiston4FaultString := '';
+	
+ELSIF GVL_Main.g_iPiston4DeviceFault = INT#10 THEN
+	
+	sPiston4FaultString := '';
+	
+ELSIF GVL_Main.g_iPiston4DeviceFault = INT#20 THEN
+	
+	sPiston4FaultString	:= '';
+	
+ELSIF GVL_Main.g_iPiston4DeviceFault = INT#30 THEN
+	
+	sPiston4FaultString	:= '';
+	
+ELSIF GVL_Main.g_iPiston4DeviceFault = INT#40 THEN
+	
+	sPiston4FaultString	:= '';
+	
+END_IF
+
+IF GVL_Main.g_iPiston5DeviceFault = INT#0 THEN
+	
+	sPiston5FaultString := '';
+	
+ELSIF GVL_Main.g_iPiston5DeviceFault = INT#10 THEN
+	
+	sPiston5FaultString := '';
+	
+ELSIF GVL_Main.g_iPiston5DeviceFault = INT#20 THEN
+	
+	sPiston5FaultString	:= '';
+	
+ELSIF GVL_Main.g_iPiston5DeviceFault = INT#30 THEN
+	
+	sPiston5FaultString	:= '';
+	
+ELSIF GVL_Main.g_iPiston5DeviceFault = INT#40 THEN
+	
+	sPiston5FaultString	:= '';
+	
+END_IF
+
+IF GVL_Main.g_iPiston6DeviceFault = INT#0 THEN
+	
+	sPiston6FaultString := '';
+	
+ELSIF GVL_Main.g_iPiston6DeviceFault = INT#10 THEN
+	
+	sPiston6FaultString := '';
+	
+ELSIF GVL_Main.g_iPiston6DeviceFault = INT#20 THEN
+	
+	sPiston6FaultString	:= '';
+	
+ELSIF GVL_Main.g_iPiston6DeviceFault = INT#30 THEN
+	
+	sPiston6FaultString	:= '';
+	
+ELSIF GVL_Main.g_iPiston6DeviceFault = INT#40 THEN
+	
+	sPiston6FaultString	:= '';
+	
+END_IF
+
+IF GVL_Main.g_iPiston7DeviceFault = INT#0 THEN
+	
+	sPiston7FaultString := '';
+	
+ELSIF GVL_Main.g_iPiston7DeviceFault = INT#10 THEN
+	
+	sPiston7FaultString := '';
+	
+ELSIF GVL_Main.g_iPiston7DeviceFault = INT#20 THEN
+	
+	sPiston7FaultString	:= '';
+	
+ELSIF GVL_Main.g_iPiston7DeviceFault = INT#30 THEN
+	
+	sPiston7FaultString	:= '';
+	
+ELSIF GVL_Main.g_iPiston7DeviceFault = INT#40 THEN
+	
+	sPiston7FaultString	:= '';
+	
+END_IF
+
+IF GVL_Main.g_iPiston1DeviceState = INT#0 THEN
+	
+	sPiston1StateString := '';
+	
+ELSIF GVL_Main.g_iPiston1DeviceState = INT#10 THEN
+	
+	sPiston1StateString := '';
+	
+ELSIF GVL_Main.g_iPiston1DeviceState = INT#20 THEN
+	
+	sPiston1StateString	:= '';
+	
+ELSIF GVL_Main.g_iPiston1DeviceState = INT#30 THEN
+	
+	sPiston1StateString	:= '';
+	
+ELSIF GVL_Main.g_iPiston1DeviceState = INT#40 THEN
+	
+	sPiston1StateString	:= '';
+	
+END_IF
+
+IF GVL_Main.g_iPiston1DeviceState = INT#0 THEN
+	
+	sPiston1StateString := '';
+	
+ELSIF GVL_Main.g_iPiston1DeviceState = INT#10 THEN
+	
+	sPiston1StateString := '';
+	
+ELSIF GVL_Main.g_iPiston1DeviceState = INT#20 THEN
+	
+	sPiston1StateString	:= '';
+	
+ELSIF GVL_Main.g_iPiston1DeviceState = INT#30 THEN
+	
+	sPiston1StateString	:= '';
+	
+ELSIF GVL_Main.g_iPiston1DeviceState = INT#40 THEN
+	
+	sPiston1StateString	:= '';
+	
+END_IF
+
+IF GVL_Main.g_iPiston2DeviceState = INT#0 THEN
+	
+	sPiston2StateString := '';
+	
+ELSIF GVL_Main.g_iPiston2DeviceState = INT#10 THEN
+	
+	sPiston2StateString := '';
+	
+ELSIF GVL_Main.g_iPiston2DeviceState = INT#20 THEN
+	
+	sPiston2StateString	:= '';
+	
+ELSIF GVL_Main.g_iPiston2DeviceState = INT#30 THEN
+	
+	sPiston2StateString	:= '';
+	
+ELSIF GVL_Main.g_iPiston2DeviceState = INT#40 THEN
+	
+	sPiston2StateString	:= '';
+	
+END_IF
+
+IF GVL_Main.g_iPiston3DeviceState = INT#0 THEN
+	
+	sPiston3StateString := '';
+	
+ELSIF GVL_Main.g_iPiston3DeviceState = INT#10 THEN
+	
+	sPiston3StateString := '';
+	
+ELSIF GVL_Main.g_iPiston3DeviceState = INT#20 THEN
+	
+	sPiston3StateString	:= '';
+	
+ELSIF GVL_Main.g_iPiston3DeviceState = INT#30 THEN
+	
+	sPiston3StateString	:= '';
+	
+ELSIF GVL_Main.g_iPiston3DeviceState = INT#40 THEN
+	
+	sPiston3StateString	:= '';
+	
+END_IF
+
+IF GVL_Main.g_iPiston4DeviceState = INT#0 THEN
+	
+	sPiston4StateString := '';
+	
+ELSIF GVL_Main.g_iPiston4DeviceState = INT#10 THEN
+	
+	sPiston4StateString := '';
+	
+ELSIF GVL_Main.g_iPiston4DeviceState = INT#20 THEN
+	
+	sPiston4StateString	:= '';
+	
+ELSIF GVL_Main.g_iPiston4DeviceState = INT#30 THEN
+	
+	sPiston4StateString	:= '';
+	
+ELSIF GVL_Main.g_iPiston4DeviceState = INT#40 THEN
+	
+	sPiston4StateString	:= '';
+	
+END_IF
+
+IF GVL_Main.g_iPiston5DeviceState = INT#0 THEN
+	
+	sPiston5StateString := '';
+	
+ELSIF GVL_Main.g_iPiston5DeviceState = INT#10 THEN
+	
+	sPiston5StateString := '';
+	
+ELSIF GVL_Main.g_iPiston5DeviceState = INT#20 THEN
+	
+	sPiston5StateString	:= '';
+	
+ELSIF GVL_Main.g_iPiston5DeviceState = INT#30 THEN
+	
+	sPiston5StateString	:= '';
+	
+ELSIF GVL_Main.g_iPiston5DeviceState = INT#40 THEN
+	
+	sPiston5StateString	:= '';
+	
+END_IF
+
+IF GVL_Main.g_iPiston6DeviceState = INT#0 THEN
+	
+	sPiston6StateString := '';
+	
+ELSIF GVL_Main.g_iPiston6DeviceState = INT#10 THEN
+	
+	sPiston6StateString := '';
+	
+ELSIF GVL_Main.g_iPiston6DeviceState = INT#20 THEN
+	
+	sPiston6StateString	:= '';
+	
+ELSIF GVL_Main.g_iPiston6DeviceState = INT#30 THEN
+	
+	sPiston6StateString	:= '';
+	
+ELSIF GVL_Main.g_iPiston6DeviceState = INT#40 THEN
+	
+	sPiston6StateString	:= '';
+	
+END_IF
+
+IF GVL_Main.g_iPiston7DeviceState = INT#0 THEN
+	
+	sPiston7StateString := '';
+	
+ELSIF GVL_Main.g_iPiston7DeviceState = INT#10 THEN
+	
+	sPiston7StateString := '';
+	
+ELSIF GVL_Main.g_iPiston7DeviceState = INT#20 THEN
+	
+	sPiston7StateString	:= '';
+	
+ELSIF GVL_Main.g_iPiston7DeviceState = INT#30 THEN
+	
+	sPiston7StateString	:= '';
+	
+ELSIF GVL_Main.g_iPiston7DeviceState = INT#40 THEN
+	
+	sPiston7StateString	:= '';
+	
+END_IF</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>d5d4a2e8-afe9-4693-beae-d8b69cbf57b3</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="FB_GenericDevice" pouType="functionBlock">
+                <interface>
+                  <localVars>
+                    <variable name="l_xInternalDisableFeedback">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Internal Disable Feedback</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xInternalEnableFeedback">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Internal Enable Feedback</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_tonInternalTimer">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Internal Timer</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xTimeOut">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Time Out</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <inputVars>
+                    <variable name="i_xEnableGenericDevice">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Enable the FB</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xDeviceCmd">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> TRUE --&gt; Enable Request, FALSE --&gt; Disable Request</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xDeviceEnabledSensor">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Device Enabled Sensor</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_xDeviceDisabledSensor">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Device Disabled Sensor</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_eFeedbackType">
+                      <type>
+                        <derived name="EN_FeedbackType" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Feedback Type</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_eActuationType">
+                      <type>
+                        <derived name="EN_ActuationType" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Actuation Type</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_tDeviceActivationTime">
+                      <type>
+                        <TIME />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Device Activation Time</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="i_tDeviceDeactivationTime">
+                      <type>
+                        <TIME />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Device Deactivation Time</xhtml>
+                      </documentation>
+                    </variable>
+                  </inputVars>
+                  <outputVars>
+                    <variable name="o_xEnableDeviceActuator">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Enable Device Actuator</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_xDisableDeviceActuator">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Disable Device Actuator</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_eDeviceState">
+                      <type>
+                        <derived name="EN_DeviceState" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Device State</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="o_eDeviceFault">
+                      <type>
+                        <derived name="EN_DeviceFault" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Device Fault</xhtml>
+                      </documentation>
+                    </variable>
+                  </outputVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Generic Device Function Block</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Main Logic ---
+
+l_tonInternalTimer(
+	Q	=&gt; l_xTimeOut);
+
+
+
+// --- Feedback Mapping ---
+
+CASE (i_eFeedbackType) OF
+	
+	EN_FeedbackType.NoFeedback:
+		
+		l_xInternalDisableFeedback	:=
+			(o_eDeviceState = EN_DeviceState.Disabled)	OR
+			(o_eDeviceState = EN_DeviceState.Disabling AND l_xTimeOut);
+		l_xInternalEnableFeedback	:=
+			(o_eDeviceState = EN_DeviceState.Enabled)	OR
+			(o_eDeviceState = EN_DeviceState.Enabling AND l_xTimeOut);
+		
+	EN_FeedbackType.SingleEnableFeedback:
+		
+		l_xInternalDisableFeedback	:=
+			(o_eDeviceState = EN_DeviceState.Disabled)	OR
+			(o_eDeviceState = EN_DeviceState.Disabling AND l_xTimeOut);
+		l_xInternalEnableFeedback	:= i_xDeviceEnabledSensor;
+		
+	EN_FeedbackType.SingleDisableFeedback:
+		
+		l_xInternalDisableFeedback	:= i_xDeviceDisabledSensor;
+		l_xInternalEnableFeedback	:=
+			(o_eDeviceState = EN_DeviceState.Enabled)	OR
+			(o_eDeviceState = EN_DeviceState.Enabling AND l_xTimeOut);
+		
+	EN_FeedbackType.DoubleFeedback:
+		
+		l_xInternalDisableFeedback	:= i_xDeviceDisabledSensor;
+		l_xInternalEnableFeedback	:= i_xDeviceEnabledSensor;
+	
+ELSE
+	
+	// Unknown Feedback Type: No Feedback
+	l_xInternalDisableFeedback	:= FALSE;
+	l_xInternalEnableFeedback	:= FALSE;
+	
+END_CASE
+
+
+
+// --- Generic Device State Machine ---
+
+CASE (o_eDeviceState) OF
+	
+	EN_DeviceState.Off:
+		
+		// Reset the Timer (A Running Timer Would Report A Timeout After Re-Enable)
+		l_tonInternalTimer.IN	:= FALSE;
+		l_tonInternalTimer.PT	:= T#0S;
+		
+		IF i_xEnableGenericDevice THEN
+			
+			IF i_xDeviceCmd THEN
+				
+				o_eDeviceState := EN_DeviceState.Enabling;
+				
+			ELSE
+				
+				o_eDeviceState := EN_DeviceState.Disabling;
+				
+			END_IF
+			
+		END_IF
+		
+	EN_DeviceState.Disabled:
+		
+		// Reset the Timer
+		l_tonInternalTimer.IN	:= FALSE;
+		l_tonInternalTimer.PT	:= T#0S;
+		
+		// Enable Request
+		IF i_xDeviceCmd THEN
+			
+			// Reset the Timer
+			l_tonInternalTimer.IN	:= FALSE;
+			l_tonInternalTimer.PT	:= T#0S;
+			
+			o_eDeviceState := EN_DeviceState.Enabling;
+			
+		END_IF
+		
+	EN_DeviceState.Enabling:
+		
+		// Start the Timer With the Activation Time
+		l_tonInternalTimer.IN	:= TRUE;
+		l_tonInternalTimer.PT	:= i_tDeviceActivationTime;
+		
+		IF l_xInternalEnableFeedback THEN
+			
+			o_eDeviceState := EN_DeviceState.Enabled;
+			
+		END_IF
+		
+		// Disable Request
+		IF NOT i_xDeviceCmd THEN
+			
+			// Reset the Timer
+			l_tonInternalTimer.IN	:= FALSE;
+			l_tonInternalTimer.PT	:= T#0S;
+			
+			o_eDeviceState := EN_DeviceState.Disabling;
+			
+		END_IF
+		
+	EN_DeviceState.Enabled:
+		
+		// Reset the Timer
+		l_tonInternalTimer.IN	:= FALSE;
+		l_tonInternalTimer.PT	:= T#0S;
+		
+		// Disable Request
+		IF NOT i_xDeviceCmd THEN
+			
+			// Reset the Timer
+			l_tonInternalTimer.IN	:= FALSE;
+			l_tonInternalTimer.PT	:= T#0S;
+			
+			o_eDeviceState := EN_DeviceState.Disabling;
+			
+		END_IF
+		
+	EN_DeviceState.Disabling:
+		
+		// Start the Timer With the Deactivation Time
+		l_tonInternalTimer.IN	:= TRUE;
+		l_tonInternalTimer.PT	:= i_tDeviceDeactivationTime;
+		
+		IF l_xInternalDisableFeedback THEN
+			
+			o_eDeviceState := EN_DeviceState.Disabled;
+			
+		END_IF
+		
+		// Enable Request
+		IF i_xDeviceCmd THEN
+			
+			// Reset the Timer
+			l_tonInternalTimer.IN	:= FALSE;
+			l_tonInternalTimer.PT	:= T#0S;
+			
+			o_eDeviceState := EN_DeviceState.Enabling;
+			
+		END_IF
+	
+ELSE
+	
+	o_eDeviceState := EN_DeviceState.Off;	// Unknown State: Back to Off
+	
+END_CASE
+
+IF NOT i_xEnableGenericDevice THEN
+	
+	o_eDeviceState := EN_DeviceState.Off;
+	
+END_IF
+
+
+
+// --- Actuation Mapping ---
+
+CASE (i_eActuationType) OF
+	
+	EN_ActuationType.SingleActuation:
+		
+		o_xEnableDeviceActuator	:= (o_eDeviceState = EN_DeviceState.Enabling) OR (o_eDeviceState = EN_DeviceState.Enabled);
+		
+	EN_ActuationType.DoubleActuation:
+		
+		o_xEnableDeviceActuator		:= (o_eDeviceState = EN_DeviceState.Enabling);
+		o_xDisableDeviceActuator	:= (o_eDeviceState = EN_DeviceState.Disabling);
+	
+ELSE
+	
+	// Unknown Actuation Type: Actuators Off
+	o_xEnableDeviceActuator		:= FALSE;
+	o_xDisableDeviceActuator	:= FALSE;
+	
+END_CASE
+
+
+
+// --- Fault Detection ---
+
+CASE (i_eFeedbackType) OF
+	
+	EN_FeedbackType.NoFeedback:
+		
+		o_eDeviceFault := EN_DeviceFault.NoFault;
+		
+	EN_FeedbackType.SingleDisableFeedback:
+		
+		IF	(o_eDeviceState = EN_DeviceState.Disabled AND NOT i_xDeviceDisabledSensor)					OR
+			(o_eDeviceState = EN_DeviceState.Enabling AND i_xDeviceDisabledSensor AND l_xTimeOut)		OR
+			(o_eDeviceState = EN_DeviceState.Enabled AND i_xDeviceDisabledSensor)						OR
+			(o_eDeviceState = EN_DeviceState.Disabling AND NOT i_xDeviceDisabledSensor AND l_xTimeOut)	THEN
+			
+			o_eDeviceFault := EN_DeviceFault.GenericFault;
+			
+		ELSE
+			
+			o_eDeviceFault := EN_DeviceFault.NoFault;
+			
+		END_IF
+		
+	EN_FeedbackType.SingleEnableFeedback:
+		
+		IF	(o_eDeviceState = EN_DeviceState.Disabled AND i_xDeviceEnabledSensor)						OR
+			(o_eDeviceState = EN_DeviceState.Enabling AND NOT i_xDeviceEnabledSensor AND l_xTimeOut)	OR
+			(o_eDeviceState = EN_DeviceState.Enabled AND NOT i_xDeviceEnabledSensor)					OR
+			(o_eDeviceState = EN_DeviceState.Disabling AND i_xDeviceEnabledSensor AND l_xTimeOut)		THEN
+			
+			o_eDeviceFault := EN_DeviceFault.GenericFault;
+			
+		ELSE
+			
+			o_eDeviceFault := EN_DeviceFault.NoFault;
+			
+		END_IF
+		
+	EN_FeedbackType.DoubleFeedback:
+		
+		IF	(o_eDeviceState = EN_DeviceState.Disabled AND NOT i_xDeviceDisabledSensor AND NOT i_xDeviceEnabledSensor)					OR
+			(o_eDeviceState = EN_DeviceState.Enabled AND i_xDeviceDisabledSensor AND i_xDeviceEnabledSensor)							OR
+			(o_eDeviceState = EN_DeviceState.Disabling AND NOT i_xDeviceDisabledSensor AND NOT i_xDeviceEnabledSensor AND l_xTimeOut)	THEN
+			
+			o_eDeviceFault := EN_DeviceFault.DisableFeedbackFault;
+			
+		ELSIF	(o_eDeviceState = EN_DeviceState.Disabled AND i_xDeviceDisabledSensor AND i_xDeviceEnabledSensor)							OR
+				(o_eDeviceState = EN_DeviceState.Enabled AND NOT i_xDeviceDisabledSensor AND NOT i_xDeviceEnabledSensor)					OR
+				(o_eDeviceState = EN_DeviceState.Enabling AND NOT i_xDeviceDisabledSensor AND NOT i_xDeviceEnabledSensor AND l_xTimeOut)	THEN
+			
+			o_eDeviceFault := EN_DeviceFault.EnableFeedbackFault;
+			
+		ELSIF	(o_eDeviceState = EN_DeviceState.Disabled AND NOT i_xDeviceDisabledSensor AND i_xDeviceEnabledSensor)					OR
+				(o_eDeviceState = EN_DeviceState.Enabling AND i_xDeviceDisabledSensor AND NOT i_xDeviceEnabledSensor AND l_xTimeOut)	OR
+				(o_eDeviceState = EN_DeviceState.Enabled AND i_xDeviceDisabledSensor AND NOT i_xDeviceEnabledSensor)					OR
+				(o_eDeviceState = EN_DeviceState.Disabling AND NOT i_xDeviceDisabledSensor AND i_xDeviceEnabledSensor AND l_xTimeOut)	THEN
+			
+			o_eDeviceFault := EN_DeviceFault.ActuatorFault;
+			
+		ELSE
+			
+			o_eDeviceFault := EN_DeviceFault.NoFault;
+			
+		END_IF
+	
+ELSE
+	
+	o_eDeviceFault := EN_DeviceFault.GenericFault;	// Unknown Feedback Type: Report a Fault
+	
+END_CASE</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>b38b93a3-b25b-4cbc-8448-8fe1c42cdf4d</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="PRG_Main" pouType="program">
+                <interface>
+                  <localVars>
+                    <variable name="fbPiston1">
+                      <type>
+                        <derived name="FB_GenericDevice" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston1</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="fbPiston2">
+                      <type>
+                        <derived name="FB_GenericDevice" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston2</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="fbPiston3">
+                      <type>
+                        <derived name="FB_GenericDevice" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston3</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="fbPiston4">
+                      <type>
+                        <derived name="FB_GenericDevice" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston4</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="fbPiston5">
+                      <type>
+                        <derived name="FB_GenericDevice" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston5</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="fbPiston6">
+                      <type>
+                        <derived name="FB_GenericDevice" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston6</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="fbPiston7">
+                      <type>
+                        <derived name="FB_GenericDevice" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston7</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Main Program</xhtml>
+                  </documentation>
+                </interface>
+                <actions>
+                  <action name="GenericDevices_Call">
+                    <body>
+                      <FBD>
+                        <vendorElement localId="10000000000">
+                          <position x="0" y="0" />
+                          <alternativeText>
+                            <xhtml xmlns="http://www.w3.org/1999/xhtml">FBD Implementation Attributes</xhtml>
+                          </alternativeText>
+                          <addData>
+                            <data name="http://www.3s-software.com/plcopenxml/fbd/implementationattributes" handleUnknown="implementation">
+                              <fbdattributes xmlns="">
+                                <attribute name="BoxInputFlagsSupported" value="true" />
+                              </fbdattributes>
+                            </data>
+                          </addData>
+                        </vendorElement>
+                        <inVariable localId="10000000001">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>GVL_Main.g_xEnablePiston1</expression>
+                        </inVariable>
+                        <inVariable localId="10000000002">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>GVL_Main.g_xPiston1DeviceCmd</expression>
+                        </inVariable>
+                        <inVariable localId="10000000003">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression />
+                        </inVariable>
+                        <inVariable localId="10000000004">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression />
+                        </inVariable>
+                        <inVariable localId="10000000005">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression />
+                        </inVariable>
+                        <inVariable localId="10000000006">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>EN_ActuationType.SingleActuation</expression>
+                        </inVariable>
+                        <inVariable localId="10000000007">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>T#02S</expression>
+                        </inVariable>
+                        <inVariable localId="10000000008">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>T#02s</expression>
+                        </inVariable>
+                        <block localId="10000000009" typeName="FB_GenericDevice" instanceName="fbPiston1">
+                          <position x="0" y="0" />
+                          <inputVariables>
+                            <variable formalParameter="i_xEnableGenericDevice">
+                              <connectionPointIn>
+                                <connection refLocalId="10000000001" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_xDeviceCmd">
+                              <connectionPointIn>
+                                <connection refLocalId="10000000002" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_xDeviceEnabledSensor">
+                              <connectionPointIn>
+                                <connection refLocalId="10000000003" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_xDeviceDisabledSensor">
+                              <connectionPointIn>
+                                <connection refLocalId="10000000004" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_eFeedbackType">
+                              <connectionPointIn>
+                                <connection refLocalId="10000000005" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_eActuationType">
+                              <connectionPointIn>
+                                <connection refLocalId="10000000006" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_tDeviceActivationTime">
+                              <connectionPointIn>
+                                <connection refLocalId="10000000007" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_tDeviceDeactivationTime">
+                              <connectionPointIn>
+                                <connection refLocalId="10000000008" />
+                              </connectionPointIn>
+                            </variable>
+                          </inputVariables>
+                          <inOutVariables />
+                          <outputVariables>
+                            <variable formalParameter="o_xEnableDeviceActuator">
+                              <connectionPointOut />
+                            </variable>
+                            <variable formalParameter="o_xDisableDeviceActuator">
+                              <connectionPointOut>
+                                <expression />
+                              </connectionPointOut>
+                            </variable>
+                            <variable formalParameter="o_eDeviceState">
+                              <connectionPointOut>
+                                <expression>GVL_Main.g_iPiston1DeviceState</expression>
+                              </connectionPointOut>
+                            </variable>
+                            <variable formalParameter="o_eDeviceFault">
+                              <connectionPointOut>
+                                <expression>GVL_Main.g_iPiston1DeviceFault</expression>
+                              </connectionPointOut>
+                            </variable>
+                          </outputVariables>
+                          <addData>
+                            <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                              <CallType xmlns="">functionblock</CallType>
+                            </data>
+                            <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                              <InputParamTypes xmlns="">BOOL BOOL BOOL BOOL EnumFeedbackType EnumActuationType TIME TIME</InputParamTypes>
+                            </data>
+                            <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                              <OutputParamTypes xmlns="">BOOL BOOL EnumDeviceState EnumDeviceFault</OutputParamTypes>
+                            </data>
+                          </addData>
+                        </block>
+                        <outVariable localId="10000000010">
+                          <position x="0" y="0" />
+                          <connectionPointIn>
+                            <connection refLocalId="10000000009" formalParameter="o_xEnableDeviceActuator" />
+                          </connectionPointIn>
+                          <expression>GVL_Main.g_xPiston1Cmd</expression>
+                        </outVariable>
+                        <inVariable localId="20000000000">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>GVL_Main.g_xEnablePiston2</expression>
+                        </inVariable>
+                        <inVariable localId="20000000001">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>GVL_Main.g_xPiston2DeviceCmd</expression>
+                        </inVariable>
+                        <inVariable localId="20000000002">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>GVL_Main.g_xPiston2PositiveLimit</expression>
+                        </inVariable>
+                        <inVariable localId="20000000003">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression />
+                        </inVariable>
+                        <inVariable localId="20000000004">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>EN_FeedbackType.SingleEnableFeedback</expression>
+                        </inVariable>
+                        <inVariable localId="20000000005">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>EN_ActuationType.SingleActuation</expression>
+                        </inVariable>
+                        <inVariable localId="20000000006">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>T#02S</expression>
+                        </inVariable>
+                        <inVariable localId="20000000007">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>T#02s</expression>
+                        </inVariable>
+                        <block localId="20000000008" typeName="FB_GenericDevice" instanceName="fbPiston2">
+                          <position x="0" y="0" />
+                          <inputVariables>
+                            <variable formalParameter="i_xEnableGenericDevice">
+                              <connectionPointIn>
+                                <connection refLocalId="20000000000" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_xDeviceCmd">
+                              <connectionPointIn>
+                                <connection refLocalId="20000000001" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_xDeviceEnabledSensor">
+                              <connectionPointIn>
+                                <connection refLocalId="20000000002" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_xDeviceDisabledSensor">
+                              <connectionPointIn>
+                                <connection refLocalId="20000000003" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_eFeedbackType">
+                              <connectionPointIn>
+                                <connection refLocalId="20000000004" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_eActuationType">
+                              <connectionPointIn>
+                                <connection refLocalId="20000000005" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_tDeviceActivationTime">
+                              <connectionPointIn>
+                                <connection refLocalId="20000000006" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_tDeviceDeactivationTime">
+                              <connectionPointIn>
+                                <connection refLocalId="20000000007" />
+                              </connectionPointIn>
+                            </variable>
+                          </inputVariables>
+                          <inOutVariables />
+                          <outputVariables>
+                            <variable formalParameter="o_xEnableDeviceActuator">
+                              <connectionPointOut />
+                            </variable>
+                            <variable formalParameter="o_xDisableDeviceActuator">
+                              <connectionPointOut>
+                                <expression />
+                              </connectionPointOut>
+                            </variable>
+                            <variable formalParameter="o_eDeviceState">
+                              <connectionPointOut>
+                                <expression>GVL_Main.g_iPiston2DeviceState</expression>
+                              </connectionPointOut>
+                            </variable>
+                            <variable formalParameter="o_eDeviceFault">
+                              <connectionPointOut>
+                                <expression>GVL_Main.g_iPiston2DeviceFault</expression>
+                              </connectionPointOut>
+                            </variable>
+                          </outputVariables>
+                          <addData>
+                            <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                              <CallType xmlns="">functionblock</CallType>
+                            </data>
+                            <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                              <InputParamTypes xmlns="">BOOL BOOL BOOL BOOL EnumFeedbackType EnumActuationType TIME TIME</InputParamTypes>
+                            </data>
+                            <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                              <OutputParamTypes xmlns="">BOOL BOOL EnumDeviceState EnumDeviceFault</OutputParamTypes>
+                            </data>
+                          </addData>
+                        </block>
+                        <outVariable localId="20000000009">
+                          <position x="0" y="0" />
+                          <connectionPointIn>
+                            <connection refLocalId="20000000008" formalParameter="o_xEnableDeviceActuator" />
+                          </connectionPointIn>
+                          <expression>GVL_Main.g_xPiston2Cmd</expression>
+                        </outVariable>
+                        <inVariable localId="30000000000">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>GVL_Main.g_xEnablePiston3</expression>
+                        </inVariable>
+                        <inVariable localId="30000000001">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>GVL_Main.g_xPiston3DeviceCmd</expression>
+                        </inVariable>
+                        <inVariable localId="30000000002">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression />
+                        </inVariable>
+                        <inVariable localId="30000000003">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>GVL_Main.g_xPiston3NegativeLimit</expression>
+                        </inVariable>
+                        <inVariable localId="30000000004">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>EN_FeedbackType.SingleDisableFeedback</expression>
+                        </inVariable>
+                        <inVariable localId="30000000005">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>EN_ActuationType.SingleActuation</expression>
+                        </inVariable>
+                        <inVariable localId="30000000006">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>T#02S</expression>
+                        </inVariable>
+                        <inVariable localId="30000000007">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>T#02s</expression>
+                        </inVariable>
+                        <block localId="30000000008" typeName="FB_GenericDevice" instanceName="fbPiston3">
+                          <position x="0" y="0" />
+                          <inputVariables>
+                            <variable formalParameter="i_xEnableGenericDevice">
+                              <connectionPointIn>
+                                <connection refLocalId="30000000000" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_xDeviceCmd">
+                              <connectionPointIn>
+                                <connection refLocalId="30000000001" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_xDeviceEnabledSensor">
+                              <connectionPointIn>
+                                <connection refLocalId="30000000002" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_xDeviceDisabledSensor">
+                              <connectionPointIn>
+                                <connection refLocalId="30000000003" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_eFeedbackType">
+                              <connectionPointIn>
+                                <connection refLocalId="30000000004" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_eActuationType">
+                              <connectionPointIn>
+                                <connection refLocalId="30000000005" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_tDeviceActivationTime">
+                              <connectionPointIn>
+                                <connection refLocalId="30000000006" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_tDeviceDeactivationTime">
+                              <connectionPointIn>
+                                <connection refLocalId="30000000007" />
+                              </connectionPointIn>
+                            </variable>
+                          </inputVariables>
+                          <inOutVariables />
+                          <outputVariables>
+                            <variable formalParameter="o_xEnableDeviceActuator">
+                              <connectionPointOut />
+                            </variable>
+                            <variable formalParameter="o_xDisableDeviceActuator">
+                              <connectionPointOut>
+                                <expression />
+                              </connectionPointOut>
+                            </variable>
+                            <variable formalParameter="o_eDeviceState">
+                              <connectionPointOut>
+                                <expression>GVL_Main.g_iPiston3DeviceState</expression>
+                              </connectionPointOut>
+                            </variable>
+                            <variable formalParameter="o_eDeviceFault">
+                              <connectionPointOut>
+                                <expression>GVL_Main.g_iPiston3DeviceFault</expression>
+                              </connectionPointOut>
+                            </variable>
+                          </outputVariables>
+                          <addData>
+                            <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                              <CallType xmlns="">functionblock</CallType>
+                            </data>
+                            <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                              <InputParamTypes xmlns="">BOOL BOOL BOOL BOOL EnumFeedbackType EnumActuationType TIME TIME</InputParamTypes>
+                            </data>
+                            <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                              <OutputParamTypes xmlns="">BOOL BOOL EnumDeviceState EnumDeviceFault</OutputParamTypes>
+                            </data>
+                          </addData>
+                        </block>
+                        <outVariable localId="30000000009">
+                          <position x="0" y="0" />
+                          <connectionPointIn>
+                            <connection refLocalId="30000000008" formalParameter="o_xEnableDeviceActuator" />
+                          </connectionPointIn>
+                          <expression>GVL_Main.g_xPiston3Cmd</expression>
+                        </outVariable>
+                        <inVariable localId="40000000000">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>GVL_Main.g_xEnablePiston4</expression>
+                        </inVariable>
+                        <inVariable localId="40000000001">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>GVL_Main.g_xPiston4DeviceCmd</expression>
+                        </inVariable>
+                        <inVariable localId="40000000002">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>GVL_Main.g_xPiston4PositiveLimit</expression>
+                        </inVariable>
+                        <inVariable localId="40000000003">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>GVL_Main.g_xPiston4NegativeLimit</expression>
+                        </inVariable>
+                        <inVariable localId="40000000004">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>EN_FeedbackType.DoubleFeedback</expression>
+                        </inVariable>
+                        <inVariable localId="40000000005">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>EN_ActuationType.SingleActuation</expression>
+                        </inVariable>
+                        <inVariable localId="40000000006">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>T#02S</expression>
+                        </inVariable>
+                        <inVariable localId="40000000007">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>T#02s</expression>
+                        </inVariable>
+                        <block localId="40000000008" typeName="FB_GenericDevice" instanceName="fbPiston4">
+                          <position x="0" y="0" />
+                          <inputVariables>
+                            <variable formalParameter="i_xEnableGenericDevice">
+                              <connectionPointIn>
+                                <connection refLocalId="40000000000" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_xDeviceCmd">
+                              <connectionPointIn>
+                                <connection refLocalId="40000000001" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_xDeviceEnabledSensor">
+                              <connectionPointIn>
+                                <connection refLocalId="40000000002" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_xDeviceDisabledSensor">
+                              <connectionPointIn>
+                                <connection refLocalId="40000000003" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_eFeedbackType">
+                              <connectionPointIn>
+                                <connection refLocalId="40000000004" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_eActuationType">
+                              <connectionPointIn>
+                                <connection refLocalId="40000000005" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_tDeviceActivationTime">
+                              <connectionPointIn>
+                                <connection refLocalId="40000000006" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_tDeviceDeactivationTime">
+                              <connectionPointIn>
+                                <connection refLocalId="40000000007" />
+                              </connectionPointIn>
+                            </variable>
+                          </inputVariables>
+                          <inOutVariables />
+                          <outputVariables>
+                            <variable formalParameter="o_xEnableDeviceActuator">
+                              <connectionPointOut />
+                            </variable>
+                            <variable formalParameter="o_xDisableDeviceActuator">
+                              <connectionPointOut>
+                                <expression />
+                              </connectionPointOut>
+                            </variable>
+                            <variable formalParameter="o_eDeviceState">
+                              <connectionPointOut>
+                                <expression>GVL_Main.g_iPiston4DeviceState</expression>
+                              </connectionPointOut>
+                            </variable>
+                            <variable formalParameter="o_eDeviceFault">
+                              <connectionPointOut>
+                                <expression>GVL_Main.g_iPiston4DeviceFault</expression>
+                              </connectionPointOut>
+                            </variable>
+                          </outputVariables>
+                          <addData>
+                            <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                              <CallType xmlns="">functionblock</CallType>
+                            </data>
+                            <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                              <InputParamTypes xmlns="">BOOL BOOL BOOL BOOL EnumFeedbackType EnumActuationType TIME TIME</InputParamTypes>
+                            </data>
+                            <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                              <OutputParamTypes xmlns="">BOOL BOOL EnumDeviceState EnumDeviceFault</OutputParamTypes>
+                            </data>
+                          </addData>
+                        </block>
+                        <outVariable localId="40000000009">
+                          <position x="0" y="0" />
+                          <connectionPointIn>
+                            <connection refLocalId="40000000008" formalParameter="o_xEnableDeviceActuator" />
+                          </connectionPointIn>
+                          <expression>GVL_Main.g_xPiston4Cmd</expression>
+                        </outVariable>
+                        <inVariable localId="50000000000">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>GVL_Main.g_xEnablePiston5</expression>
+                        </inVariable>
+                        <inVariable localId="50000000001">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>GVL_Main.g_xPiston5DeviceCmd</expression>
+                        </inVariable>
+                        <inVariable localId="50000000002">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>GVL_Main.g_xPiston5PositiveLimit</expression>
+                        </inVariable>
+                        <inVariable localId="50000000003">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression />
+                        </inVariable>
+                        <inVariable localId="50000000004">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>EN_FeedbackType.SingleEnableFeedback</expression>
+                        </inVariable>
+                        <inVariable localId="50000000005">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>EN_ActuationType.DoubleActuation</expression>
+                        </inVariable>
+                        <inVariable localId="50000000006">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>T#02S</expression>
+                        </inVariable>
+                        <inVariable localId="50000000007">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>T#02s</expression>
+                        </inVariable>
+                        <block localId="50000000008" typeName="FB_GenericDevice" instanceName="fbPiston5">
+                          <position x="0" y="0" />
+                          <inputVariables>
+                            <variable formalParameter="i_xEnableGenericDevice">
+                              <connectionPointIn>
+                                <connection refLocalId="50000000000" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_xDeviceCmd">
+                              <connectionPointIn>
+                                <connection refLocalId="50000000001" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_xDeviceEnabledSensor">
+                              <connectionPointIn>
+                                <connection refLocalId="50000000002" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_xDeviceDisabledSensor">
+                              <connectionPointIn>
+                                <connection refLocalId="50000000003" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_eFeedbackType">
+                              <connectionPointIn>
+                                <connection refLocalId="50000000004" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_eActuationType">
+                              <connectionPointIn>
+                                <connection refLocalId="50000000005" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_tDeviceActivationTime">
+                              <connectionPointIn>
+                                <connection refLocalId="50000000006" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_tDeviceDeactivationTime">
+                              <connectionPointIn>
+                                <connection refLocalId="50000000007" />
+                              </connectionPointIn>
+                            </variable>
+                          </inputVariables>
+                          <inOutVariables />
+                          <outputVariables>
+                            <variable formalParameter="o_xEnableDeviceActuator">
+                              <connectionPointOut />
+                            </variable>
+                            <variable formalParameter="o_xDisableDeviceActuator">
+                              <connectionPointOut>
+                                <expression>GVL_Main.g_xPiston5CmdBackward</expression>
+                              </connectionPointOut>
+                            </variable>
+                            <variable formalParameter="o_eDeviceState">
+                              <connectionPointOut>
+                                <expression>GVL_Main.g_iPiston5DeviceState</expression>
+                              </connectionPointOut>
+                            </variable>
+                            <variable formalParameter="o_eDeviceFault">
+                              <connectionPointOut>
+                                <expression>GVL_Main.g_iPiston5DeviceFault</expression>
+                              </connectionPointOut>
+                            </variable>
+                          </outputVariables>
+                          <addData>
+                            <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                              <CallType xmlns="">functionblock</CallType>
+                            </data>
+                            <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                              <InputParamTypes xmlns="">BOOL BOOL BOOL BOOL EnumFeedbackType EnumActuationType TIME TIME</InputParamTypes>
+                            </data>
+                            <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                              <OutputParamTypes xmlns="">BOOL BOOL EnumDeviceState EnumDeviceFault</OutputParamTypes>
+                            </data>
+                          </addData>
+                        </block>
+                        <outVariable localId="50000000009">
+                          <position x="0" y="0" />
+                          <connectionPointIn>
+                            <connection refLocalId="50000000008" formalParameter="o_xEnableDeviceActuator" />
+                          </connectionPointIn>
+                          <expression>GVL_Main.g_xPiston5CmdForward</expression>
+                        </outVariable>
+                        <inVariable localId="60000000000">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>GVL_Main.g_xEnablePiston6</expression>
+                        </inVariable>
+                        <inVariable localId="60000000001">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>GVL_Main.g_xPiston6DeviceCmd</expression>
+                        </inVariable>
+                        <inVariable localId="60000000002">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression />
+                        </inVariable>
+                        <inVariable localId="60000000003">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>GVL_Main.g_xPiston6NegativeLimit</expression>
+                        </inVariable>
+                        <inVariable localId="60000000004">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>EN_FeedbackType.SingleDisableFeedback</expression>
+                        </inVariable>
+                        <inVariable localId="60000000005">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>EN_ActuationType.DoubleActuation</expression>
+                        </inVariable>
+                        <inVariable localId="60000000006">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>T#02S</expression>
+                        </inVariable>
+                        <inVariable localId="60000000007">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>T#02s</expression>
+                        </inVariable>
+                        <block localId="60000000008" typeName="FB_GenericDevice" instanceName="fbPiston6">
+                          <position x="0" y="0" />
+                          <inputVariables>
+                            <variable formalParameter="i_xEnableGenericDevice">
+                              <connectionPointIn>
+                                <connection refLocalId="60000000000" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_xDeviceCmd">
+                              <connectionPointIn>
+                                <connection refLocalId="60000000001" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_xDeviceEnabledSensor">
+                              <connectionPointIn>
+                                <connection refLocalId="60000000002" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_xDeviceDisabledSensor">
+                              <connectionPointIn>
+                                <connection refLocalId="60000000003" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_eFeedbackType">
+                              <connectionPointIn>
+                                <connection refLocalId="60000000004" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_eActuationType">
+                              <connectionPointIn>
+                                <connection refLocalId="60000000005" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_tDeviceActivationTime">
+                              <connectionPointIn>
+                                <connection refLocalId="60000000006" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_tDeviceDeactivationTime">
+                              <connectionPointIn>
+                                <connection refLocalId="60000000007" />
+                              </connectionPointIn>
+                            </variable>
+                          </inputVariables>
+                          <inOutVariables />
+                          <outputVariables>
+                            <variable formalParameter="o_xEnableDeviceActuator">
+                              <connectionPointOut />
+                            </variable>
+                            <variable formalParameter="o_xDisableDeviceActuator">
+                              <connectionPointOut>
+                                <expression>GVL_Main.g_xPiston6CmdBackward</expression>
+                              </connectionPointOut>
+                            </variable>
+                            <variable formalParameter="o_eDeviceState">
+                              <connectionPointOut>
+                                <expression>GVL_Main.g_iPiston6DeviceState</expression>
+                              </connectionPointOut>
+                            </variable>
+                            <variable formalParameter="o_eDeviceFault">
+                              <connectionPointOut>
+                                <expression>GVL_Main.g_iPiston6DeviceFault</expression>
+                              </connectionPointOut>
+                            </variable>
+                          </outputVariables>
+                          <addData>
+                            <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                              <CallType xmlns="">functionblock</CallType>
+                            </data>
+                            <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                              <InputParamTypes xmlns="">BOOL BOOL BOOL BOOL EnumFeedbackType EnumActuationType TIME TIME</InputParamTypes>
+                            </data>
+                            <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                              <OutputParamTypes xmlns="">BOOL BOOL EnumDeviceState EnumDeviceFault</OutputParamTypes>
+                            </data>
+                          </addData>
+                        </block>
+                        <outVariable localId="60000000009">
+                          <position x="0" y="0" />
+                          <connectionPointIn>
+                            <connection refLocalId="60000000008" formalParameter="o_xEnableDeviceActuator" />
+                          </connectionPointIn>
+                          <expression>GVL_Main.g_xPiston6CmdForward</expression>
+                        </outVariable>
+                        <inVariable localId="70000000000">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>GVL_Main.g_xEnablePiston7</expression>
+                        </inVariable>
+                        <inVariable localId="70000000001">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>GVL_Main.g_xPiston7DeviceCmd</expression>
+                        </inVariable>
+                        <inVariable localId="70000000002">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>GVL_Main.g_xPiston7PositiveLimit</expression>
+                        </inVariable>
+                        <inVariable localId="70000000003">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>GVL_Main.g_xPiston7NegativeLimit</expression>
+                        </inVariable>
+                        <inVariable localId="70000000004">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>EN_FeedbackType.DoubleFeedback</expression>
+                        </inVariable>
+                        <inVariable localId="70000000005">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>EN_ActuationType.DoubleActuation</expression>
+                        </inVariable>
+                        <inVariable localId="70000000006">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>T#02S</expression>
+                        </inVariable>
+                        <inVariable localId="70000000007">
+                          <position x="0" y="0" />
+                          <connectionPointOut />
+                          <expression>T#02s</expression>
+                        </inVariable>
+                        <block localId="70000000008" typeName="FB_GenericDevice" instanceName="fbPiston7">
+                          <position x="0" y="0" />
+                          <inputVariables>
+                            <variable formalParameter="i_xEnableGenericDevice">
+                              <connectionPointIn>
+                                <connection refLocalId="70000000000" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_xDeviceCmd">
+                              <connectionPointIn>
+                                <connection refLocalId="70000000001" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_xDeviceEnabledSensor">
+                              <connectionPointIn>
+                                <connection refLocalId="70000000002" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_xDeviceDisabledSensor">
+                              <connectionPointIn>
+                                <connection refLocalId="70000000003" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_eFeedbackType">
+                              <connectionPointIn>
+                                <connection refLocalId="70000000004" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_eActuationType">
+                              <connectionPointIn>
+                                <connection refLocalId="70000000005" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_tDeviceActivationTime">
+                              <connectionPointIn>
+                                <connection refLocalId="70000000006" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="i_tDeviceDeactivationTime">
+                              <connectionPointIn>
+                                <connection refLocalId="70000000007" />
+                              </connectionPointIn>
+                            </variable>
+                          </inputVariables>
+                          <inOutVariables />
+                          <outputVariables>
+                            <variable formalParameter="o_xEnableDeviceActuator">
+                              <connectionPointOut />
+                            </variable>
+                            <variable formalParameter="o_xDisableDeviceActuator">
+                              <connectionPointOut>
+                                <expression>GVL_Main.g_xPiston7CmdBackward</expression>
+                              </connectionPointOut>
+                            </variable>
+                            <variable formalParameter="o_eDeviceState">
+                              <connectionPointOut>
+                                <expression>GVL_Main.g_iPiston7DeviceState</expression>
+                              </connectionPointOut>
+                            </variable>
+                            <variable formalParameter="o_eDeviceFault">
+                              <connectionPointOut>
+                                <expression>GVL_Main.g_iPiston7DeviceFault</expression>
+                              </connectionPointOut>
+                            </variable>
+                          </outputVariables>
+                          <addData>
+                            <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                              <CallType xmlns="">functionblock</CallType>
+                            </data>
+                            <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                              <InputParamTypes xmlns="">BOOL BOOL BOOL BOOL EnumFeedbackType EnumActuationType TIME TIME</InputParamTypes>
+                            </data>
+                            <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                              <OutputParamTypes xmlns="">BOOL BOOL EnumDeviceState EnumDeviceFault</OutputParamTypes>
+                            </data>
+                          </addData>
+                        </block>
+                        <outVariable localId="70000000009">
+                          <position x="0" y="0" />
+                          <connectionPointIn>
+                            <connection refLocalId="70000000008" formalParameter="o_xEnableDeviceActuator" />
+                          </connectionPointIn>
+                          <expression>GVL_Main.g_xPiston7CmdForward</expression>
+                        </outVariable>
+                      </FBD>
+                    </body>
+                    <addData>
+                      <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                        <ObjectId>fe595e9a-b793-493c-955b-bba6eb3bca4d</ObjectId>
+                      </data>
+                    </addData>
+                  </action>
+                </actions>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Main Logic ---
+
+GenericDevices_Call();
+
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>4cb50a62-5b1f-4584-8f17-3928ac26778e</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/libraries" handleUnknown="implementation">
+              <Libraries>
+                <Library Name="#BreakpointLogging" Namespace="BPLog" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="Breakpoint Logging Functions, * (3S - Smart Software Solutions GmbH)" />
+                <Library Name="#IoStandard" Namespace="IoStandard" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="true" DefaultResolution="IoStandard, 3.5.17.0 (System)" />
+                <Library Name="#3SLicense" Namespace="_3S_LICENSE" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="3SLicense, 0.0.0.0 (CODESYS)" ResolverGuid="97c3b452-d9fa-4ac2-9d0c-3d420aa6d95b" />
+                <Library Name="#CAA Device Diagnosis" Namespace="DED" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="CAA Device Diagnosis, 3.5.21.0 (CAA Technical Workgroup)" />
+                <Library Name="#Standard" Namespace="Standard" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="false" LinkAllContent="false" DefaultResolution="Standard, * (System)" />
+                <Library Name="#System_VisuElems" Namespace="VisuElems" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElems, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+                <Library Name="#System_VisuElemMeter" Namespace="VisuElemMeter" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemMeter, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+                <Library Name="#System_VisuElemsSpecialControls" Namespace="VisuElemsSpecialControls" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemsSpecialControls, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+                <Library Name="#System_VisuElemsWinControls" Namespace="VisuElemsWinControls" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemsWinControls, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+                <Library Name="#System_VisuElemTextEditor" Namespace="VisuElemTextEditor" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemTextEditor, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+                <Library Name="#System_VisuElemTrace" Namespace="VisuElemTrace" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemTrace, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+                <Library Name="#System_VisuNativeControl" Namespace="VisuNativeControl" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuNativeControl, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+                <Library Name="#System_VisuElemsAlarm" Namespace="VisuElemsAlarm" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemsAlarm, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+                <Library Name="#System_VisuElemCamDisplayer" Namespace="VisuElemCamDisplayer" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemCamDisplayer, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+                <Library Name="#System_VisuElem3DPath" Namespace="VisuElem3DPath" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElem3DPath, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+                <Library Name="#System_VisuElemsDateTime" Namespace="VisuElemsDateTime" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemsDateTime, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+                <Library Name="#System_VisuElemXYChart" Namespace="VisuElemXYChart" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemXYChart, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+                <Library Name="#System_VisuInputs" Namespace="VisuInputs" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuInputs, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+                <PlaceholderRedirections>
+                  <PlaceholderRedirection Placeholder="VisuSymbols" Redirection="VisuSymbols, 4.5.0.0 (System)" />
+                  <PlaceholderRedirection Placeholder="Standard" Redirection="Standard, 3.5.18.0 (System)" />
+                  <PlaceholderRedirection Placeholder="Standard64" Redirection="Standard64, 3.5.20.0 (System)" />
+                  <PlaceholderRedirection Placeholder="Util" Redirection="Util, 3.5.21.0 (System)" />
+                  <PlaceholderRedirection Placeholder="StringUtils" Redirection="StringUtils, 3.5.20.0 (System)" />
+                  <PlaceholderRedirection Placeholder="Collections" Redirection="Collections, 3.5.17.0 (System)" />
+                  <PlaceholderRedirection Placeholder="FloatingPointUtils" Redirection="FloatingPointUtils, 3.5.21.0 (System)" />
+                </PlaceholderRedirections>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>0c4ff66b-154a-4666-b784-818038c3db75</ObjectId>
+                  </data>
+                </addData>
+              </Libraries>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+              <ObjectId>f9fb48cf-79f9-4621-af7b-44e68db81d58</ObjectId>
+            </data>
+          </addData>
+        </resource>
+        <addData>
+          <data name="Device" handleUnknown="discard">
+            <Device xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="">
+              <DeviceType>
+                <DeviceIdentification>
+                  <Type>4097</Type>
+                  <Id>0000 000a</Id>
+                  <Version>3.5.21.0</Version>
+                </DeviceIdentification>
+                <Connector moduleType="256" interface="Common.PCI" connectorId="0">
+                  <HostParameterSet />
+                </Connector>
+                <Connector moduleType="769" interface="SafetyInterface" connectorId="1">
+                  <HostParameterSet />
+                </Connector>
+                <DeviceParameterSet />
+              </DeviceType>
+            </Device>
+          </data>
+          <data name="configurations" handleUnknown="discard">
+            <configurations />
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>b095dff9-3e57-4d48-bc40-84660dbfe0ca</ObjectId>
+          </data>
+        </addData>
+      </configuration>
+    </configurations>
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/libraries" handleUnknown="implementation">
+      <Libraries>
+        <Library Name="#System_VisuElems" Namespace="VisuElems" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElems, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+        <Library Name="#System_VisuElemMeter" Namespace="VisuElemMeter" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemMeter, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+        <Library Name="#System_VisuElemsSpecialControls" Namespace="VisuElemsSpecialControls" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemsSpecialControls, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+        <Library Name="#System_VisuElemsWinControls" Namespace="VisuElemsWinControls" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemsWinControls, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+        <Library Name="#System_VisuElemTextEditor" Namespace="VisuElemTextEditor" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemTextEditor, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+        <Library Name="#System_VisuElemTrace" Namespace="VisuElemTrace" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemTrace, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+        <Library Name="#System_VisuNativeControl" Namespace="VisuNativeControl" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuNativeControl, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+        <Library Name="#System_VisuElemsAlarm" Namespace="VisuElemsAlarm" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemsAlarm, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+        <Library Name="#System_VisuElemCamDisplayer" Namespace="VisuElemCamDisplayer" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemCamDisplayer, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+        <Library Name="#System_VisuElem3DPath" Namespace="VisuElem3DPath" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElem3DPath, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+        <Library Name="#System_VisuElemsDateTime" Namespace="VisuElemsDateTime" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemsDateTime, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+        <Library Name="#System_VisuElemXYChart" Namespace="VisuElemXYChart" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemXYChart, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+        <Library Name="#System_VisuInputs" Namespace="VisuInputs" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuInputs, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+        <Library Name="#VisuSymbols" Namespace="VisuSymbols" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="false" LinkAllContent="false" DefaultResolution="VisuSymbols, 4.5.0.0 (System)" />
+        <PlaceholderRedirections>
+          <PlaceholderRedirection Placeholder="CmpTraceMgr" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysCpuHandling" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpDynamicText" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="Standard64" Redirection="Standard64, 3.5.20.0 (System)" />
+          <PlaceholderRedirection Placeholder="System_VisuElems" Redirection="VisuElems, 4.9.0.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpVisuHandler" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpIecTask" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="System_VisuElem3DPath" Redirection="VisuElem3DPath, 4.7.0.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysTimeCore" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysShm" Redirection="SysShm, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="System_VisuElemCamDisplayer" Redirection="VisuElemCamDisplayer, 4.7.0.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysTarget" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpTargetVisu" Redirection="CmpTargetVisu, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpSchedule" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpBinTagUtilIec" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpCrypto Implementation" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysFile" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysSem" Redirection="SysSem, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpCodeMeter" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="System_VisuElemMeter" Redirection="VisuElemMeter, 4.9.0.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysProcess" Redirection="SysProcess, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpUserMgr Implementation" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysTask" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="System_VisuElemsSpecialControls" Redirection="VisuElemsSpecialControls, 4.7.0.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysShm Implementation" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysSem Implementation" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="System_VisuElemsWinControls" Redirection="VisuElemsWinControls, 4.9.0.0 (System)" />
+          <PlaceholderRedirection Placeholder="System_VisuNativeControl" Redirection="VisuNativeControl, 4.9.0.0 (System)" />
+          <PlaceholderRedirection Placeholder="VisuSymbols" Redirection="VisuSymbols, 4.5.0.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysTime" Redirection="SysTime, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysProcess Implementation" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CAA Storage Imp" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CAA Storage" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CAA MemBlockMan" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpSrv" Redirection="CmpSrv, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="System_VisuElemsAlarm" Redirection="VisuElemsAlarm, 4.9.0.0 (System)" />
+          <PlaceholderRedirection Placeholder="Util" Redirection="Util, 3.5.21.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpLog" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="System_VisuInputs" Redirection="VisuInputs, 4.7.0.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpApp" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="Component Manager" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpBitmapPool" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpEventMgr" Redirection="CmpEventMgr, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="System_VisuElemsDateTime" Redirection="VisuElemsDateTime, 4.9.0.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysTimeRtc" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="StringUtils" Redirection="StringUtils, 3.5.20.0 (System)" />
+          <PlaceholderRedirection Placeholder="Rts Service Handler" Redirection="Rts Service Handler, 3.5.17.0 (3S - Smart Software Solutions GmbH)" />
+          <PlaceholderRedirection Placeholder="FloatingPointUtils" Redirection="FloatingPointUtils, 3.5.21.0 (System)" />
+          <PlaceholderRedirection Placeholder="Standard" Redirection="Standard, 3.5.18.0 (System)" />
+          <PlaceholderRedirection Placeholder="CAA FB Factory" Redirection="CAA FB Factory, 3.5.19.0 (CAA Technical Workgroup)" />
+          <PlaceholderRedirection Placeholder="System_VisuElemXYChart" Redirection="VisuElemXYChart, 4.8.0.0 (System)" />
+          <PlaceholderRedirection Placeholder="System_VisuElemTrace" Redirection="VisuElemTrace, 4.9.0.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpEventMgr Implementation" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CAA Types" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="Collections" Redirection="Collections, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="System_VisuElemTextEditor" Redirection="VisuElemTextEditor, 4.8.0.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysMem" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+        </PlaceholderRedirections>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>b04afde9-384c-4d35-bc42-fb56e762f76d</ObjectId>
+          </data>
+        </addData>
+      </Libraries>
+    </data>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Object Name="Device" ObjectId="b095dff9-3e57-4d48-bc40-84660dbfe0ca">
+          <Object Name="Application" ObjectId="f9fb48cf-79f9-4621-af7b-44e68db81d58">
+            <Folder Name="Generic Device">
+              <Folder Name="Data Types">
+                <Object Name="EN_DeviceFault" ObjectId="6694329d-9185-4fbf-8c5b-ef5d4ada5e4d" />
+                <Object Name="EN_DeviceState" ObjectId="f14846d2-3be9-44cf-b184-de2c174d87b5" />
+                <Object Name="EN_ActuationType" ObjectId="8bdf9087-d824-4755-b36d-1183e65b1495" />
+                <Object Name="EN_FeedbackType" ObjectId="89bc894f-24c2-4c0f-8999-b9aaf2f04760" />
+              </Folder>
+              <Object Name="FB_GenericDevice" ObjectId="b38b93a3-b25b-4cbc-8448-8fe1c42cdf4d" />
+            </Folder>
+            <Object Name="VISU_TASK" ObjectId="0b328bb0-871e-4ca8-8305-8fc3b42ccc7d" />
+            <Object Name="MainTask" ObjectId="6f167c6b-465b-4777-b20a-301b6c19109a" />
+            <Object Name="PRG_Main" ObjectId="4cb50a62-5b1f-4584-8f17-3928ac26778e">
+              <Object Name="GenericDevices_Call" ObjectId="fe595e9a-b793-493c-955b-bba6eb3bca4d" />
+            </Object>
+            <Object Name="PRG_Simulation" ObjectId="d5d4a2e8-afe9-4693-beae-d8b69cbf57b3" />
+            <Object Name="Library Manager" ObjectId="0c4ff66b-154a-4666-b784-818038c3db75" />
+            <Object Name="GVL_Main" ObjectId="07f9f25b-c718-47d5-a541-3e170cb43a74" />
+            <Object Name="EN_Piston" ObjectId="ea224375-bca1-4534-8b25-750998bd5a06" />
+          </Object>
+        </Object>
+        <Object Name="Library Manager" ObjectId="b04afde9-384c-4d35-bc42-fb56e762f76d" />
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>

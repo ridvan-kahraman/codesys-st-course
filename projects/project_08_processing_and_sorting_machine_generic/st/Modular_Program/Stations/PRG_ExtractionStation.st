@@ -1,0 +1,175 @@
+(*******************************************************************************
+* Name		: PRG_ExtractionStation
+* Project	: Codesys Course Project 08
+* Brief		: Extraction Station Program
+* Version	: v1.0.0
+* Date		: 2026-12-05
+* Author	: Ridvan Kahraman
+* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+*******************************************************************************)
+
+/// Extraction Station Program
+
+PROGRAM PRG_ExtractionStation
+
+VAR
+	
+	// Station Sequence
+	uiState			: UINT;	// State
+	uiHoldState		: UINT;	// Hold State
+	xHoldRequest	: BOOL;	// Hold Request
+	
+END_VAR
+
+VAR_INPUT
+	
+	// Station Commands
+	i_xStart		: BOOL;	// Start
+	i_xStop			: BOOL;	// Stop
+	i_xHold			: BOOL;	// Hold
+	i_xEmergency	: BOOL;	// Emergency
+	
+END_VAR
+
+VAR_OUTPUT
+	
+	// Station Status
+	o_eStationState	: EN_StationState;	// Station State
+	
+END_VAR
+
+
+// --- Main Logic ---
+
+CASE (uiState) OF
+	
+	0:	// Disabled
+		
+		GVL_Actuators.g_xProductsInfeedEnable := FALSE;
+		IF	i_xStart			AND
+			NOT i_xStop			AND
+			NOT i_xEmergency	AND
+			NOT i_xHold			THEN
+			
+			GVL_GenericDevices.g_fbPistonDevice.i_xEnableGenericDevice	:= TRUE;
+			uiState														:= 10;
+			
+		END_IF
+		
+	10:	// Move Piston Back
+		
+		GVL_GenericDevices.g_fbPistonDevice.i_xDeviceCmd := FALSE;
+		IF GVL_GenericDevices.g_fbPistonDevice.o_eDeviceState = EN_DeviceState.Disabled THEN
+			
+			uiState := 20;
+			
+		END_IF
+		
+	20:	// Wait for Product
+		
+		GVL_Actuators.g_xProductsInfeedEnable := TRUE;
+		IF	GVL_Sensors.g_xProductOnPistonStartSensor	AND
+			NOT GVL_Sensors.g_xProductForLeverPickup	THEN
+			
+			uiState := 30;
+			
+		END_IF
+		
+	30:	// Move Product Forward
+		
+		GVL_GenericDevices.g_fbPistonDevice.i_xDeviceCmd := TRUE;
+		IF GVL_GenericDevices.g_fbPistonDevice.o_eDeviceState = EN_DeviceState.Enabled THEN
+			
+			uiState := 10;
+			
+		END_IF
+		
+	500:	// Hold State
+		
+		IF NOT i_xHold THEN
+			
+			uiState		:= uiHoldState;
+			uiHoldState	:= 0;
+			
+		END_IF
+		
+	1000:	// Stopping State
+		
+		IF	GVL_GenericDevices.g_fbPistonDevice.o_eDeviceState = EN_DeviceState.Enabled		OR
+			GVL_GenericDevices.g_fbPistonDevice.o_eDeviceState = EN_DeviceState.Disabled	THEN
+			
+			uiState := 0;
+			
+		END_IF
+	
+ELSE
+	
+	uiState := 0;	// Unknown State: Back to 0
+	
+END_CASE
+
+
+
+// --- Emergency Management ---
+
+IF uiState <> UINT#0 AND i_xEmergency THEN
+	
+	uiState														:= 0;
+	GVL_GenericDevices.g_fbPistonDevice.i_xEnableGenericDevice	:= FALSE;
+	
+END_IF
+
+
+
+// --- Stop Management ---
+
+IF	uiState <> UINT#0		AND
+	uiState <> UINT#1000	AND
+	i_xStop					THEN
+	
+	uiState := 1000;
+	
+END_IF
+
+
+
+// --- Hold Management ---
+
+IF	uiState <> UINT#0		AND
+	uiState <> UINT#500		AND
+	uiState <> UINT#1000	AND
+	i_xHold					THEN
+	
+	xHoldRequest := TRUE;
+	
+END_IF
+
+IF uiState <> UINT#500 AND xHoldRequest THEN
+	
+	xHoldRequest	:= FALSE;
+	uiHoldState		:= uiState;
+	uiState			:= 500;
+	
+END_IF
+
+
+
+// --- Station State Management ---
+
+IF (uiState = UINT#0) THEN
+	
+	o_eStationState := EN_StationState.NotRunning;
+	
+ELSIF (uiState = UINT#500) THEN
+	
+	o_eStationState := EN_StationState.Holding;
+	
+ELSIF (uiState = UINT#1000) THEN
+	
+	o_eStationState := EN_StationState.Stopping;
+	
+ELSE
+	
+	o_eStationState := EN_StationState.Running;
+	
+END_IF
