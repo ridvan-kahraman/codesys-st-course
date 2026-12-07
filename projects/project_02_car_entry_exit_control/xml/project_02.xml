@@ -54,7 +54,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Sensor1</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Outer Sensor S01 (TRUE = Car Detected)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xSensor2">
@@ -62,7 +62,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Sensor2</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Inner Sensor S02 (TRUE = Car Detected)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xRedLight">
@@ -70,7 +70,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Red Light</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Red Light: A Car Is Passing</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xGreenLight">
@@ -78,7 +78,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Green Light</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Green Light: Passage Free</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xR01">
@@ -86,7 +86,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> R01</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Car Entering (Latched by S01, Cleared by S02)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xR02">
@@ -94,7 +94,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> R02</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Car Leaving (Latched by S02, Cleared by S01)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xReset">
@@ -102,7 +102,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reset</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reset Button (Clears xR01 and xR02)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xCarPos">
@@ -110,7 +110,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Car Pos</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Car Position for the Visualization</xhtml>
                       </documentation>
                     </variable>
                     <variable name="rtS01RTrig">
@@ -118,7 +118,7 @@
                         <derived name="R_Trig" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> S01 R Trig</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Rising Edge of Sensor S01</xhtml>
                       </documentation>
                     </variable>
                     <variable name="rtS02RTrig">
@@ -126,7 +126,7 @@
                         <derived name="R_Trig" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> S02 R Trig</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Rising Edge of Sensor S02</xhtml>
                       </documentation>
                     </variable>
                     <variable name="ftS01FTrig">
@@ -134,7 +134,7 @@
                         <derived name="F_Trig" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> S01 F Trig</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Falling Edge of Sensor S01</xhtml>
                       </documentation>
                     </variable>
                     <variable name="ftS02FTrig">
@@ -142,7 +142,7 @@
                         <derived name="F_Trig" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> S02 F Trig</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Falling Edge of Sensor S02</xhtml>
                       </documentation>
                     </variable>
                   </localVars>

@@ -15,34 +15,30 @@ PROGRAM PRG_CFC
 VAR
 	
 	// Operator Buttons and Safety
-	xStartButton			: BOOL;			// Start Button
-	xStopButton				: BOOL;			// Stop Button
-	xEmergencyOk			: BOOL;			// Emergency Ok
-	xSafetyBarrierClosed	: BOOL;			// Safety Barrier Closed
+	xStartButton			: BOOL;	// Start Button (Hold for tMachineStartTime)
+	xStopButton				: BOOL;	// Stop Button (TRUE = Pressed)
+	xEmergencyOk			: BOOL;	// Emergency Stop Not Pressed (TRUE = OK)
+	xSafetyBarrierClosed	: BOOL;	// Safety Barrier Closed (TRUE = OK)
 	
 	// Velocity Buttons
-	xLowVelocityButton	: BOOL;			// Low Velocity Button
-	xHighVelocityButton	: BOOL;			// High Velocity Button
+	xLowVelocityButton	: BOOL;	// Select Low Velocity
+	xHighVelocityButton	: BOOL;	// Select High Velocity
 	
 	// Velocity Values
-	iLowVelocityValue	: INT := 200;	// Low Velocity Value
-	iHighVelocityValue	: INT := 1000;	// High Velocity Value
-	
-	// Internal
+	iLowVelocityValue	: INT := 200;	// Low Velocity Setpoint (Also the Start Velocity)
+	iHighVelocityValue	: INT := 1000;	// High Velocity Setpoint
 	
 	// Machine Start and Production
-	xMachineReady			: BOOL;			// Machine Ready
-	tonStartTimer			: TON;			// Start Timer
-	tMachineStartTime		: TIME := T#2S;	// Machine Start Time
-	tPieceProductionTime	: TIME := T#1S;	// Piece Production Time
-	fbBlinkPieceProduct		: BLINK;		// Blink Piece Product
-	ctuPieceProductCount	: CTU;			// Piece Product Count
-	wPiecesNumber			: WORD;			// Pieces Number
-	
-	// Outputs
+	xMachineReady			: BOOL;			// Low Velocity Is Set, Machine May Start
+	tonStartTimer			: TON;			// Start Button Hold Timer
+	tMachineStartTime		: TIME := T#2S;	// Start Button Hold Time
+	tPieceProductionTime	: TIME := T#1S;	// Time to Produce One Piece
+	fbBlinkPieceProduct		: BLINK;		// Piece Clock (One Pulse Per Piece)
+	ctuPieceProductCount	: CTU;			// Produced Piece Counter
+	wPiecesNumber			: WORD;			// Produced Pieces (From ctuPieceProductCount)
 	
 	// Machine Outputs
-	xMachineRunning		: BOOL;			// Machine Running
-	iMachineVelocity	: INT := 0;		// Machine Velocity
+	xMachineRunning		: BOOL;		// Machine Running Output
+	iMachineVelocity	: INT := 0;	// Velocity Setpoint Sent to the Machine
 	
 END_VAR

@@ -12,39 +12,39 @@
 
 FUNCTION_BLOCK FB_GenericDevice
 
-VAR
-	
-	l_xInternalDisableFeedback	: BOOL;	// Internal Disable Feedback
-	l_xInternalEnableFeedback	: BOOL;	// Internal Enable Feedback
-	
-	l_tonInternalTimer	: TON;	// Internal Timer
-	l_xTimeOut			: BOOL;	// Time Out
-	
-END_VAR
-
 VAR_INPUT
 	
-	i_xEnableGenericDevice	: BOOL;				// Enable the FB
+	i_xEnableGenericDevice	: BOOL;	// Enable the FB
 	
-	i_xDeviceCmd			: BOOL;				// TRUE --> Enable Request, FALSE --> Disable Request
+	i_xDeviceCmd	: BOOL;	// TRUE --> Enable Request, FALSE --> Disable Request
 	
-	i_xDeviceEnabledSensor	: BOOL;				// Device Enabled Sensor
-	i_xDeviceDisabledSensor	: BOOL;				// Device Disabled Sensor
+	i_xDeviceEnabledSensor	: BOOL;	// Enabled End Position Sensor (TRUE = Reached)
+	i_xDeviceDisabledSensor	: BOOL;	// Disabled End Position Sensor (TRUE = Reached)
 	
-	i_eFeedbackType		: EN_FeedbackType;	// Feedback Type
-	i_eActuationType	: EN_ActuationType;	// Actuation Type
+	i_eFeedbackType		: EN_FeedbackType;	// Which End Position Sensors the Device Has
+	i_eActuationType	: EN_ActuationType;	// Single (Spring Return) Or Double Actuation
 	
-	i_tDeviceActivationTime		: TIME;				// Device Activation Time
-	i_tDeviceDeactivationTime	: TIME;				// Device Deactivation Time
+	i_tDeviceActivationTime		: TIME;	// Maximum Time to Reach the Enabled Position
+	i_tDeviceDeactivationTime	: TIME;	// Maximum Time to Reach the Disabled Position
 	
 END_VAR
 
 VAR_OUTPUT
 	
-	o_xEnableDeviceActuator		: BOOL;				// Enable Device Actuator
-	o_xDisableDeviceActuator	: BOOL;				// Disable Device Actuator
-	o_eDeviceState				: EN_DeviceState;	// Device State
-	o_eDeviceFault				: EN_DeviceFault;	// Device Fault
+	o_xEnableDeviceActuator		: BOOL;				// Actuator Output Toward the Enabled Position
+	o_xDisableDeviceActuator	: BOOL;				// Actuator Output Toward the Disabled Position (Double Actuation)
+	o_eDeviceState				: EN_DeviceState;	// Device State (Off, Enabling, Enabled, Disabling, Disabled)
+	o_eDeviceFault				: EN_DeviceFault;	// Device Fault (NoFault Or the Fault Found)
+	
+END_VAR
+
+VAR
+	
+	l_xInternalDisableFeedback	: BOOL;	// Disabled Position Reached (Sensor Or Time Based)
+	l_xInternalEnableFeedback	: BOOL;	// Enabled Position Reached (Sensor Or Time Based)
+	
+	l_tonInternalTimer	: TON;	// Movement Timer (Activation Or Deactivation Time)
+	l_xTimeOut			: BOOL;	// Movement Time Elapsed
 	
 END_VAR
 
@@ -306,6 +306,6 @@ CASE (i_eFeedbackType) OF
 	
 ELSE
 	
-	o_eDeviceFault := EN_DeviceFault.GenericFault;	// Unknown Feedback Type: Report a Fault
+	o_eDeviceFault := EN_DeviceFault.GenericFault;	// Unknown Feedback Type: Report A Fault
 	
 END_CASE

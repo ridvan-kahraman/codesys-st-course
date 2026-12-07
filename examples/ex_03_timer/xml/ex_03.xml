@@ -78,7 +78,7 @@
                         <TIME />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Elapsed Time</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Time Since Start (From tonMotorDelay.ET)</xhtml>
                       </documentation>
                     </variable>
                   </localVars>

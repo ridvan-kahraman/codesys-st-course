@@ -15,12 +15,12 @@ PROGRAM PRG_Main
 VAR
 	
 	// Machine Sequence
-	uiState			: UINT;	// State
-	xMachineHomed	: BOOL;	// Machine Homed
-	tonGenericTimer	: TON;	// Generic Timer
-	xProductColor	: BOOL;	// Product Color
-	uiHoldState		: UINT;	// Hold State
-	xHoldRequest	: BOOL;	// Hold Request
+	uiState			: UINT;	// Sequence Step (CASE Step Number, 0 = Idle)
+	xMachineHomed	: BOOL;	// All Actuators In Home Position
+	tonGenericTimer	: TON;	// Step Timer Shared by the Sequence Steps
+	xProductColor	: BOOL;	// Color of the Product on the Table (TRUE = Blue)
+	uiHoldState		: UINT;	// Step to Resume After A Hold
+	xHoldRequest	: BOOL;	// Hold Requested (Taken at the Next Step That Can Hold)
 	
 END_VAR
 

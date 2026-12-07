@@ -14,22 +14,22 @@ FUNCTION_BLOCK FB_SignalMonitor
 
 VAR_INPUT
 	
-	i_xEnable			: BOOL;	// Enable
-	i_xSignalToMonitor	: BOOL;	// Signal to Monitor
-	i_xReset			: BOOL;	// Reset
+	i_xEnable			: BOOL;	// Monitoring Window Open (Signal Must Come While TRUE)
+	i_xSignalToMonitor	: BOOL;	// Signal That Must Come During the Window
+	i_xReset			: BOOL;	// Fault Reset Request
 	
 END_VAR
 
 VAR_OUTPUT
 	
-	o_xFault	: BOOL;	// Fault
+	o_xFault	: BOOL;	// Signal Did Not Come In the Window (TRUE = Fault)
 	
 END_VAR
 
 VAR
 	
-	l_xSignalOk	: BOOL;	// Signal Ok
-	l_uiState	: UINT;	// State
+	l_xSignalOk	: BOOL;	// Signal Came During the Window
+	l_uiState	: UINT;	// Monitor Step (0 = Disabled, 10 = Monitoring)
 	
 END_VAR
 

@@ -15,16 +15,16 @@ PROGRAM PRG_Simulation
 VAR
 	
 	// Simulated Elevator
-	udiCurrentElevatorPosition	: UDINT := 0;	// Current Elevator Position
-	uiElevatorVelocity			: UINT := 2;	// Elevator Velocity
+	udiCurrentElevatorPosition	: UDINT := 0;	// Elevator Height (100 Units Per Floor)
+	uiElevatorVelocity			: UINT := 2;	// Elevator Travel Per Scan
 	
 END_VAR
 
 VAR CONSTANT
 	
 	// Elevator Travel Limits
-	c_uiLowerPositionLimit	: UINT := 0;	// Lower Position Limit
-	c_uiUpperPositionLimit	: UINT := 1000;	// Upper Position Limit
+	c_uiLowerPositionLimit	: UINT := 0;	// Lowest Elevator Height (Ground Floor)
+	c_uiUpperPositionLimit	: UINT := 1000;	// Highest Elevator Height (Floor 10)
 	
 END_VAR
 

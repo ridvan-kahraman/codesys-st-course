@@ -16,8 +16,10 @@ VAR
 	
 	// Average Calculation
 	arValues	: ARRAY[EN_ValueIdx.Value1..EN_ValueIdx.Value5] OF REAL := [10, 20, 30, 40, 50];	// Values to Average
-	eValue		: EN_ValueIdx;										// Loop Value Index
-	rAverage	: REAL := 0;										// Average Value
+	
+	// Loop Index and Result
+	eValue		: EN_ValueIdx;	// Loop Value Index
+	rAverage	: REAL := 0;	// Average Value
 	
 END_VAR
 

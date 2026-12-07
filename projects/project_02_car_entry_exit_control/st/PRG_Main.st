@@ -15,22 +15,22 @@ PROGRAM PRG_Main
 VAR
 	
 	// Sensors and Lights
-	xSensor1	: BOOL;		// Sensor1
-	xSensor2	: BOOL;		// Sensor2
-	xRedLight	: BOOL;		// Red Light
-	xGreenLight	: BOOL;		// Green Light
-	xR01		: BOOL;		// R01
-	xR02		: BOOL;		// R02
+	xSensor1	: BOOL;	// Outer Sensor S01 (TRUE = Car Detected)
+	xSensor2	: BOOL;	// Inner Sensor S02 (TRUE = Car Detected)
+	xRedLight	: BOOL;	// Red Light: A Car Is Passing
+	xGreenLight	: BOOL;	// Green Light: Passage Free
+	xR01		: BOOL;	// Car Entering (Latched by S01, Cleared by S02)
+	xR02		: BOOL;	// Car Leaving (Latched by S02, Cleared by S01)
 	
 	// Reset and Car Position
-	xReset	: BOOL;		// Reset
-	xCarPos	: BOOL;		// Car Pos
+	xReset	: BOOL;	// Reset Button (Clears xR01 and xR02)
+	xCarPos	: BOOL;	// Car Position for the Visualization
 	
 	// Sensor Edge Detection
-	rtS01RTrig	: R_Trig;	// S01 R Trig
-	rtS02RTrig	: R_Trig;	// S02 R Trig
-	ftS01FTrig	: F_Trig;	// S01 F Trig
-	ftS02FTrig	: F_Trig;	// S02 F Trig
+	rtS01RTrig	: R_Trig;	// Rising Edge of Sensor S01
+	rtS02RTrig	: R_Trig;	// Rising Edge of Sensor S02
+	ftS01FTrig	: F_Trig;	// Falling Edge of Sensor S01
+	ftS02FTrig	: F_Trig;	// Falling Edge of Sensor S02
 	
 END_VAR
 

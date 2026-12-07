@@ -18,35 +18,38 @@ FUNCTION_BLOCK FB_SignalManagement
 
 VAR_INPUT
 	
-	i_xSignalActive	: BOOL;				// Signal Active
-	i_sSignalName	: STRING;			// Signal Name
-	i_uiSignalId	: UINT;				// Signal Id
-	i_eSignalType	: EN_SignalType;	// Signal Type
-	i_xAutoReset	: BOOL;				// Auto Reset
-	i_xReset		: BOOL;				// Reset
+	i_xSignalActive	: BOOL;				// Signal Condition Active (TRUE = Signal Present)
+	i_sSignalName	: STRING;			// Signal Text Shown In the Signal List
+	i_uiSignalId	: UINT;				// Unique Signal Id (c_uiFirstSignal..c_uiMaximumNumberOfConfigurableSignals)
+	i_eSignalType	: EN_SignalType;	// Signal Type (Message, Warning Or Alarm)
+	i_xAutoReset	: BOOL;				// Remove the Signal Without Reset When It Goes Inactive
+	i_xReset		: BOOL;				// Reset Request (Removes Inactive Signals)
 	
 END_VAR
 
 VAR_IN_OUT
 	
-	io_stSignalList	: ST_SignalList;	// Signal List
+	io_stSignalList	: ST_SignalList;	// Shared Signal List (Usually GVL_SignalManagement.g_stGlobalSignalList)
 	
 END_VAR
 
 VAR
 	
-	l_axActiveSignals			: ARRAY[GVL_SignalManagement.c_uiFirstSignal..GVL_SignalManagement.c_uiMaximumNumberOfConfigurableSignals] OF BOOL;	// Active Signals
-	l_auiSignalIndexesInList	: ARRAY[GVL_SignalManagement.c_uiFirstSignal..GVL_SignalManagement.c_uiMaximumNumberOfConfigurableSignals] OF UINT;	// Signal Indexes In List
-	l_uiNewSignalIndex			: UINT;														// New Signal Index
-	l_uiIndex					: UINT;														// Index
-	l_xSignalValid				: BOOL;														// Signal Id and Type Valid
+	// Signal Lookup Tables (Indexed by Signal Id)
+	l_axActiveSignals			: ARRAY[GVL_SignalManagement.c_uiFirstSignal..GVL_SignalManagement.c_uiMaximumNumberOfConfigurableSignals] OF BOOL;	// Signal Is In the List, Indexed by Signal Id
+	l_auiSignalIndexesInList	: ARRAY[GVL_SignalManagement.c_uiFirstSignal..GVL_SignalManagement.c_uiMaximumNumberOfConfigurableSignals] OF UINT;	// Position of Each Signal In the List, Indexed by Signal Id
+	
+	// Working Variables
+	l_uiNewSignalIndex	: UINT;	// List Position for A New Signal
+	l_uiIndex			: UINT;	// Loop Index Over the List Positions
+	l_xSignalValid		: BOOL;	// Signal Id and Type Valid
 	
 END_VAR
 
 
 // --- Signal Validity ---
 
-// Signal Id Inside the Configured Range and a Real Signal Type
+// Signal Id Inside the Configured Range and A Real Signal Type
 l_xSignalValid :=
 	i_uiSignalId >= UINT#1														AND
 	i_uiSignalId <= GVL_SignalManagement.c_uiMaximumNumberOfConfigurableSignals	AND

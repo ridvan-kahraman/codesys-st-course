@@ -13,17 +13,17 @@
 TYPE ST_SignalList :
 STRUCT
 	
-	xAlarmsActive	: BOOL;																// Alarms Active
-	xWarningsActive	: BOOL;																// Warnings Active
-	xMessagesActive	: BOOL;																// Messages Active
+	xAlarmsActive	: BOOL;	// At Least One Alarm In the List
+	xWarningsActive	: BOOL;	// At Least One Warning In the List
+	xMessagesActive	: BOOL;	// At Least One Message In the List
 	
-	uiNumberOfActiveAlarms		: UINT;																// Number of Active Alarms
-	uiNumberOfActiveWarnings	: UINT;																// Number of Active Warnings
-	uiNumberOfActiveMessages	: UINT;																// Number of Active Messages
+	uiNumberOfActiveAlarms		: UINT;	// Alarms In the List
+	uiNumberOfActiveWarnings	: UINT;	// Warnings In the List
+	uiNumberOfActiveMessages	: UINT;	// Messages In the List
 	
-	uiNumberOfActiveSignals		: UINT;																// Number of Active Signals
+	uiNumberOfActiveSignals	: UINT;	// Signals In the List (All Types)
 	
-	astActiveSignals				: ARRAY[GVL_SignalManagement.c_uiFirstSignal..GVL_SignalManagement.c_uiMaximumNumberOfConfigurableSignals] OF ST_Signal;	// Active Signals
+	astActiveSignals	: ARRAY[GVL_SignalManagement.c_uiFirstSignal..GVL_SignalManagement.c_uiMaximumNumberOfConfigurableSignals] OF ST_Signal;	// Signals In the List, Oldest First
 	
 END_STRUCT
 END_TYPE

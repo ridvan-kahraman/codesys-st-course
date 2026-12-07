@@ -15,74 +15,74 @@ PROGRAM PRG_Simulation
 VAR
 	
 	// Simulated Pistons
-	alrPistonPosition				: ARRAY[EN_Piston.Piston1..EN_Piston.Piston7] OF LREAL;	// Piston Position
+	alrPistonPosition	: ARRAY[EN_Piston.Piston1..EN_Piston.Piston7] OF LREAL;	// Simulated Piston Positions (c_lrPistonLowerLimit..c_lrPistonUpperLimit)
 	
 	// Command Force Values (Fault Tests)
-	xPiston1CmdForceTRUE			: BOOL;						// Piston1 Cmd Force TRUE
-	xPiston1CmdForceFALSE			: BOOL;						// Piston1 Cmd Force FALSE
-	xPiston2CmdForceTRUE			: BOOL;						// Piston2 Cmd Force TRUE
-	xPiston2CmdForceFALSE			: BOOL;						// Piston2 Cmd Force FALSE
-	xPiston3CmdForceTRUE			: BOOL;						// Piston3 Cmd Force TRUE
-	xPiston3CmdForceFALSE			: BOOL;						// Piston3 Cmd Force FALSE
-	xPiston4CmdForceTRUE			: BOOL;						// Piston4 Cmd Force TRUE
-	xPiston4CmdForceFALSE			: BOOL;						// Piston4 Cmd Force FALSE
-	xPiston5CmdForwardForceTRUE		: BOOL;						// Piston5 Cmd Forward Force TRUE
-	xPiston5CmdForwardForceFALSE	: BOOL;						// Piston5 Cmd Forward Force FALSE
-	xPiston5CmdBackwardForceTRUE	: BOOL;						// Piston5 Cmd Backward Force TRUE
-	xPiston5CmdBackwardForceFALSE	: BOOL;						// Piston5 Cmd Backward Force FALSE
-	xPiston6CmdForwardForceTRUE		: BOOL;						// Piston6 Cmd Forward Force TRUE
-	xPiston6CmdForwardForceFALSE	: BOOL;						// Piston6 Cmd Forward Force FALSE
-	xPiston6CmdBackwardForceTRUE	: BOOL;						// Piston6 Cmd Backward Force TRUE
-	xPiston6CmdBackwardForceFALSE	: BOOL;						// Piston6 Cmd Backward Force FALSE
-	xPiston7CmdForwardForceTRUE		: BOOL;						// Piston7 Cmd Forward Force TRUE
-	xPiston7CmdForwardForceFALSE	: BOOL;						// Piston7 Cmd Forward Force FALSE
-	xPiston7CmdBackwardForceTRUE	: BOOL;						// Piston7 Cmd Backward Force TRUE
-	xPiston7CmdBackwardForceFALSE	: BOOL;						// Piston7 Cmd Backward Force FALSE
+	xPiston1CmdForceTRUE			: BOOL;	// Test Override: Hold GVL_Main.g_xPiston1Cmd at TRUE
+	xPiston1CmdForceFALSE			: BOOL;	// Test Override: Hold GVL_Main.g_xPiston1Cmd at FALSE
+	xPiston2CmdForceTRUE			: BOOL;	// Test Override: Hold GVL_Main.g_xPiston2Cmd at TRUE
+	xPiston2CmdForceFALSE			: BOOL;	// Test Override: Hold GVL_Main.g_xPiston2Cmd at FALSE
+	xPiston3CmdForceTRUE			: BOOL;	// Test Override: Hold GVL_Main.g_xPiston3Cmd at TRUE
+	xPiston3CmdForceFALSE			: BOOL;	// Test Override: Hold GVL_Main.g_xPiston3Cmd at FALSE
+	xPiston4CmdForceTRUE			: BOOL;	// Test Override: Hold GVL_Main.g_xPiston4Cmd at TRUE
+	xPiston4CmdForceFALSE			: BOOL;	// Test Override: Hold GVL_Main.g_xPiston4Cmd at FALSE
+	xPiston5CmdForwardForceTRUE		: BOOL;	// Test Override: Hold GVL_Main.g_xPiston5CmdForward at TRUE
+	xPiston5CmdForwardForceFALSE	: BOOL;	// Test Override: Hold GVL_Main.g_xPiston5CmdForward at FALSE
+	xPiston5CmdBackwardForceTRUE	: BOOL;	// Test Override: Hold GVL_Main.g_xPiston5CmdBackward at TRUE
+	xPiston5CmdBackwardForceFALSE	: BOOL;	// Test Override: Hold GVL_Main.g_xPiston5CmdBackward at FALSE
+	xPiston6CmdForwardForceTRUE		: BOOL;	// Test Override: Hold GVL_Main.g_xPiston6CmdForward at TRUE
+	xPiston6CmdForwardForceFALSE	: BOOL;	// Test Override: Hold GVL_Main.g_xPiston6CmdForward at FALSE
+	xPiston6CmdBackwardForceTRUE	: BOOL;	// Test Override: Hold GVL_Main.g_xPiston6CmdBackward at TRUE
+	xPiston6CmdBackwardForceFALSE	: BOOL;	// Test Override: Hold GVL_Main.g_xPiston6CmdBackward at FALSE
+	xPiston7CmdForwardForceTRUE		: BOOL;	// Test Override: Hold GVL_Main.g_xPiston7CmdForward at TRUE
+	xPiston7CmdForwardForceFALSE	: BOOL;	// Test Override: Hold GVL_Main.g_xPiston7CmdForward at FALSE
+	xPiston7CmdBackwardForceTRUE	: BOOL;	// Test Override: Hold GVL_Main.g_xPiston7CmdBackward at TRUE
+	xPiston7CmdBackwardForceFALSE	: BOOL;	// Test Override: Hold GVL_Main.g_xPiston7CmdBackward at FALSE
 	
 	// Limit Sensor Force Values (Fault Tests)
-	xPiston2PositiveLimitForceTRUE	: BOOL;						// Piston2 Positive Limit Force TRUE
-	xPiston2PositiveLimitForceFALSE	: BOOL;						// Piston2 Positive Limit Force FALSE
-	xPiston3NegativeLimitForceTRUE	: BOOL;						// Piston3 Negative Limit Force TRUE
-	xPiston3NegativeLimitForceFALSE	: BOOL;						// Piston3 Negative Limit Force FALSE
-	xPiston4PositiveLimitForceTRUE	: BOOL;						// Piston4 Positive Limit Force TRUE
-	xPiston4PositiveLimitForceFALSE	: BOOL;						// Piston4 Positive Limit Force FALSE
-	xPiston4NegativeLimitForceTRUE	: BOOL;						// Piston4 Negative Limit Force TRUE
-	xPiston4NegativeLimitForceFALSE	: BOOL;						// Piston4 Negative Limit Force FALSE
-	xPiston5PositiveLimitForceTRUE	: BOOL;						// Piston5 Positive Limit Force TRUE
-	xPiston5PositiveLimitForceFALSE	: BOOL;						// Piston5 Positive Limit Force FALSE
-	xPiston6NegativeLimitForceTRUE	: BOOL;						// Piston6 Negative Limit Force TRUE
-	xPiston6NegativeLimitForceFALSE	: BOOL;						// Piston6 Negative Limit Force FALSE
-	xPiston7PositiveLimitForceTRUE	: BOOL;						// Piston7 Positive Limit Force TRUE
-	xPiston7PositiveLimitForceFALSE	: BOOL;						// Piston7 Positive Limit Force FALSE
-	xPiston7NegativeLimitForceTRUE	: BOOL;						// Piston7 Negative Limit Force TRUE
-	xPiston7NegativeLimitForceFALSE	: BOOL;						// Piston7 Negative Limit Force FALSE
+	xPiston2PositiveLimitForceTRUE	: BOOL;	// Test Override: Hold GVL_Main.g_xPiston2PositiveLimit at TRUE
+	xPiston2PositiveLimitForceFALSE	: BOOL;	// Test Override: Hold GVL_Main.g_xPiston2PositiveLimit at FALSE
+	xPiston3NegativeLimitForceTRUE	: BOOL;	// Test Override: Hold GVL_Main.g_xPiston3NegativeLimit at TRUE
+	xPiston3NegativeLimitForceFALSE	: BOOL;	// Test Override: Hold GVL_Main.g_xPiston3NegativeLimit at FALSE
+	xPiston4PositiveLimitForceTRUE	: BOOL;	// Test Override: Hold GVL_Main.g_xPiston4PositiveLimit at TRUE
+	xPiston4PositiveLimitForceFALSE	: BOOL;	// Test Override: Hold GVL_Main.g_xPiston4PositiveLimit at FALSE
+	xPiston4NegativeLimitForceTRUE	: BOOL;	// Test Override: Hold GVL_Main.g_xPiston4NegativeLimit at TRUE
+	xPiston4NegativeLimitForceFALSE	: BOOL;	// Test Override: Hold GVL_Main.g_xPiston4NegativeLimit at FALSE
+	xPiston5PositiveLimitForceTRUE	: BOOL;	// Test Override: Hold GVL_Main.g_xPiston5PositiveLimit at TRUE
+	xPiston5PositiveLimitForceFALSE	: BOOL;	// Test Override: Hold GVL_Main.g_xPiston5PositiveLimit at FALSE
+	xPiston6NegativeLimitForceTRUE	: BOOL;	// Test Override: Hold GVL_Main.g_xPiston6NegativeLimit at TRUE
+	xPiston6NegativeLimitForceFALSE	: BOOL;	// Test Override: Hold GVL_Main.g_xPiston6NegativeLimit at FALSE
+	xPiston7PositiveLimitForceTRUE	: BOOL;	// Test Override: Hold GVL_Main.g_xPiston7PositiveLimit at TRUE
+	xPiston7PositiveLimitForceFALSE	: BOOL;	// Test Override: Hold GVL_Main.g_xPiston7PositiveLimit at FALSE
+	xPiston7NegativeLimitForceTRUE	: BOOL;	// Test Override: Hold GVL_Main.g_xPiston7NegativeLimit at TRUE
+	xPiston7NegativeLimitForceFALSE	: BOOL;	// Test Override: Hold GVL_Main.g_xPiston7NegativeLimit at FALSE
 	
 	// Fault Texts for the HMI
-	sPiston1FaultString	: STRING;					// Piston1 Fault String
-	sPiston2FaultString	: STRING;					// Piston2 Fault String
-	sPiston3FaultString	: STRING;					// Piston3 Fault String
-	sPiston4FaultString	: STRING;					// Piston4 Fault String
-	sPiston5FaultString	: STRING;					// Piston5 Fault String
-	sPiston6FaultString	: STRING;					// Piston6 Fault String
-	sPiston7FaultString	: STRING;					// Piston7 Fault String
+	sPiston1FaultString	: STRING;	// Piston 1 Fault Text for the Visualization
+	sPiston2FaultString	: STRING;	// Piston 2 Fault Text for the Visualization
+	sPiston3FaultString	: STRING;	// Piston 3 Fault Text for the Visualization
+	sPiston4FaultString	: STRING;	// Piston 4 Fault Text for the Visualization
+	sPiston5FaultString	: STRING;	// Piston 5 Fault Text for the Visualization
+	sPiston6FaultString	: STRING;	// Piston 6 Fault Text for the Visualization
+	sPiston7FaultString	: STRING;	// Piston 7 Fault Text for the Visualization
 	
 	// State Texts for the HMI
-	sPiston1StateString	: STRING;					// Piston1 State String
-	sPiston2StateString	: STRING;					// Piston2 State String
-	sPiston3StateString	: STRING;					// Piston3 State String
-	sPiston4StateString	: STRING;					// Piston4 State String
-	sPiston5StateString	: STRING;					// Piston5 State String
-	sPiston6StateString	: STRING;					// Piston6 State String
-	sPiston7StateString	: STRING;					// Piston7 State String
+	sPiston1StateString	: STRING;	// Piston 1 State Text for the Visualization
+	sPiston2StateString	: STRING;	// Piston 2 State Text for the Visualization
+	sPiston3StateString	: STRING;	// Piston 3 State Text for the Visualization
+	sPiston4StateString	: STRING;	// Piston 4 State Text for the Visualization
+	sPiston5StateString	: STRING;	// Piston 5 State Text for the Visualization
+	sPiston6StateString	: STRING;	// Piston 6 State Text for the Visualization
+	sPiston7StateString	: STRING;	// Piston 7 State Text for the Visualization
 	
 END_VAR
 
 VAR CONSTANT
 	
 	// Piston Travel
-	c_lrPistonLowerLimit	: LREAL := 0;	// Piston Lower Limit
-	c_lrPistonUpperLimit	: LREAL := 180;	// Piston Upper Limit
-	c_lrPistonIncrement		: LREAL := 2;	// Piston Increment
+	c_lrPistonLowerLimit	: LREAL := 0;	// Piston Home Position
+	c_lrPistonUpperLimit	: LREAL := 180;	// Piston Fully Extended Position
+	c_lrPistonIncrement		: LREAL := 2;	// Piston Travel Per Scan
 	
 END_VAR
 

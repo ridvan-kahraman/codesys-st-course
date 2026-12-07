@@ -12,29 +12,29 @@
 
 PROGRAM PRG_LeverStation
 
-VAR
-	
-	// Station Sequence
-	uiState			: UINT;	// State
-	uiHoldState		: UINT;	// Hold State
-	xHoldRequest	: BOOL;	// Hold Request
-	
-END_VAR
-
 VAR_INPUT
 	
 	// Station Commands
-	i_xStart		: BOOL;	// Start
-	i_xStop			: BOOL;	// Stop
-	i_xHold			: BOOL;	// Hold
-	i_xEmergency	: BOOL;	// Emergency
+	i_xStart		: BOOL;	// Start Request (From PRG_Main)
+	i_xStop			: BOOL;	// Stop Request (From PRG_Main)
+	i_xHold			: BOOL;	// Hold Request (From PRG_Main)
+	i_xEmergency	: BOOL;	// Emergency Stop Active (From PRG_Main, TRUE = Stop)
 	
 END_VAR
 
 VAR_OUTPUT
 	
 	// Station Status
-	o_eStationState	: EN_StationState;	// Station State
+	o_eStationState	: EN_StationState;	// Station State (Read by PRG_Main)
+	
+END_VAR
+
+VAR
+	
+	// Station Sequence
+	uiState			: UINT;	// Sequence Step (CASE Step Number, 0 = Idle)
+	uiHoldState		: UINT;	// Step to Resume After A Hold
+	xHoldRequest	: BOOL;	// Hold Requested (Taken at the Next Step That Can Hold)
 	
 END_VAR
 

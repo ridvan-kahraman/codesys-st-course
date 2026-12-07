@@ -15,7 +15,7 @@ PROGRAM PRG_Main
 VAR
 	
 	// Floor Request
-	udiRequestedFloor	: UDINT;	// Requested Floor
+	udiRequestedFloor	: UDINT;	// Floor of the Last Pressed Button
 	eFloor				: EN_Floor;	// Scanned Floor
 	
 END_VAR

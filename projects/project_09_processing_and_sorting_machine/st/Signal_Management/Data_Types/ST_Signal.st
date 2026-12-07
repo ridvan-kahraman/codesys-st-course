@@ -13,10 +13,10 @@
 TYPE ST_Signal :
 STRUCT
 	
-	sSignalName	: STRING;			// Signal Name
-	uiSignalId	: UINT;				// Signal Id
-	eSignalType	: EN_SignalType;	// Signal Type
-	xActive		: BOOL;				// Active
+	sSignalName	: STRING;			// Signal Text
+	uiSignalId	: UINT;				// Unique Signal Id
+	eSignalType	: EN_SignalType;	// Signal Type (Message, Warning Or Alarm)
+	xActive		: BOOL;				// Signal Condition Still Active
 	
 END_STRUCT
 END_TYPE

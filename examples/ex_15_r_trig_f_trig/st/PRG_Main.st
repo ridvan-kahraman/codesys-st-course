@@ -17,9 +17,9 @@ VAR
 	// Edge Detection
 	ftSensor1	: F_TRIG;	// Sensor 1 Falling Edge Detector
 	rtSensor2	: R_TRIG;	// Sensor 2 Rising Edge Detector
-	xSensor1	: BOOL;		// Sensor 1
+	xSensor1	: BOOL;		// Sensor 1 (Watched for A Falling Edge)
 	xSensor1Q	: BOOL;		// Sensor 1 Falling Edge
-	xSensor2	: BOOL;		// Sensor 2
+	xSensor2	: BOOL;		// Sensor 2 (Watched for A Rising Edge)
 	xSensor2Q	: BOOL;		// Sensor 2 Rising Edge
 	xLamp1		: BOOL;		// Lamp 1 Output
 	xLamp2		: BOOL;		// Lamp 2 Output

@@ -15,8 +15,8 @@ PROGRAM PRG_Main
 VAR
 	
 	// Buttons and Motor
-	xButton1	: BOOL;	// Button 1
-	xButton2	: BOOL;	// Button 2
+	xButton1	: BOOL;	// Button 1 (First XOR Input)
+	xButton2	: BOOL;	// Button 2 (Second XOR Input)
 	xMotor		: BOOL;	// Motor Output
 	
 END_VAR

@@ -15,8 +15,8 @@
 VAR_GLOBAL
 	
 	// Signal List and Manager
-	g_stGlobalSignalList	: ST_SignalList;		// Global Signal List
-	g_fbSignalManagement	: FB_SignalManagement;	// Signal Management
+	g_stGlobalSignalList	: ST_SignalList;		// Signal List Shared by All Stations and the HMI
+	g_fbSignalManagement	: FB_SignalManagement;	// Signal Manager That Writes g_stGlobalSignalList
 	
 END_VAR
 
@@ -24,7 +24,7 @@ VAR_GLOBAL CONSTANT
 	
 	// Signal Limits
 	c_uiFirstSignal							: UINT := 1;	// First Signal Id
-	c_uiMaximumNumberOfSimultaneousSignals	: UINT := 10;	// Maximum Number of Simultaneous Signals
-	c_uiMaximumNumberOfConfigurableSignals	: UINT := 1000;	// Maximum Number of Configurable Signals
+	c_uiMaximumNumberOfSimultaneousSignals	: UINT := 10;	// Maximum Signals Shown at the Same Time
+	c_uiMaximumNumberOfConfigurableSignals	: UINT := 1000;	// Highest Signal Id
 	
 END_VAR

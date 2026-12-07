@@ -13,10 +13,10 @@
 TYPE ST_Motor :
 STRUCT
 	
-	xManualStart	: BOOL;	// Manual Start
-	xAutomaticStart	: BOOL;	// Automatic Start
-	xStop			: BOOL;	// Stop
-	xReset			: BOOL;	// Reset
+	xManualStart	: BOOL;	// Started by the Operator
+	xAutomaticStart	: BOOL;	// Started by the Program
+	xStop			: BOOL;	// Stop Command
+	xReset			: BOOL;	// Fault Reset Command
 	
 END_STRUCT
 END_TYPE

@@ -113,7 +113,7 @@
                         <TIME />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Elapsed Time</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Star Time Elapsed (From tonTimer1.ET)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="iMemory">
@@ -121,7 +121,7 @@
                         <INT />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Memory</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Step Memory for the Ladder Rungs</xhtml>
                       </documentation>
                     </variable>
                   </localVars>

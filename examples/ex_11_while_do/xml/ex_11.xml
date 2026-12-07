@@ -62,7 +62,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Decrease Button</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Subtract 10 From iValue (Cleared After Use)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xIncrease">
@@ -78,7 +78,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Increase Button</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Add 10 to iValue (Cleared After Use)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="iValue">

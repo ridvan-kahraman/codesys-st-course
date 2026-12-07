@@ -70,7 +70,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Sensor 1</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Sensor 1 (Watched for A Falling Edge)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xSensor1Q">
@@ -86,7 +86,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Sensor 2</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Sensor 2 (Watched for A Rising Edge)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xSensor2Q">

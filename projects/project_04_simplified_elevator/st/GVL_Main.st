@@ -14,13 +14,15 @@
 
 VAR_GLOBAL
 	
-	// Floor Buttons and Position
-	g_axFloorButtons			: ARRAY[EN_Floor.Ground..EN_Floor.Floor10] OF BOOL;	// Floor Buttons
-	g_udiCurrentElevatorFloor	: UDINT;				// Current Elevator Floor
-	g_xOnFloor					: BOOL;					// On Floor
+	// Floor Buttons
+	g_axFloorButtons	: ARRAY[EN_Floor.Ground..EN_Floor.Floor10] OF BOOL;	// Floor Call Buttons (TRUE = Pressed)
+	
+	// Elevator Position
+	g_udiCurrentElevatorFloor	: UDINT;	// Floor the Elevator Last Stopped at
+	g_xOnFloor					: BOOL;		// Elevator Stands Level With A Floor
 	
 	// Elevator Commands
-	g_xCmdElevatorUp	: BOOL;					// Cmd Elevator Up
-	g_xCmdElevatorDown	: BOOL;					// Cmd Elevator Down
+	g_xCmdElevatorUp	: BOOL;	// Move Elevator Up (From PRG_Main)
+	g_xCmdElevatorDown	: BOOL;	// Move Elevator Down (From PRG_Main)
 	
 END_VAR

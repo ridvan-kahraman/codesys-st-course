@@ -72,7 +72,7 @@
                 <BOOL />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Button</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Button (TRUE = Pressed)</xhtml>
               </documentation>
             </variable>
             <variable name="g_xStopButton">
@@ -80,7 +80,7 @@
                 <BOOL />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop Button</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop Button (TRUE = Pressed)</xhtml>
               </documentation>
             </variable>
             <variable name="g_xEmergencyButton">
@@ -88,7 +88,7 @@
                 <BOOL />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Button</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Stop Button (TRUE = Pressed, Machine Stops)</xhtml>
               </documentation>
             </variable>
             <variable name="g_xResetButton">
@@ -96,7 +96,7 @@
                 <BOOL />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reset Button</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Fault Reset Button (TRUE = Pressed)</xhtml>
               </documentation>
             </variable>
             <variable name="g_xHoldButton">
@@ -104,7 +104,7 @@
                 <BOOL />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold Button</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold Button (TRUE = Pressed)</xhtml>
               </documentation>
             </variable>
             <addData>
@@ -381,7 +381,7 @@
                 <derived name="FB_GenericDevice" />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston Device</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Extraction Piston (Generic Device)</xhtml>
               </documentation>
             </variable>
             <variable name="g_fbLeverDevice">
@@ -389,7 +389,7 @@
                 <derived name="FB_GenericDevice" />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Lever Device</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Lever Left / Right Movement (Generic Device)</xhtml>
               </documentation>
             </variable>
             <variable name="g_fbLeverGripperDevice">
@@ -397,7 +397,7 @@
                 <derived name="FB_GenericDevice" />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Lever Gripper Device</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Lever Gripper (Generic Device)</xhtml>
               </documentation>
             </variable>
             <variable name="g_fbElevatorDevice">
@@ -405,7 +405,7 @@
                 <derived name="FB_GenericDevice" />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Elevator Device</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Elevator Up / Down Movement (Generic Device)</xhtml>
               </documentation>
             </variable>
             <variable name="g_fbDrillMovementDevice">
@@ -413,7 +413,7 @@
                 <derived name="FB_GenericDevice" />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drill Movement Device</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drill Up / Down Movement (Generic Device)</xhtml>
               </documentation>
             </variable>
             <variable name="g_fbDrillActuationDevice">
@@ -421,7 +421,7 @@
                 <derived name="FB_GenericDevice" />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drill Actuation Device</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drill Motor (Generic Device)</xhtml>
               </documentation>
             </variable>
             <variable name="g_fbAirActuationDevice">
@@ -429,7 +429,7 @@
                 <derived name="FB_GenericDevice" />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Air Actuation Device</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Air Jet to the Table (Generic Device)</xhtml>
               </documentation>
             </variable>
             <variable name="g_fbTableDevice">
@@ -437,7 +437,7 @@
                 <derived name="FB_GenericDevice" />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Table Device</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Rotating Table Drive (Generic Device)</xhtml>
               </documentation>
             </variable>
             <variable name="g_fbTableGripperDevice">
@@ -445,7 +445,7 @@
                 <derived name="FB_GenericDevice" />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Table Gripper Device</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Table Gripper (Generic Device)</xhtml>
               </documentation>
             </variable>
             <addData>
@@ -760,39 +760,13 @@
             <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
               <pou name="PRG_ExtractionStation" pouType="program">
                 <interface>
-                  <localVars>
-                    <variable name="uiState">
-                      <type>
-                        <UINT />
-                      </type>
-                      <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> State</xhtml>
-                      </documentation>
-                    </variable>
-                    <variable name="uiHoldState">
-                      <type>
-                        <UINT />
-                      </type>
-                      <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold State</xhtml>
-                      </documentation>
-                    </variable>
-                    <variable name="xHoldRequest">
-                      <type>
-                        <BOOL />
-                      </type>
-                      <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold Request</xhtml>
-                      </documentation>
-                    </variable>
-                  </localVars>
                   <inputVars>
                     <variable name="i_xStart">
                       <type>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Request (From PRG_Main)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="i_xStop">
@@ -800,7 +774,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop Request (From PRG_Main)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="i_xHold">
@@ -808,7 +782,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold Request (From PRG_Main)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="i_xEmergency">
@@ -816,7 +790,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Stop Active (From PRG_Main, TRUE = Stop)</xhtml>
                       </documentation>
                     </variable>
                   </inputVars>
@@ -826,10 +800,36 @@
                         <derived name="EN_StationState" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Station State</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Station State (Read by PRG_Main)</xhtml>
                       </documentation>
                     </variable>
                   </outputVars>
+                  <localVars>
+                    <variable name="uiState">
+                      <type>
+                        <UINT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Sequence Step (CASE Step Number, 0 = Idle)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="uiHoldState">
+                      <type>
+                        <UINT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Step to Resume After A Hold</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xHoldRequest">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold Requested (Taken at the Next Step That Can Hold)</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
                   <documentation>
                     <xhtml xmlns="http://www.w3.org/1999/xhtml"> Extraction Station Program</xhtml>
                   </documentation>
@@ -983,47 +983,13 @@ END_IF</xhtml>
             <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
               <pou name="PRG_TableStation" pouType="program">
                 <interface>
-                  <localVars>
-                    <variable name="uiState">
-                      <type>
-                        <UINT />
-                      </type>
-                      <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> State</xhtml>
-                      </documentation>
-                    </variable>
-                    <variable name="uiHoldState">
-                      <type>
-                        <UINT />
-                      </type>
-                      <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold State</xhtml>
-                      </documentation>
-                    </variable>
-                    <variable name="xHoldRequest">
-                      <type>
-                        <BOOL />
-                      </type>
-                      <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold Request</xhtml>
-                      </documentation>
-                    </variable>
-                    <variable name="xColor">
-                      <type>
-                        <BOOL />
-                      </type>
-                      <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Color</xhtml>
-                      </documentation>
-                    </variable>
-                  </localVars>
                   <inputVars>
                     <variable name="i_xStart">
                       <type>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Request (From PRG_Main)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="i_xStop">
@@ -1031,7 +997,7 @@ END_IF</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop Request (From PRG_Main)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="i_xHold">
@@ -1039,7 +1005,7 @@ END_IF</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold Request (From PRG_Main)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="i_xEmergency">
@@ -1047,7 +1013,7 @@ END_IF</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Stop Active (From PRG_Main, TRUE = Stop)</xhtml>
                       </documentation>
                     </variable>
                   </inputVars>
@@ -1057,10 +1023,44 @@ END_IF</xhtml>
                         <derived name="EN_StationState" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Station State</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Station State (Read by PRG_Main)</xhtml>
                       </documentation>
                     </variable>
                   </outputVars>
+                  <localVars>
+                    <variable name="uiState">
+                      <type>
+                        <UINT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Sequence Step (CASE Step Number, 0 = Idle)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="uiHoldState">
+                      <type>
+                        <UINT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Step to Resume After A Hold</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xHoldRequest">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold Requested (Taken at the Next Step That Can Hold)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xColor">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Color of the Product on the Table (TRUE = Blue)</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
                   <documentation>
                     <xhtml xmlns="http://www.w3.org/1999/xhtml"> Table Station Program</xhtml>
                   </documentation>
@@ -1294,40 +1294,6 @@ END_IF</xhtml>
             <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
               <pou name="FB_GenericDevice" pouType="functionBlock">
                 <interface>
-                  <localVars>
-                    <variable name="l_xInternalDisableFeedback">
-                      <type>
-                        <BOOL />
-                      </type>
-                      <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Internal Disable Feedback</xhtml>
-                      </documentation>
-                    </variable>
-                    <variable name="l_xInternalEnableFeedback">
-                      <type>
-                        <BOOL />
-                      </type>
-                      <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Internal Enable Feedback</xhtml>
-                      </documentation>
-                    </variable>
-                    <variable name="l_tonInternalTimer">
-                      <type>
-                        <derived name="TON" />
-                      </type>
-                      <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Internal Timer</xhtml>
-                      </documentation>
-                    </variable>
-                    <variable name="l_xTimeOut">
-                      <type>
-                        <BOOL />
-                      </type>
-                      <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Time Out</xhtml>
-                      </documentation>
-                    </variable>
-                  </localVars>
                   <inputVars>
                     <variable name="i_xEnableGenericDevice">
                       <type>
@@ -1350,7 +1316,7 @@ END_IF</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Device Enabled Sensor</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Enabled End Position Sensor (TRUE = Reached)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="i_xDeviceDisabledSensor">
@@ -1358,7 +1324,7 @@ END_IF</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Device Disabled Sensor</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Disabled End Position Sensor (TRUE = Reached)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="i_eFeedbackType">
@@ -1366,7 +1332,7 @@ END_IF</xhtml>
                         <derived name="EN_FeedbackType" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Feedback Type</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Which End Position Sensors the Device Has</xhtml>
                       </documentation>
                     </variable>
                     <variable name="i_eActuationType">
@@ -1374,7 +1340,7 @@ END_IF</xhtml>
                         <derived name="EN_ActuationType" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Actuation Type</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Single (Spring Return) Or Double Actuation</xhtml>
                       </documentation>
                     </variable>
                     <variable name="i_tDeviceActivationTime">
@@ -1382,7 +1348,7 @@ END_IF</xhtml>
                         <TIME />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Device Activation Time</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Maximum Time to Reach the Enabled Position</xhtml>
                       </documentation>
                     </variable>
                     <variable name="i_tDeviceDeactivationTime">
@@ -1390,7 +1356,7 @@ END_IF</xhtml>
                         <TIME />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Device Deactivation Time</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Maximum Time to Reach the Disabled Position</xhtml>
                       </documentation>
                     </variable>
                   </inputVars>
@@ -1400,7 +1366,7 @@ END_IF</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Enable Device Actuator</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Actuator Output Toward the Enabled Position</xhtml>
                       </documentation>
                     </variable>
                     <variable name="o_xDisableDeviceActuator">
@@ -1408,7 +1374,7 @@ END_IF</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Disable Device Actuator</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Actuator Output Toward the Disabled Position (Double Actuation)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="o_eDeviceState">
@@ -1416,7 +1382,7 @@ END_IF</xhtml>
                         <derived name="EN_DeviceState" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Device State</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Device State (Off, Enabling, Enabled, Disabling, Disabled)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="o_eDeviceFault">
@@ -1424,10 +1390,44 @@ END_IF</xhtml>
                         <derived name="EN_DeviceFault" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Device Fault</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Device Fault (NoFault Or the Fault Found)</xhtml>
                       </documentation>
                     </variable>
                   </outputVars>
+                  <localVars>
+                    <variable name="l_xInternalDisableFeedback">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Disabled Position Reached (Sensor Or Time Based)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xInternalEnableFeedback">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Enabled Position Reached (Sensor Or Time Based)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_tonInternalTimer">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Movement Timer (Activation Or Deactivation Time)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xTimeOut">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Movement Time Elapsed</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
                   <documentation>
                     <xhtml xmlns="http://www.w3.org/1999/xhtml"> Generic Device Function Block</xhtml>
                   </documentation>
@@ -1692,7 +1692,7 @@ CASE (i_eFeedbackType) OF
 	
 ELSE
 	
-	o_eDeviceFault := EN_DeviceFault.GenericFault;	// Unknown Feedback Type: Report a Fault
+	o_eDeviceFault := EN_DeviceFault.GenericFault;	// Unknown Feedback Type: Report A Fault
 	
 END_CASE</xhtml>
                   </ST>
@@ -1713,7 +1713,7 @@ END_CASE</xhtml>
                         <derived name="TON" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> New Product</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Timer Between Two New Products on the Piston</xhtml>
                       </documentation>
                     </variable>
                     <variable name="tNewProduct">
@@ -1724,7 +1724,7 @@ END_CASE</xhtml>
                         <simpleValue value="TIME#2s0ms" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> New Product</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Time Between Two New Products</xhtml>
                       </documentation>
                     </variable>
                     <variable name="tonDrill">
@@ -1732,7 +1732,7 @@ END_CASE</xhtml>
                         <derived name="TON" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drill</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drilling Timer (Drill Down While the Motor Runs)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="tDrill">
@@ -1743,7 +1743,7 @@ END_CASE</xhtml>
                         <simpleValue value="TIME#1s500ms" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drill</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Time to Drill One Product</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xNewProduct">
@@ -1751,7 +1751,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> New Product</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> New Product Timer Done (Puts A Product on the Piston)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xProductOnPistonColor">
@@ -1759,7 +1759,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Product on Piston Color</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Color of the Product on the Piston (TRUE = Blue)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xProductOnLeverColor">
@@ -1767,7 +1767,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Product on Lever Color</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Color of the Product on the Lever (TRUE = Blue)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xProductOnElevatorColor">
@@ -1775,7 +1775,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Product on Elevator Color</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Color of the Product on the Elevator (TRUE = Blue)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xProductOnAirColor">
@@ -1783,7 +1783,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Product on Air Color</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Color of the Product at the Air Station (TRUE = Blue)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xProductOnAirDrilled">
@@ -1791,7 +1791,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Product on Air Drilled</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Product at the Air Station Is Drilled</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xProductOnTableColor">
@@ -1799,7 +1799,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Product on Table Color</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Color of the Product on the Table (TRUE = Blue)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xProductOnTableDrilled">
@@ -1807,7 +1807,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Product on Table Drilled</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Product on the Table Is Drilled</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xProductOnPiston">
@@ -1815,7 +1815,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Product on Piston</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> A Product Lies on the Piston</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xProductOnLever">
@@ -1823,7 +1823,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Product on Lever</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> The Lever Holds A Product</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xProductOnElevator">
@@ -1831,7 +1831,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Product on Elevator</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> A Product Lies on the Elevator</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xProductOnAir">
@@ -1839,7 +1839,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Product on Air</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> A Product Lies at the Air Station</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xProductOnTable">
@@ -1847,7 +1847,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Product on Table</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> A Product Lies on the Table</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xPistonForward">
@@ -1855,7 +1855,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston Forward</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston Moves Forward (From GVL_Actuators.g_xMovePistonForward)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xPistonBackward">
@@ -1863,7 +1863,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston Backward</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston Moves Back (Spring Return, NOT g_xMovePistonForward)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="lrPistonPosition">
@@ -1871,7 +1871,7 @@ END_CASE</xhtml>
                         <LREAL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston Position</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston Position (c_lrPistonLowerLimit..c_lrPistonUpperLimit)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="lrProductOnPistonPosition">
@@ -1879,7 +1879,7 @@ END_CASE</xhtml>
                         <LREAL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Product on Piston Position</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Position of the Product Pushed by the Piston</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xLeverForward">
@@ -1887,7 +1887,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Lever Forward</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Lever Moves Right (From GVL_Actuators.g_xMoveLeverRight)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xLeverBackward">
@@ -1895,7 +1895,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Lever Backward</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Lever Moves Left (Spring Return, NOT g_xMoveLeverRight)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="lrLeverPosition">
@@ -1903,7 +1903,7 @@ END_CASE</xhtml>
                         <LREAL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Lever Position</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Lever Position (c_lrLeverLowerLimit..c_lrLeverUpperLimit)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xLeverGripper">
@@ -1911,7 +1911,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Lever Gripper</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Lever Gripper Closed (From GVL_Actuators.g_xLeverGripper)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xElevatorForward">
@@ -1919,7 +1919,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Elevator Forward</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Elevator Moves Up (From GVL_Actuators.g_xMoveElevatorUp)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xElevatorBackward">
@@ -1927,7 +1927,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Elevator Backward</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Elevator Moves Down (From GVL_Actuators.g_xMoveElevatorDown)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="lrElevatorPosition">
@@ -1935,7 +1935,7 @@ END_CASE</xhtml>
                         <LREAL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Elevator Position</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Elevator Position (c_lrElevatorLowerLimit..c_lrElevatorUpperLimit)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xDrillingForward">
@@ -1943,7 +1943,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drilling Forward</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drill Moves Down (From GVL_Actuators.g_xMoveDrillDown)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xDrillingBackward">
@@ -1951,7 +1951,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drilling Backward</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drill Moves Up (From GVL_Actuators.g_xMoveDrillUp)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="lrDrillingPosition">
@@ -1959,7 +1959,7 @@ END_CASE</xhtml>
                         <LREAL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drilling Position</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drill Position (c_lrDrillingLowerLimit..c_lrDrillingUpperLimit)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xAirForward">
@@ -1967,7 +1967,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Air Forward</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Air Jet Active (From GVL_Actuators.g_xAirActuation)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="lrAirPosition">
@@ -1975,7 +1975,7 @@ END_CASE</xhtml>
                         <LREAL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Air Position</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Air Actuator Position (c_lrAirLowerLimit..c_lrAirUpperLimit)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="lrProductOnAirPosition">
@@ -1983,7 +1983,7 @@ END_CASE</xhtml>
                         <LREAL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Product on Air Position</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Position of the Product Blown by the Air Jet</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xTableForward">
@@ -1991,7 +1991,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Table Forward</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Table Turns (From GVL_Actuators.g_xMoveTable)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="lrTablePosition">
@@ -1999,7 +1999,7 @@ END_CASE</xhtml>
                         <LREAL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Table Position</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Table Angle In Degrees (0..360)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xTableGripper">
@@ -2007,7 +2007,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Table Gripper</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Table Gripper Closed (From GVL_Actuators.g_xTableGripper)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xDrillingActuator">
@@ -2015,7 +2015,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drilling Actuator</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drill Motor Running (From GVL_Actuators.g_xDrillActuation)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="uiProductCounter">
@@ -2023,7 +2023,7 @@ END_CASE</xhtml>
                         <UINT />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Product Counter</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Product Counter (Reserved, Not Used Yet)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xClearProducts">
@@ -2031,7 +2031,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Clear Products</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Remove All Simulated Products (One Scan, Set on Start)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xMovePistonForwardForceFALSE">
@@ -2039,7 +2039,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Move Piston Forward Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Actuators.g_xMovePistonForward at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xMovePistonForwardForceTRUE">
@@ -2047,7 +2047,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Move Piston Forward Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Actuators.g_xMovePistonForward at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xLeverGripperForceFALSE">
@@ -2055,7 +2055,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Lever Gripper Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Actuators.g_xLeverGripper at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xLeverGripperForceTRUE">
@@ -2063,7 +2063,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Lever Gripper Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Actuators.g_xLeverGripper at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xMoveLeverRightForceFALSE">
@@ -2071,7 +2071,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Move Lever Right Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Actuators.g_xMoveLeverRight at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xMoveLeverRightForceTRUE">
@@ -2079,7 +2079,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Move Lever Right Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Actuators.g_xMoveLeverRight at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xMoveElevatorUpForceFALSE">
@@ -2087,7 +2087,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Move Elevator Up Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Actuators.g_xMoveElevatorUp at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xMoveElevatorUpForceTRUE">
@@ -2095,7 +2095,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Move Elevator Up Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Actuators.g_xMoveElevatorUp at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xMoveElevatorDownForceFALSE">
@@ -2103,7 +2103,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Move Elevator Down Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Actuators.g_xMoveElevatorDown at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xMoveElevatorDownForceTRUE">
@@ -2111,7 +2111,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Move Elevator Down Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Actuators.g_xMoveElevatorDown at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xMoveDrillUpForceFALSE">
@@ -2119,7 +2119,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Move Drill Up Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Actuators.g_xMoveDrillUp at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xMoveDrillUpForceTRUE">
@@ -2127,7 +2127,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Move Drill Up Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Actuators.g_xMoveDrillUp at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xMoveDrillDownForceFALSE">
@@ -2135,7 +2135,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Move Drill Down Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Actuators.g_xMoveDrillDown at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xMoveDrillDownForceTRUE">
@@ -2143,7 +2143,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Move Drill Down Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Actuators.g_xMoveDrillDown at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xDrillActuationForceFALSE">
@@ -2151,7 +2151,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drill Actuation Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Actuators.g_xDrillActuation at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xDrillActuationForceTRUE">
@@ -2159,7 +2159,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drill Actuation Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Actuators.g_xDrillActuation at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xAirActuationForceFALSE">
@@ -2167,7 +2167,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Air Actuation Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Actuators.g_xAirActuation at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xAirActuationForceTRUE">
@@ -2175,7 +2175,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Air Actuation Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Actuators.g_xAirActuation at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xMoveTableForceFALSE">
@@ -2183,7 +2183,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Move Table Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Actuators.g_xMoveTable at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xMoveTableForceTRUE">
@@ -2191,7 +2191,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Move Table Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Actuators.g_xMoveTable at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xTableGripperForceFALSE">
@@ -2199,7 +2199,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Table Gripper Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Actuators.g_xTableGripper at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xTableGripperForceTRUE">
@@ -2207,7 +2207,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Table Gripper Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Actuators.g_xTableGripper at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xPistonStartPositionSensorForceTRUE">
@@ -2215,7 +2215,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston Start Position Sensor Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Sensors.g_xPistonStartPositionSensor at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xPistonStartPositionSensorForceFALSE">
@@ -2223,7 +2223,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston Start Position Sensor Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Sensors.g_xPistonStartPositionSensor at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xProductForLeverPickupForceTRUE">
@@ -2231,7 +2231,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Product for Lever Pickup Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Sensors.g_xProductForLeverPickup at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xProductForLeverPickupForceFALSE">
@@ -2239,7 +2239,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Product for Lever Pickup Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Sensors.g_xProductForLeverPickup at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xLeverLeftPositionSensorForceTRUE">
@@ -2247,7 +2247,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Lever Left Position Sensor Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Sensors.g_xLeverLeftPositionSensor at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xLeverLeftPositionSensorForceFALSE">
@@ -2255,7 +2255,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Lever Left Position Sensor Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Sensors.g_xLeverLeftPositionSensor at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xLeverRightPositionSensorForceTRUE">
@@ -2263,7 +2263,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Lever Right Position Sensor Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Sensors.g_xLeverRightPositionSensor at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xLeverRightPositionSensorForceFALSE">
@@ -2271,7 +2271,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Lever Right Position Sensor Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Sensors.g_xLeverRightPositionSensor at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xProductOnElevatorForceTRUE">
@@ -2279,7 +2279,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Product on Elevator Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Sensors.g_xProductOnElevator at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xProductOnElevatorForceFALSE">
@@ -2287,7 +2287,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Product on Elevator Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Sensors.g_xProductOnElevator at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xElevatorBottomSensorForceTRUE">
@@ -2295,7 +2295,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Elevator Bottom Sensor Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Sensors.g_xElevatorBottomSensor at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xElevatorBottomSensorForceFALSE">
@@ -2303,7 +2303,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Elevator Bottom Sensor Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Sensors.g_xElevatorBottomSensor at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xElevatorTopSensorForceTRUE">
@@ -2311,7 +2311,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Elevator Top Sensor Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Sensors.g_xElevatorTopSensor at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xElevatorTopSensorForceFALSE">
@@ -2319,7 +2319,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Elevator Top Sensor Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Sensors.g_xElevatorTopSensor at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xDrillBottomSensorForceTRUE">
@@ -2327,7 +2327,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drill Bottom Sensor Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Sensors.g_xDrillBottomSensor at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xDrillBottomSensorForceFALSE">
@@ -2335,7 +2335,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drill Bottom Sensor Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Sensors.g_xDrillBottomSensor at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xDrillTopSensorForceTRUE">
@@ -2343,7 +2343,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drill Top Sensor Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Sensors.g_xDrillTopSensor at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xDrillTopSensorForceFALSE">
@@ -2351,7 +2351,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drill Top Sensor Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Sensors.g_xDrillTopSensor at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xProductOnDrillingStationForceTRUE">
@@ -2359,7 +2359,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Product on Drilling Station Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Sensors.g_xProductOnDrillingStation at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xProductOnDrillingStationForceFALSE">
@@ -2367,7 +2367,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Product on Drilling Station Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Sensors.g_xProductOnDrillingStation at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xProductOnTableEntryForceTRUE">
@@ -2375,7 +2375,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Product on Table Entry Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Sensors.g_xProductOnTableEntry at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xProductOnTableEntryForceFALSE">
@@ -2383,7 +2383,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Product on Table Entry Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Sensors.g_xProductOnTableEntry at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xTablePickupPositionSensorForceTRUE">
@@ -2391,7 +2391,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Table Pickup Position Sensor Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Sensors.g_xTablePickupPositionSensor at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xTablePickupPositionSensorForceFALSE">
@@ -2399,7 +2399,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Table Pickup Position Sensor Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Sensors.g_xTablePickupPositionSensor at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xTableBlueDropPositionSensorForceTRUE">
@@ -2407,7 +2407,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Table Blue Drop Position Sensor Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Sensors.g_xTableBlueDropPositionSensor at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xTableBlueDropPositionSensorForceFALSE">
@@ -2415,7 +2415,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Table Blue Drop Position Sensor Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Sensors.g_xTableBlueDropPositionSensor at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xTableRedDropPositionSensorForceTRUE">
@@ -2423,7 +2423,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Table Red Drop Position Sensor Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Sensors.g_xTableRedDropPositionSensor at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xTableRedDropPositionSensorForceFALSE">
@@ -2431,7 +2431,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Table Red Drop Position Sensor Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Sensors.g_xTableRedDropPositionSensor at FALSE</xhtml>
                       </documentation>
                     </variable>
                   </localVars>
@@ -2444,7 +2444,7 @@ END_CASE</xhtml>
                         <simpleValue value="0" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston Lower Limit</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston Home Position</xhtml>
                       </documentation>
                     </variable>
                     <variable name="c_lrPistonUpperLimit">
@@ -2455,7 +2455,7 @@ END_CASE</xhtml>
                         <simpleValue value="170" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston Upper Limit</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston Fully Extended Position</xhtml>
                       </documentation>
                     </variable>
                     <variable name="c_lrPistonIncrement">
@@ -2466,7 +2466,7 @@ END_CASE</xhtml>
                         <simpleValue value="1" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston Increment</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston Travel Per Scan</xhtml>
                       </documentation>
                     </variable>
                     <variable name="c_lrLeverLowerLimit">
@@ -2477,7 +2477,7 @@ END_CASE</xhtml>
                         <simpleValue value="0" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Lever Lower Limit</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Lever Left End Position</xhtml>
                       </documentation>
                     </variable>
                     <variable name="c_lrLeverUpperLimit">
@@ -2488,7 +2488,7 @@ END_CASE</xhtml>
                         <simpleValue value="180" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Lever Upper Limit</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Lever Right End Position</xhtml>
                       </documentation>
                     </variable>
                     <variable name="c_lrLeverObstructionPosition">
@@ -2499,7 +2499,7 @@ END_CASE</xhtml>
                         <simpleValue value="140" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Lever Obstruction Position</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Lever Position Above Which the Elevator Is Blocked</xhtml>
                       </documentation>
                     </variable>
                     <variable name="c_lrLeverIncrement">
@@ -2510,7 +2510,7 @@ END_CASE</xhtml>
                         <simpleValue value="1" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Lever Increment</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Lever Travel Per Scan</xhtml>
                       </documentation>
                     </variable>
                     <variable name="c_lrElevatorLowerLimit">
@@ -2521,7 +2521,7 @@ END_CASE</xhtml>
                         <simpleValue value="0" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Elevator Lower Limit</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Elevator Bottom Position</xhtml>
                       </documentation>
                     </variable>
                     <variable name="c_lrElevatorUpperLimit">
@@ -2532,7 +2532,7 @@ END_CASE</xhtml>
                         <simpleValue value="280" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Elevator Upper Limit</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Elevator Top Position</xhtml>
                       </documentation>
                     </variable>
                     <variable name="c_lrElevatorIncrement">
@@ -2543,7 +2543,7 @@ END_CASE</xhtml>
                         <simpleValue value="2" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Elevator Increment</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Elevator Travel Per Scan</xhtml>
                       </documentation>
                     </variable>
                     <variable name="c_lrDrillingLowerLimit">
@@ -2554,7 +2554,7 @@ END_CASE</xhtml>
                         <simpleValue value="0" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drilling Lower Limit</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drill Top Position</xhtml>
                       </documentation>
                     </variable>
                     <variable name="c_lrDrillingUpperLimit">
@@ -2565,7 +2565,7 @@ END_CASE</xhtml>
                         <simpleValue value="80" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drilling Upper Limit</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drill Bottom Position</xhtml>
                       </documentation>
                     </variable>
                     <variable name="c_lrDrillingIncrement">
@@ -2576,7 +2576,7 @@ END_CASE</xhtml>
                         <simpleValue value="1" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drilling Increment</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drill Travel Per Scan</xhtml>
                       </documentation>
                     </variable>
                     <variable name="c_lrAirLowerLimit">
@@ -2587,7 +2587,7 @@ END_CASE</xhtml>
                         <simpleValue value="0" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Air Lower Limit</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Air Station Product Start Position</xhtml>
                       </documentation>
                     </variable>
                     <variable name="c_lrAirUpperLimit">
@@ -2598,7 +2598,7 @@ END_CASE</xhtml>
                         <simpleValue value="280" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Air Upper Limit</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Air Station Product End Position (Table Entry)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="c_lrAirIncrement">
@@ -2609,7 +2609,7 @@ END_CASE</xhtml>
                         <simpleValue value="5" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Air Increment</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Air Actuator Travel Per Scan</xhtml>
                       </documentation>
                     </variable>
                     <variable name="c_lrTableIncrement">
@@ -2620,7 +2620,7 @@ END_CASE</xhtml>
                         <simpleValue value="1.2" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Table Increment</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Table Rotation Per Scan In Degrees</xhtml>
                       </documentation>
                     </variable>
                   </localVars>
@@ -3194,7 +3194,7 @@ END_IF</xhtml>
                         <UINT />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> State</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Sequence Step (CASE Step Number, 0 = Idle)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xFault">
@@ -3202,7 +3202,7 @@ END_IF</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Fault</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Any Device Fault (TRUE = Fault, Reset With the Reset Button)</xhtml>
                       </documentation>
                     </variable>
                   </localVars>
@@ -4869,39 +4869,13 @@ END_IF</xhtml>
             <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
               <pou name="PRG_LeverStation" pouType="program">
                 <interface>
-                  <localVars>
-                    <variable name="uiState">
-                      <type>
-                        <UINT />
-                      </type>
-                      <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> State</xhtml>
-                      </documentation>
-                    </variable>
-                    <variable name="uiHoldState">
-                      <type>
-                        <UINT />
-                      </type>
-                      <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold State</xhtml>
-                      </documentation>
-                    </variable>
-                    <variable name="xHoldRequest">
-                      <type>
-                        <BOOL />
-                      </type>
-                      <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold Request</xhtml>
-                      </documentation>
-                    </variable>
-                  </localVars>
                   <inputVars>
                     <variable name="i_xStart">
                       <type>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Request (From PRG_Main)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="i_xStop">
@@ -4909,7 +4883,7 @@ END_IF</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop Request (From PRG_Main)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="i_xHold">
@@ -4917,7 +4891,7 @@ END_IF</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold Request (From PRG_Main)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="i_xEmergency">
@@ -4925,7 +4899,7 @@ END_IF</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Stop Active (From PRG_Main, TRUE = Stop)</xhtml>
                       </documentation>
                     </variable>
                   </inputVars>
@@ -4935,10 +4909,36 @@ END_IF</xhtml>
                         <derived name="EN_StationState" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Station State</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Station State (Read by PRG_Main)</xhtml>
                       </documentation>
                     </variable>
                   </outputVars>
+                  <localVars>
+                    <variable name="uiState">
+                      <type>
+                        <UINT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Sequence Step (CASE Step Number, 0 = Idle)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="uiHoldState">
+                      <type>
+                        <UINT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Step to Resume After A Hold</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xHoldRequest">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold Requested (Taken at the Next Step That Can Hold)</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
                   <documentation>
                     <xhtml xmlns="http://www.w3.org/1999/xhtml"> Lever Station Program</xhtml>
                   </documentation>
@@ -5113,39 +5113,13 @@ END_IF</xhtml>
             <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
               <pou name="PRG_ElevatorStation" pouType="program">
                 <interface>
-                  <localVars>
-                    <variable name="uiState">
-                      <type>
-                        <UINT />
-                      </type>
-                      <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> State</xhtml>
-                      </documentation>
-                    </variable>
-                    <variable name="uiHoldState">
-                      <type>
-                        <UINT />
-                      </type>
-                      <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold State</xhtml>
-                      </documentation>
-                    </variable>
-                    <variable name="xHoldRequest">
-                      <type>
-                        <BOOL />
-                      </type>
-                      <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold Request</xhtml>
-                      </documentation>
-                    </variable>
-                  </localVars>
                   <inputVars>
                     <variable name="i_xStart">
                       <type>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Request (From PRG_Main)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="i_xStop">
@@ -5153,7 +5127,7 @@ END_IF</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop Request (From PRG_Main)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="i_xHold">
@@ -5161,7 +5135,7 @@ END_IF</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold Request (From PRG_Main)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="i_xEmergency">
@@ -5169,7 +5143,7 @@ END_IF</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Stop Active (From PRG_Main, TRUE = Stop)</xhtml>
                       </documentation>
                     </variable>
                   </inputVars>
@@ -5179,10 +5153,36 @@ END_IF</xhtml>
                         <derived name="EN_StationState" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Station State</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Station State (Read by PRG_Main)</xhtml>
                       </documentation>
                     </variable>
                   </outputVars>
+                  <localVars>
+                    <variable name="uiState">
+                      <type>
+                        <UINT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Sequence Step (CASE Step Number, 0 = Idle)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="uiHoldState">
+                      <type>
+                        <UINT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Step to Resume After A Hold</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xHoldRequest">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold Requested (Taken at the Next Step That Can Hold)</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
                   <documentation>
                     <xhtml xmlns="http://www.w3.org/1999/xhtml"> Elevator Station Program</xhtml>
                   </documentation>
@@ -5351,47 +5351,13 @@ END_IF</xhtml>
             <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
               <pou name="PRG_DrillingStation" pouType="program">
                 <interface>
-                  <localVars>
-                    <variable name="uiState">
-                      <type>
-                        <UINT />
-                      </type>
-                      <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> State</xhtml>
-                      </documentation>
-                    </variable>
-                    <variable name="uiHoldState">
-                      <type>
-                        <UINT />
-                      </type>
-                      <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold State</xhtml>
-                      </documentation>
-                    </variable>
-                    <variable name="xHoldRequest">
-                      <type>
-                        <BOOL />
-                      </type>
-                      <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold Request</xhtml>
-                      </documentation>
-                    </variable>
-                    <variable name="tonDrillingTimer">
-                      <type>
-                        <derived name="TON" />
-                      </type>
-                      <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drilling Timer</xhtml>
-                      </documentation>
-                    </variable>
-                  </localVars>
                   <inputVars>
                     <variable name="i_xStart">
                       <type>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Request (From PRG_Main)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="i_xStop">
@@ -5399,7 +5365,7 @@ END_IF</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop Request (From PRG_Main)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="i_xHold">
@@ -5407,7 +5373,7 @@ END_IF</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold Request (From PRG_Main)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="i_xEmergency">
@@ -5415,7 +5381,7 @@ END_IF</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Stop Active (From PRG_Main, TRUE = Stop)</xhtml>
                       </documentation>
                     </variable>
                   </inputVars>
@@ -5425,10 +5391,44 @@ END_IF</xhtml>
                         <derived name="EN_StationState" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Station State</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Station State (Read by PRG_Main)</xhtml>
                       </documentation>
                     </variable>
                   </outputVars>
+                  <localVars>
+                    <variable name="uiState">
+                      <type>
+                        <UINT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Sequence Step (CASE Step Number, 0 = Idle)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="uiHoldState">
+                      <type>
+                        <UINT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Step to Resume After A Hold</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xHoldRequest">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold Requested (Taken at the Next Step That Can Hold)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="tonDrillingTimer">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drilling Time Step Timer</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
                   <documentation>
                     <xhtml xmlns="http://www.w3.org/1999/xhtml"> Drilling Station Program</xhtml>
                   </documentation>

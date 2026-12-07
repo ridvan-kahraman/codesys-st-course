@@ -54,7 +54,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Button</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Button (Hold for tMachineStartTime)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xStopButton">
@@ -62,7 +62,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop Button</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop Button (TRUE = Pressed)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xEmergencyOk">
@@ -70,7 +70,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Ok</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Stop Not Pressed (TRUE = OK)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xSafetyBarrierClosed">
@@ -78,7 +78,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Safety Barrier Closed</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Safety Barrier Closed (TRUE = OK)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xLowVelocityButton">
@@ -86,7 +86,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Low Velocity Button</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Select Low Velocity</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xHighVelocityButton">
@@ -94,7 +94,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> High Velocity Button</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Select High Velocity</xhtml>
                       </documentation>
                     </variable>
                     <variable name="iLowVelocityValue">
@@ -105,7 +105,7 @@
                         <simpleValue value="200" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Low Velocity Value</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Low Velocity Setpoint (Also the Start Velocity)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="iHighVelocityValue">
@@ -116,7 +116,7 @@
                         <simpleValue value="1000" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> High Velocity Value</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> High Velocity Setpoint</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xMachineReady">
@@ -124,7 +124,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine Ready</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Low Velocity Is Set, Machine May Start</xhtml>
                       </documentation>
                     </variable>
                     <variable name="tonStartTimer">
@@ -132,7 +132,7 @@
                         <derived name="TON" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Timer</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Button Hold Timer</xhtml>
                       </documentation>
                     </variable>
                     <variable name="tMachineStartTime">
@@ -143,7 +143,7 @@
                         <simpleValue value="TIME#2s0ms" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine Start Time</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Button Hold Time</xhtml>
                       </documentation>
                     </variable>
                     <variable name="tPieceProductionTime">
@@ -154,7 +154,7 @@
                         <simpleValue value="TIME#1s0ms" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piece Production Time</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Time to Produce One Piece</xhtml>
                       </documentation>
                     </variable>
                     <variable name="fbBlinkPieceProduct">
@@ -162,7 +162,7 @@
                         <derived name="BLINK" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Blink Piece Product</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piece Clock (One Pulse Per Piece)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="ctuPieceProductCount">
@@ -170,7 +170,7 @@
                         <derived name="CTU" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piece Product Count</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Produced Piece Counter</xhtml>
                       </documentation>
                     </variable>
                     <variable name="wPiecesNumber">
@@ -178,7 +178,7 @@
                         <WORD />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Pieces Number</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Produced Pieces (From ctuPieceProductCount)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xMachineRunning">
@@ -186,7 +186,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine Running</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine Running Output</xhtml>
                       </documentation>
                     </variable>
                     <variable name="iMachineVelocity">
@@ -197,7 +197,7 @@
                         <simpleValue value="0" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine Velocity</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Velocity Setpoint Sent to the Machine</xhtml>
                       </documentation>
                     </variable>
                   </localVars>
@@ -1022,7 +1022,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Button</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Button (Hold for tMachineStartTime)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xStopButton">
@@ -1030,7 +1030,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop Button</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop Button (TRUE = Pressed)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xEmergencyOk">
@@ -1038,7 +1038,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Ok</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Stop Not Pressed (TRUE = OK)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xSafetyBarrierClosed">
@@ -1046,7 +1046,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Safety Barrier Closed</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Safety Barrier Closed (TRUE = OK)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xLowVelocityButton">
@@ -1054,7 +1054,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Low Velocity Button</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Select Low Velocity</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xHighVelocityButton">
@@ -1062,7 +1062,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> High Velocity Button</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Select High Velocity</xhtml>
                       </documentation>
                     </variable>
                     <variable name="iLowVelocityValue">
@@ -1073,7 +1073,7 @@
                         <simpleValue value="200" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Low Velocity Value</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Low Velocity Setpoint (Also the Start Velocity)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="iHighVelocityValue">
@@ -1084,7 +1084,7 @@
                         <simpleValue value="1000" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> High Velocity Value</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> High Velocity Setpoint</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xMachineReady">
@@ -1092,7 +1092,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine Ready</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Low Velocity Is Set, Machine May Start</xhtml>
                       </documentation>
                     </variable>
                     <variable name="tonStartTimer">
@@ -1100,7 +1100,7 @@
                         <derived name="TON" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Timer</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Button Hold Timer</xhtml>
                       </documentation>
                     </variable>
                     <variable name="tMachineStartTime">
@@ -1111,7 +1111,7 @@
                         <simpleValue value="TIME#2s0ms" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine Start Time</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Button Hold Time</xhtml>
                       </documentation>
                     </variable>
                     <variable name="tPieceProductionTime">
@@ -1122,7 +1122,7 @@
                         <simpleValue value="TIME#1s0ms" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piece Production Time</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Time to Produce One Piece</xhtml>
                       </documentation>
                     </variable>
                     <variable name="fbBlinkPieceProduct">
@@ -1130,7 +1130,7 @@
                         <derived name="BLINK" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Blink Piece Product</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piece Clock (One Pulse Per Piece)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="ctuPieceProductCount">
@@ -1138,7 +1138,7 @@
                         <derived name="CTU" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piece Product Count</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Produced Piece Counter</xhtml>
                       </documentation>
                     </variable>
                     <variable name="wPiecesNumber">
@@ -1146,7 +1146,7 @@
                         <WORD />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Pieces Number</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Produced Pieces (From ctuPieceProductCount)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xMachineRunning">
@@ -1154,7 +1154,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine Running</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine Running Output</xhtml>
                       </documentation>
                     </variable>
                     <variable name="iMachineVelocity">
@@ -1165,7 +1165,7 @@
                         <simpleValue value="0" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine Velocity</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Velocity Setpoint Sent to the Machine</xhtml>
                       </documentation>
                     </variable>
                   </localVars>
@@ -2194,7 +2194,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Button</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Button (Hold for tMachineStartTime)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xStopButton">
@@ -2202,7 +2202,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop Button</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop Button (TRUE = Pressed)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xEmergencyOk">
@@ -2210,7 +2210,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Ok</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Stop Not Pressed (TRUE = OK)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xSafetyBarrierClosed">
@@ -2218,7 +2218,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Safety Barrier Closed</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Safety Barrier Closed (TRUE = OK)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xLowVelocityButton">
@@ -2226,7 +2226,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Low Velocity Button</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Select Low Velocity</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xHighVelocityButton">
@@ -2234,7 +2234,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> High Velocity Button</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Select High Velocity</xhtml>
                       </documentation>
                     </variable>
                     <variable name="iLowVelocityValue">
@@ -2245,7 +2245,7 @@
                         <simpleValue value="200" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Low Velocity Value</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Low Velocity Setpoint (Also the Start Velocity)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="iHighVelocityValue">
@@ -2256,7 +2256,7 @@
                         <simpleValue value="1000" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> High Velocity Value</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> High Velocity Setpoint</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xMachineReady">
@@ -2264,7 +2264,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine Ready</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Low Velocity Is Set, Machine May Start</xhtml>
                       </documentation>
                     </variable>
                     <variable name="tonStartTimer">
@@ -2272,7 +2272,7 @@
                         <derived name="TON" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Timer</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Button Hold Timer</xhtml>
                       </documentation>
                     </variable>
                     <variable name="tMachineStartTime">
@@ -2283,7 +2283,7 @@
                         <simpleValue value="TIME#2s0ms" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine Start Time</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Button Hold Time</xhtml>
                       </documentation>
                     </variable>
                     <variable name="tPieceProductionTime">
@@ -2294,7 +2294,7 @@
                         <simpleValue value="TIME#1s0ms" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piece Production Time</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Time to Produce One Piece</xhtml>
                       </documentation>
                     </variable>
                     <variable name="fbBlinkPieceProduct">
@@ -2302,7 +2302,7 @@
                         <derived name="BLINK" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Blink Piece Product</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piece Clock (One Pulse Per Piece)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="ctuPieceProductCount">
@@ -2310,7 +2310,7 @@
                         <derived name="CTU" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piece Product Count</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Produced Piece Counter</xhtml>
                       </documentation>
                     </variable>
                     <variable name="wPiecesNumber">
@@ -2318,7 +2318,7 @@
                         <WORD />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Pieces Number</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Produced Pieces (From ctuPieceProductCount)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xMachineRunning">
@@ -2326,7 +2326,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine Running</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine Running Output</xhtml>
                       </documentation>
                     </variable>
                     <variable name="iMachineVelocity">
@@ -2337,7 +2337,7 @@
                         <simpleValue value="0" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine Velocity</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Velocity Setpoint Sent to the Machine</xhtml>
                       </documentation>
                     </variable>
                   </localVars>
@@ -3019,7 +3019,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Button</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Button (Hold for tMachineStartTime)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xStopButton">
@@ -3027,7 +3027,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop Button</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop Button (TRUE = Pressed)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xEmergencyOk">
@@ -3035,7 +3035,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Ok</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Stop Not Pressed (TRUE = OK)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xSafetyBarrierClosed">
@@ -3043,7 +3043,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Safety Barrier Closed</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Safety Barrier Closed (TRUE = OK)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xLowVelocityButton">
@@ -3051,7 +3051,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Low Velocity Button</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Select Low Velocity</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xHighVelocityButton">
@@ -3059,7 +3059,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> High Velocity Button</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Select High Velocity</xhtml>
                       </documentation>
                     </variable>
                     <variable name="iLowVelocityValue">
@@ -3070,7 +3070,7 @@
                         <simpleValue value="200" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Low Velocity Value</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Low Velocity Setpoint (Also the Start Velocity)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="iHighVelocityValue">
@@ -3081,7 +3081,7 @@
                         <simpleValue value="1000" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> High Velocity Value</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> High Velocity Setpoint</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xMachineReady">
@@ -3089,7 +3089,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine Ready</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Low Velocity Is Set, Machine May Start</xhtml>
                       </documentation>
                     </variable>
                     <variable name="tonStartTimer">
@@ -3097,7 +3097,7 @@
                         <derived name="TON" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Timer</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Button Hold Timer</xhtml>
                       </documentation>
                     </variable>
                     <variable name="tMachineStartTime">
@@ -3108,7 +3108,7 @@
                         <simpleValue value="TIME#2s0ms" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine Start Time</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Button Hold Time</xhtml>
                       </documentation>
                     </variable>
                     <variable name="tPieceProductionTime">
@@ -3119,7 +3119,7 @@
                         <simpleValue value="TIME#1s0ms" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piece Production Time</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Time to Produce One Piece</xhtml>
                       </documentation>
                     </variable>
                     <variable name="fbBlinkPieceProduct">
@@ -3127,7 +3127,7 @@
                         <derived name="BLINK" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Blink Piece Product</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piece Clock (One Pulse Per Piece)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="ctuPieceProductCount">
@@ -3135,7 +3135,7 @@
                         <derived name="CTU" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piece Product Count</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Produced Piece Counter</xhtml>
                       </documentation>
                     </variable>
                     <variable name="wPiecesNumber">
@@ -3143,7 +3143,7 @@
                         <WORD />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Pieces Number</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Produced Pieces (From ctuPieceProductCount)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xMachineRunning">
@@ -3151,7 +3151,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine Running</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine Running Output</xhtml>
                       </documentation>
                     </variable>
                     <variable name="iMachineVelocity">
@@ -3162,7 +3162,7 @@
                         <simpleValue value="0" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine Velocity</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Velocity Setpoint Sent to the Machine</xhtml>
                       </documentation>
                     </variable>
                   </localVars>

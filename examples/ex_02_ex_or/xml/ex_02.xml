@@ -54,7 +54,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Button 1</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Button 1 (First XOR Input)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xButton2">
@@ -62,7 +62,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Button 2</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Button 2 (Second XOR Input)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xMotor">

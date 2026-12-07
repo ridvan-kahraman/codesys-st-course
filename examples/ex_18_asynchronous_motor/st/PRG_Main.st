@@ -22,7 +22,7 @@ VAR
 	xDeltaContact	: BOOL;				// Delta Contactor
 	tonTimer1		: TON;				// Star to Delta Timer
 	tPresetTime		: TIME := T#10S;	// Star to Delta Time
-	tElapsedTime	: TIME;				// Elapsed Time
-	iMemory			: INT;				// Memory
+	tElapsedTime	: TIME;				// Star Time Elapsed (From tonTimer1.ET)
+	iMemory			: INT;				// Step Memory for the Ladder Rungs
 	
 END_VAR

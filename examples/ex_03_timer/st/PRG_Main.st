@@ -18,7 +18,7 @@ VAR
 	tonMotorDelay	: TON;	// On-Delay Timer
 	xStart			: BOOL;	// Start Button
 	xMotor			: BOOL;	// Motor Output
-	tElapsedTime	: TIME;	// Elapsed Time
+	tElapsedTime	: TIME;	// Time Since Start (From tonMotorDelay.ET)
 	
 END_VAR
 

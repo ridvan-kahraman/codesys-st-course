@@ -15,8 +15,8 @@ PROGRAM PRG_Main
 VAR
 	
 	// Machine Sequence
-	uiState	: UINT;	// State
-	xFault	: BOOL;	// Fault
+	uiState	: UINT;	// Sequence Step (CASE Step Number, 0 = Idle)
+	xFault	: BOOL;	// Any Device Fault (TRUE = Fault, Reset With the Reset Button)
 	
 END_VAR
 

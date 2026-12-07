@@ -15,7 +15,7 @@ PROGRAM PRG_MainProgramModular
 VAR
 	
 	// Machine Sequence
-	uiState	: UINT;	// State
+	uiState	: UINT;	// Sequence Step (CASE Step Number, 0 = Idle)
 	
 END_VAR
 

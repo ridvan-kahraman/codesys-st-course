@@ -15,159 +15,155 @@ PROGRAM PRG_Simulation
 VAR
 	
 	// New Product Timer
-	tonNewProduct	: TON;				// New Product
-	tNewProduct		: TIME := T#2S;		// New Product
+	tonNewProduct	: TON;			// Timer Between Two New Products on the Piston
+	tNewProduct		: TIME := T#2S;	// Time Between Two New Products
 	
 	// Drill Timer
-	tonDrill	: TON;				// Drill
-	tDrill		: TIME := T#1.5S;	// Drill
-	xNewProduct	: BOOL;				// New Product
+	tonDrill	: TON;				// Drilling Timer (Drill Down While the Motor Runs)
+	tDrill		: TIME := T#1.5S;	// Time to Drill One Product
+	xNewProduct	: BOOL;				// New Product Timer Done (Puts A Product on the Piston)
 	
-	// Product Colors per Station
-	xProductOnPistonColor	: BOOL;				// Product on Piston Color
-	xProductOnLeverColor	: BOOL;				// Product on Lever Color
-	xProductOnElevatorColor	: BOOL;				// Product on Elevator Color
-	xProductOnAirColor		: BOOL;				// Product on Air Color
-	xProductOnAirDrilled	: BOOL;				// Product on Air Drilled
-	xProductOnTableColor	: BOOL;				// Product on Table Color
-	xProductOnTableDrilled	: BOOL;				// Product on Table Drilled
+	// Product Colors Per Station
+	xProductOnPistonColor	: BOOL;	// Color of the Product on the Piston (TRUE = Blue)
+	xProductOnLeverColor	: BOOL;	// Color of the Product on the Lever (TRUE = Blue)
+	xProductOnElevatorColor	: BOOL;	// Color of the Product on the Elevator (TRUE = Blue)
+	xProductOnAirColor		: BOOL;	// Color of the Product at the Air Station (TRUE = Blue)
+	xProductOnAirDrilled	: BOOL;	// Product at the Air Station Is Drilled
+	xProductOnTableColor	: BOOL;	// Color of the Product on the Table (TRUE = Blue)
+	xProductOnTableDrilled	: BOOL;	// Product on the Table Is Drilled
 	
-	// Product Presence per Station
-	xProductOnPiston	: BOOL;				// Product on Piston
-	xProductOnLever		: BOOL;				// Product on Lever
-	xProductOnElevator	: BOOL;				// Product on Elevator
-	xProductOnAir		: BOOL;				// Product on Air
-	xProductOnTable		: BOOL;				// Product on Table
+	// Product Presence Per Station
+	xProductOnPiston	: BOOL;	// A Product Lies on the Piston
+	xProductOnLever		: BOOL;	// The Lever Holds A Product
+	xProductOnElevator	: BOOL;	// A Product Lies on the Elevator
+	xProductOnAir		: BOOL;	// A Product Lies at the Air Station
+	xProductOnTable		: BOOL;	// A Product Lies on the Table
 	
 	// Simulated Piston
-	xPistonForward				: BOOL;				// Piston Forward
-	xPistonBackward				: BOOL;				// Piston Backward
-	lrPistonPosition			: LREAL;			// Piston Position
-	lrProductOnPistonPosition	: LREAL;			// Product on Piston Position
+	xPistonForward				: BOOL;		// Piston Moves Forward (From GVL_Actuators.g_xMovePistonForward)
+	xPistonBackward				: BOOL;		// Piston Moves Back (Spring Return, NOT g_xMovePistonForward)
+	lrPistonPosition			: LREAL;	// Piston Position (c_lrPistonLowerLimit..c_lrPistonUpperLimit)
+	lrProductOnPistonPosition	: LREAL;	// Position of the Product Pushed by the Piston
 	
 	// Simulated Lever
-	xLeverForward	: BOOL;				// Lever Forward
-	xLeverBackward	: BOOL;				// Lever Backward
-	lrLeverPosition	: LREAL;			// Lever Position
-	xLeverGripper	: BOOL;				// Lever Gripper
+	xLeverForward	: BOOL;		// Lever Moves Right (From GVL_Actuators.g_xMoveLeverRight)
+	xLeverBackward	: BOOL;		// Lever Moves Left (Spring Return, NOT g_xMoveLeverRight)
+	lrLeverPosition	: LREAL;	// Lever Position (c_lrLeverLowerLimit..c_lrLeverUpperLimit)
+	xLeverGripper	: BOOL;		// Lever Gripper Closed (From GVL_Actuators.g_xLeverGripper)
 	
 	// Simulated Elevator
-	xElevatorForward	: BOOL;				// Elevator Forward
-	xElevatorBackward	: BOOL;				// Elevator Backward
-	lrElevatorPosition	: LREAL;			// Elevator Position
+	xElevatorForward	: BOOL;		// Elevator Moves Up (From GVL_Actuators.g_xMoveElevatorUp)
+	xElevatorBackward	: BOOL;		// Elevator Moves Down (From GVL_Actuators.g_xMoveElevatorDown)
+	lrElevatorPosition	: LREAL;	// Elevator Position (c_lrElevatorLowerLimit..c_lrElevatorUpperLimit)
 	
 	// Simulated Drill
-	xDrillingForward	: BOOL;				// Drilling Forward
-	xDrillingBackward	: BOOL;				// Drilling Backward
-	lrDrillingPosition	: LREAL;			// Drilling Position
+	xDrillingForward	: BOOL;		// Drill Moves Down (From GVL_Actuators.g_xMoveDrillDown)
+	xDrillingBackward	: BOOL;		// Drill Moves Up (From GVL_Actuators.g_xMoveDrillUp)
+	lrDrillingPosition	: LREAL;	// Drill Position (c_lrDrillingLowerLimit..c_lrDrillingUpperLimit)
 	
 	// Simulated Air Actuator
-	xAirForward				: BOOL;				// Air Forward
-	lrAirPosition			: LREAL;			// Air Position
-	lrProductOnAirPosition	: LREAL;			// Product on Air Position
+	xAirForward				: BOOL;		// Air Jet Active (From GVL_Actuators.g_xAirActuation)
+	lrAirPosition			: LREAL;	// Air Actuator Position (c_lrAirLowerLimit..c_lrAirUpperLimit)
+	lrProductOnAirPosition	: LREAL;	// Position of the Product Blown by the Air Jet
 	
 	// Simulated Rotating Table
-	xTableForward	: BOOL;				// Table Forward
-	lrTablePosition	: LREAL;			// Table Position
-	xTableGripper	: BOOL;				// Table Gripper
+	xTableForward	: BOOL;		// Table Turns (From GVL_Actuators.g_xMoveTable)
+	lrTablePosition	: LREAL;	// Table Angle In Degrees (0..360)
+	xTableGripper	: BOOL;		// Table Gripper Closed (From GVL_Actuators.g_xTableGripper)
 	
 	// Drill Motor and Product Count
-	xDrillingActuator	: BOOL;				// Drilling Actuator
-	uiProductCounter	: UINT;				// Product Counter
+	xDrillingActuator	: BOOL;	// Drill Motor Running (From GVL_Actuators.g_xDrillActuation)
+	uiProductCounter	: UINT;	// Product Counter (Reserved, Not Used Yet)
 	
 	// Clear Command
-	xClearProducts							: BOOL;				// Clear Products
-	
-	// Actuator Force Variables
+	xClearProducts	: BOOL;	// Remove All Simulated Products (One Scan, Set on Start)
 	
 	// Actuator Force Commands (Fault Tests)
-	xMovePistonForwardForceFALSE	: BOOL;				// Move Piston Forward Force FALSE
-	xMovePistonForwardForceTRUE		: BOOL;				// Move Piston Forward Force TRUE
-	xLeverGripperForceFALSE			: BOOL;				// Lever Gripper Force FALSE
-	xLeverGripperForceTRUE			: BOOL;				// Lever Gripper Force TRUE
-	xMoveLeverRightForceFALSE		: BOOL;				// Move Lever Right Force FALSE
-	xMoveLeverRightForceTRUE		: BOOL;				// Move Lever Right Force TRUE
-	xMoveElevatorUpForceFALSE		: BOOL;				// Move Elevator Up Force FALSE
-	xMoveElevatorUpForceTRUE		: BOOL;				// Move Elevator Up Force TRUE
-	xMoveElevatorDownForceFALSE		: BOOL;				// Move Elevator Down Force FALSE
-	xMoveElevatorDownForceTRUE		: BOOL;				// Move Elevator Down Force TRUE
-	xMoveDrillUpForceFALSE			: BOOL;				// Move Drill Up Force FALSE
-	xMoveDrillUpForceTRUE			: BOOL;				// Move Drill Up Force TRUE
-	xMoveDrillDownForceFALSE		: BOOL;				// Move Drill Down Force FALSE
-	xMoveDrillDownForceTRUE			: BOOL;				// Move Drill Down Force TRUE
-	xDrillActuationForceFALSE		: BOOL;				// Drill Actuation Force FALSE
-	xDrillActuationForceTRUE		: BOOL;				// Drill Actuation Force TRUE
-	xAirActuationForceFALSE			: BOOL;				// Air Actuation Force FALSE
-	xAirActuationForceTRUE			: BOOL;				// Air Actuation Force TRUE
-	xMoveTableForceFALSE			: BOOL;				// Move Table Force FALSE
-	xMoveTableForceTRUE				: BOOL;				// Move Table Force TRUE
-	xTableGripperForceFALSE			: BOOL;				// Table Gripper Force FALSE
-	xTableGripperForceTRUE			: BOOL;				// Table Gripper Force TRUE
-	
-	// Sensor Force Variables
+	xMovePistonForwardForceFALSE	: BOOL;	// Test Override: Hold GVL_Actuators.g_xMovePistonForward at FALSE
+	xMovePistonForwardForceTRUE		: BOOL;	// Test Override: Hold GVL_Actuators.g_xMovePistonForward at TRUE
+	xLeverGripperForceFALSE			: BOOL;	// Test Override: Hold GVL_Actuators.g_xLeverGripper at FALSE
+	xLeverGripperForceTRUE			: BOOL;	// Test Override: Hold GVL_Actuators.g_xLeverGripper at TRUE
+	xMoveLeverRightForceFALSE		: BOOL;	// Test Override: Hold GVL_Actuators.g_xMoveLeverRight at FALSE
+	xMoveLeverRightForceTRUE		: BOOL;	// Test Override: Hold GVL_Actuators.g_xMoveLeverRight at TRUE
+	xMoveElevatorUpForceFALSE		: BOOL;	// Test Override: Hold GVL_Actuators.g_xMoveElevatorUp at FALSE
+	xMoveElevatorUpForceTRUE		: BOOL;	// Test Override: Hold GVL_Actuators.g_xMoveElevatorUp at TRUE
+	xMoveElevatorDownForceFALSE		: BOOL;	// Test Override: Hold GVL_Actuators.g_xMoveElevatorDown at FALSE
+	xMoveElevatorDownForceTRUE		: BOOL;	// Test Override: Hold GVL_Actuators.g_xMoveElevatorDown at TRUE
+	xMoveDrillUpForceFALSE			: BOOL;	// Test Override: Hold GVL_Actuators.g_xMoveDrillUp at FALSE
+	xMoveDrillUpForceTRUE			: BOOL;	// Test Override: Hold GVL_Actuators.g_xMoveDrillUp at TRUE
+	xMoveDrillDownForceFALSE		: BOOL;	// Test Override: Hold GVL_Actuators.g_xMoveDrillDown at FALSE
+	xMoveDrillDownForceTRUE			: BOOL;	// Test Override: Hold GVL_Actuators.g_xMoveDrillDown at TRUE
+	xDrillActuationForceFALSE		: BOOL;	// Test Override: Hold GVL_Actuators.g_xDrillActuation at FALSE
+	xDrillActuationForceTRUE		: BOOL;	// Test Override: Hold GVL_Actuators.g_xDrillActuation at TRUE
+	xAirActuationForceFALSE			: BOOL;	// Test Override: Hold GVL_Actuators.g_xAirActuation at FALSE
+	xAirActuationForceTRUE			: BOOL;	// Test Override: Hold GVL_Actuators.g_xAirActuation at TRUE
+	xMoveTableForceFALSE			: BOOL;	// Test Override: Hold GVL_Actuators.g_xMoveTable at FALSE
+	xMoveTableForceTRUE				: BOOL;	// Test Override: Hold GVL_Actuators.g_xMoveTable at TRUE
+	xTableGripperForceFALSE			: BOOL;	// Test Override: Hold GVL_Actuators.g_xTableGripper at FALSE
+	xTableGripperForceTRUE			: BOOL;	// Test Override: Hold GVL_Actuators.g_xTableGripper at TRUE
 	
 	// Sensor Force Commands (Fault Tests)
-	xPistonStartPositionSensorForceTRUE		: BOOL;				// Piston Start Position Sensor Force TRUE
-	xPistonStartPositionSensorForceFALSE	: BOOL;				// Piston Start Position Sensor Force FALSE
-	xProductForLeverPickupForceTRUE			: BOOL;				// Product for Lever Pickup Force TRUE
-	xProductForLeverPickupForceFALSE		: BOOL;				// Product for Lever Pickup Force FALSE
-	xLeverLeftPositionSensorForceTRUE		: BOOL;				// Lever Left Position Sensor Force TRUE
-	xLeverLeftPositionSensorForceFALSE		: BOOL;				// Lever Left Position Sensor Force FALSE
-	xLeverRightPositionSensorForceTRUE		: BOOL;				// Lever Right Position Sensor Force TRUE
-	xLeverRightPositionSensorForceFALSE		: BOOL;				// Lever Right Position Sensor Force FALSE
-	xProductOnElevatorForceTRUE				: BOOL;				// Product on Elevator Force TRUE
-	xProductOnElevatorForceFALSE			: BOOL;				// Product on Elevator Force FALSE
-	xElevatorBottomSensorForceTRUE			: BOOL;				// Elevator Bottom Sensor Force TRUE
-	xElevatorBottomSensorForceFALSE			: BOOL;				// Elevator Bottom Sensor Force FALSE
-	xElevatorTopSensorForceTRUE				: BOOL;				// Elevator Top Sensor Force TRUE
-	xElevatorTopSensorForceFALSE			: BOOL;				// Elevator Top Sensor Force FALSE
-	xDrillBottomSensorForceTRUE				: BOOL;				// Drill Bottom Sensor Force TRUE
-	xDrillBottomSensorForceFALSE			: BOOL;				// Drill Bottom Sensor Force FALSE
-	xDrillTopSensorForceTRUE				: BOOL;				// Drill Top Sensor Force TRUE
-	xDrillTopSensorForceFALSE				: BOOL;				// Drill Top Sensor Force FALSE
-	xProductOnDrillingStationForceTRUE		: BOOL;				// Product on Drilling Station Force TRUE
-	xProductOnDrillingStationForceFALSE		: BOOL;				// Product on Drilling Station Force FALSE
-	xProductOnTableEntryForceTRUE			: BOOL;				// Product on Table Entry Force TRUE
-	xProductOnTableEntryForceFALSE			: BOOL;				// Product on Table Entry Force FALSE
-	xTablePickupPositionSensorForceTRUE		: BOOL;				// Table Pickup Position Sensor Force TRUE
-	xTablePickupPositionSensorForceFALSE	: BOOL;				// Table Pickup Position Sensor Force FALSE
-	xTableBlueDropPositionSensorForceTRUE	: BOOL;				// Table Blue Drop Position Sensor Force TRUE
-	xTableBlueDropPositionSensorForceFALSE	: BOOL;				// Table Blue Drop Position Sensor Force FALSE
-	xTableRedDropPositionSensorForceTRUE	: BOOL;				// Table Red Drop Position Sensor Force TRUE
-	xTableRedDropPositionSensorForceFALSE	: BOOL;				// Table Red Drop Position Sensor Force FALSE
+	xPistonStartPositionSensorForceTRUE		: BOOL;	// Test Override: Hold GVL_Sensors.g_xPistonStartPositionSensor at TRUE
+	xPistonStartPositionSensorForceFALSE	: BOOL;	// Test Override: Hold GVL_Sensors.g_xPistonStartPositionSensor at FALSE
+	xProductForLeverPickupForceTRUE			: BOOL;	// Test Override: Hold GVL_Sensors.g_xProductForLeverPickup at TRUE
+	xProductForLeverPickupForceFALSE		: BOOL;	// Test Override: Hold GVL_Sensors.g_xProductForLeverPickup at FALSE
+	xLeverLeftPositionSensorForceTRUE		: BOOL;	// Test Override: Hold GVL_Sensors.g_xLeverLeftPositionSensor at TRUE
+	xLeverLeftPositionSensorForceFALSE		: BOOL;	// Test Override: Hold GVL_Sensors.g_xLeverLeftPositionSensor at FALSE
+	xLeverRightPositionSensorForceTRUE		: BOOL;	// Test Override: Hold GVL_Sensors.g_xLeverRightPositionSensor at TRUE
+	xLeverRightPositionSensorForceFALSE		: BOOL;	// Test Override: Hold GVL_Sensors.g_xLeverRightPositionSensor at FALSE
+	xProductOnElevatorForceTRUE				: BOOL;	// Test Override: Hold GVL_Sensors.g_xProductOnElevator at TRUE
+	xProductOnElevatorForceFALSE			: BOOL;	// Test Override: Hold GVL_Sensors.g_xProductOnElevator at FALSE
+	xElevatorBottomSensorForceTRUE			: BOOL;	// Test Override: Hold GVL_Sensors.g_xElevatorBottomSensor at TRUE
+	xElevatorBottomSensorForceFALSE			: BOOL;	// Test Override: Hold GVL_Sensors.g_xElevatorBottomSensor at FALSE
+	xElevatorTopSensorForceTRUE				: BOOL;	// Test Override: Hold GVL_Sensors.g_xElevatorTopSensor at TRUE
+	xElevatorTopSensorForceFALSE			: BOOL;	// Test Override: Hold GVL_Sensors.g_xElevatorTopSensor at FALSE
+	xDrillBottomSensorForceTRUE				: BOOL;	// Test Override: Hold GVL_Sensors.g_xDrillBottomSensor at TRUE
+	xDrillBottomSensorForceFALSE			: BOOL;	// Test Override: Hold GVL_Sensors.g_xDrillBottomSensor at FALSE
+	xDrillTopSensorForceTRUE				: BOOL;	// Test Override: Hold GVL_Sensors.g_xDrillTopSensor at TRUE
+	xDrillTopSensorForceFALSE				: BOOL;	// Test Override: Hold GVL_Sensors.g_xDrillTopSensor at FALSE
+	xProductOnDrillingStationForceTRUE		: BOOL;	// Test Override: Hold GVL_Sensors.g_xProductOnDrillingStation at TRUE
+	xProductOnDrillingStationForceFALSE		: BOOL;	// Test Override: Hold GVL_Sensors.g_xProductOnDrillingStation at FALSE
+	xProductOnTableEntryForceTRUE			: BOOL;	// Test Override: Hold GVL_Sensors.g_xProductOnTableEntry at TRUE
+	xProductOnTableEntryForceFALSE			: BOOL;	// Test Override: Hold GVL_Sensors.g_xProductOnTableEntry at FALSE
+	xTablePickupPositionSensorForceTRUE		: BOOL;	// Test Override: Hold GVL_Sensors.g_xTablePickupPositionSensor at TRUE
+	xTablePickupPositionSensorForceFALSE	: BOOL;	// Test Override: Hold GVL_Sensors.g_xTablePickupPositionSensor at FALSE
+	xTableBlueDropPositionSensorForceTRUE	: BOOL;	// Test Override: Hold GVL_Sensors.g_xTableBlueDropPositionSensor at TRUE
+	xTableBlueDropPositionSensorForceFALSE	: BOOL;	// Test Override: Hold GVL_Sensors.g_xTableBlueDropPositionSensor at FALSE
+	xTableRedDropPositionSensorForceTRUE	: BOOL;	// Test Override: Hold GVL_Sensors.g_xTableRedDropPositionSensor at TRUE
+	xTableRedDropPositionSensorForceFALSE	: BOOL;	// Test Override: Hold GVL_Sensors.g_xTableRedDropPositionSensor at FALSE
 	
 END_VAR
 
 VAR CONSTANT
 	
 	// Piston Travel
-	c_lrPistonLowerLimit	: LREAL := 0;	// Piston Lower Limit
-	c_lrPistonUpperLimit	: LREAL := 170;	// Piston Upper Limit
-	c_lrPistonIncrement		: LREAL := 1;	// Piston Increment
+	c_lrPistonLowerLimit	: LREAL := 0;	// Piston Home Position
+	c_lrPistonUpperLimit	: LREAL := 170;	// Piston Fully Extended Position
+	c_lrPistonIncrement		: LREAL := 1;	// Piston Travel Per Scan
 	
 	// Lever Travel
-	c_lrLeverLowerLimit				: LREAL := 0;	// Lever Lower Limit
-	c_lrLeverUpperLimit				: LREAL := 180;	// Lever Upper Limit
-	c_lrLeverObstructionPosition	: LREAL := 140;	// Lever Obstruction Position
-	c_lrLeverIncrement				: LREAL := 1;	// Lever Increment
+	c_lrLeverLowerLimit				: LREAL := 0;	// Lever Left End Position
+	c_lrLeverUpperLimit				: LREAL := 180;	// Lever Right End Position
+	c_lrLeverObstructionPosition	: LREAL := 140;	// Lever Position Above Which the Elevator Is Blocked
+	c_lrLeverIncrement				: LREAL := 1;	// Lever Travel Per Scan
 	
 	// Elevator Travel
-	c_lrElevatorLowerLimit	: LREAL := 0;	// Elevator Lower Limit
-	c_lrElevatorUpperLimit	: LREAL := 280;	// Elevator Upper Limit
-	c_lrElevatorIncrement	: LREAL := 2;	// Elevator Increment
+	c_lrElevatorLowerLimit	: LREAL := 0;	// Elevator Bottom Position
+	c_lrElevatorUpperLimit	: LREAL := 280;	// Elevator Top Position
+	c_lrElevatorIncrement	: LREAL := 2;	// Elevator Travel Per Scan
 	
 	// Drill Travel
-	c_lrDrillingLowerLimit	: LREAL := 0;	// Drilling Lower Limit
-	c_lrDrillingUpperLimit	: LREAL := 80;	// Drilling Upper Limit
-	c_lrDrillingIncrement	: LREAL := 1;	// Drilling Increment
+	c_lrDrillingLowerLimit	: LREAL := 0;	// Drill Top Position
+	c_lrDrillingUpperLimit	: LREAL := 80;	// Drill Bottom Position
+	c_lrDrillingIncrement	: LREAL := 1;	// Drill Travel Per Scan
 	
 	// Air Actuator Travel
-	c_lrAirLowerLimit	: LREAL := 0;	// Air Lower Limit
-	c_lrAirUpperLimit	: LREAL := 280;	// Air Upper Limit
-	c_lrAirIncrement	: LREAL := 5;	// Air Increment
+	c_lrAirLowerLimit	: LREAL := 0;	// Air Station Product Start Position
+	c_lrAirUpperLimit	: LREAL := 280;	// Air Station Product End Position (Table Entry)
+	c_lrAirIncrement	: LREAL := 5;	// Air Actuator Travel Per Scan
 	
 	// Rotating Table Travel
-	c_lrTableIncrement				: LREAL := 1.2;	// Table Increment
+	c_lrTableIncrement	: LREAL := 1.2;	// Table Rotation Per Scan In Degrees
 	
 END_VAR
 

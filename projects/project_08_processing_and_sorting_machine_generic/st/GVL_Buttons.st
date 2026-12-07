@@ -15,10 +15,10 @@
 VAR_GLOBAL
 	
 	// Operator Buttons
-	g_xStartButton		: BOOL;	// Start Button
-	g_xStopButton		: BOOL;	// Stop Button
-	g_xEmergencyButton	: BOOL;	// Emergency Button
-	g_xResetButton		: BOOL;	// Reset Button
-	g_xHoldButton		: BOOL;	// Hold Button
+	g_xStartButton		: BOOL;	// Start Button (TRUE = Pressed)
+	g_xStopButton		: BOOL;	// Stop Button (TRUE = Pressed)
+	g_xEmergencyButton	: BOOL;	// Emergency Stop Button (TRUE = Pressed, Machine Stops)
+	g_xResetButton		: BOOL;	// Fault Reset Button (TRUE = Pressed)
+	g_xHoldButton		: BOOL;	// Hold Button (TRUE = Pressed)
 	
 END_VAR

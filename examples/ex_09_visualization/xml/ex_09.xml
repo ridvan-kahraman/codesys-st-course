@@ -54,7 +54,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Manual Start</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Started by the Operator</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xAutomaticStart">
@@ -62,7 +62,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Automatic Start</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Started by the Program</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xStop">
@@ -70,7 +70,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop Command</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xReset">
@@ -78,7 +78,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reset</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Fault Reset Command</xhtml>
                       </documentation>
                     </variable>
                   </struct>

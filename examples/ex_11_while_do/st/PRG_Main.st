@@ -16,9 +16,9 @@ VAR
 	
 	// Value Change Buttons
 	xDecrease		: BOOL;		// Decrease Enable
-	xDecreaseButton	: BOOL;		// Decrease Button
+	xDecreaseButton	: BOOL;		// Subtract 10 From iValue (Cleared After Use)
 	xIncrease		: BOOL;		// Increase Enable
-	xIncreaseButton	: BOOL;		// Increase Button
+	xIncreaseButton	: BOOL;		// Add 10 to iValue (Cleared After Use)
 	iValue			: INT := 0;	// Value (0..100)
 	
 END_VAR

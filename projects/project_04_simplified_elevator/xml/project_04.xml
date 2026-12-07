@@ -77,7 +77,7 @@
                 </array>
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Floor Buttons</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Floor Call Buttons (TRUE = Pressed)</xhtml>
               </documentation>
             </variable>
             <variable name="g_udiCurrentElevatorFloor">
@@ -85,7 +85,7 @@
                 <UDINT />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Current Elevator Floor</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Floor the Elevator Last Stopped at</xhtml>
               </documentation>
             </variable>
             <variable name="g_xOnFloor">
@@ -93,7 +93,7 @@
                 <BOOL />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> On Floor</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Elevator Stands Level With A Floor</xhtml>
               </documentation>
             </variable>
             <variable name="g_xCmdElevatorUp">
@@ -101,7 +101,7 @@
                 <BOOL />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Cmd Elevator Up</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Move Elevator Up (From PRG_Main)</xhtml>
               </documentation>
             </variable>
             <variable name="g_xCmdElevatorDown">
@@ -109,7 +109,7 @@
                 <BOOL />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Cmd Elevator Down</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Move Elevator Down (From PRG_Main)</xhtml>
               </documentation>
             </variable>
             <addData>
@@ -244,7 +244,7 @@
                         <UDINT />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Requested Floor</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Floor of the Last Pressed Button</xhtml>
                       </documentation>
                     </variable>
                     <variable name="eFloor">
@@ -317,7 +317,7 @@ END_IF</xhtml>
                         <simpleValue value="0" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Current Elevator Position</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Elevator Height (100 Units Per Floor)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="uiElevatorVelocity">
@@ -328,7 +328,7 @@ END_IF</xhtml>
                         <simpleValue value="2" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Elevator Velocity</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Elevator Travel Per Scan</xhtml>
                       </documentation>
                     </variable>
                   </localVars>
@@ -341,7 +341,7 @@ END_IF</xhtml>
                         <simpleValue value="0" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Lower Position Limit</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Lowest Elevator Height (Ground Floor)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="c_uiUpperPositionLimit">
@@ -352,7 +352,7 @@ END_IF</xhtml>
                         <simpleValue value="1000" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Upper Position Limit</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Highest Elevator Height (Floor 10)</xhtml>
                       </documentation>
                     </variable>
                   </localVars>

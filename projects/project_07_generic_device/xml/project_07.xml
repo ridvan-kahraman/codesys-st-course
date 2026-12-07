@@ -72,7 +72,7 @@
                 <BOOL />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston1 Cmd</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 1 Valve (From fbPiston1.o_xEnableDeviceActuator)</xhtml>
               </documentation>
             </variable>
             <variable name="g_xPiston2Cmd">
@@ -80,7 +80,7 @@
                 <BOOL />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston2 Cmd</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 2 Valve (From fbPiston2.o_xEnableDeviceActuator)</xhtml>
               </documentation>
             </variable>
             <variable name="g_xPiston2PositiveLimit">
@@ -88,7 +88,7 @@
                 <BOOL />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston2 Positive Limit</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 2 Extended Sensor (From PRG_Simulation)</xhtml>
               </documentation>
             </variable>
             <variable name="g_xPiston3Cmd">
@@ -96,7 +96,7 @@
                 <BOOL />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston3 Cmd</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 3 Valve (From fbPiston3.o_xEnableDeviceActuator)</xhtml>
               </documentation>
             </variable>
             <variable name="g_xPiston3NegativeLimit">
@@ -104,7 +104,7 @@
                 <BOOL />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston3 Negative Limit</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 3 Retracted Sensor (From PRG_Simulation)</xhtml>
               </documentation>
             </variable>
             <variable name="g_xPiston4Cmd">
@@ -112,7 +112,7 @@
                 <BOOL />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston4 Cmd</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 4 Valve (From fbPiston4.o_xEnableDeviceActuator)</xhtml>
               </documentation>
             </variable>
             <variable name="g_xPiston4NegativeLimit">
@@ -120,7 +120,7 @@
                 <BOOL />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston4 Negative Limit</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 4 Retracted Sensor (From PRG_Simulation)</xhtml>
               </documentation>
             </variable>
             <variable name="g_xPiston4PositiveLimit">
@@ -128,7 +128,7 @@
                 <BOOL />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston4 Positive Limit</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 4 Extended Sensor (From PRG_Simulation)</xhtml>
               </documentation>
             </variable>
             <variable name="g_xPiston5CmdForward">
@@ -136,7 +136,7 @@
                 <BOOL />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston5 Cmd Forward</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 5 Extend Valve (From fbPiston5.o_xEnableDeviceActuator)</xhtml>
               </documentation>
             </variable>
             <variable name="g_xPiston5CmdBackward">
@@ -144,7 +144,7 @@
                 <BOOL />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston5 Cmd Backward</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 5 Retract Valve (From fbPiston5.o_xDisableDeviceActuator)</xhtml>
               </documentation>
             </variable>
             <variable name="g_xPiston5PositiveLimit">
@@ -152,7 +152,7 @@
                 <BOOL />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston5 Positive Limit</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 5 Extended Sensor (From PRG_Simulation)</xhtml>
               </documentation>
             </variable>
             <variable name="g_xPiston6CmdForward">
@@ -160,7 +160,7 @@
                 <BOOL />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston6 Cmd Forward</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 6 Extend Valve (From fbPiston6.o_xEnableDeviceActuator)</xhtml>
               </documentation>
             </variable>
             <variable name="g_xPiston6CmdBackward">
@@ -168,7 +168,7 @@
                 <BOOL />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston6 Cmd Backward</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 6 Retract Valve (From fbPiston6.o_xDisableDeviceActuator)</xhtml>
               </documentation>
             </variable>
             <variable name="g_xPiston6NegativeLimit">
@@ -176,7 +176,7 @@
                 <BOOL />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston6 Negative Limit</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 6 Retracted Sensor (From PRG_Simulation)</xhtml>
               </documentation>
             </variable>
             <variable name="g_xPiston7CmdForward">
@@ -184,7 +184,7 @@
                 <BOOL />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston7 Cmd Forward</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 7 Extend Valve (From fbPiston7.o_xEnableDeviceActuator)</xhtml>
               </documentation>
             </variable>
             <variable name="g_xPiston7CmdBackward">
@@ -192,7 +192,7 @@
                 <BOOL />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston7 Cmd Backward</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 7 Retract Valve (From fbPiston7.o_xDisableDeviceActuator)</xhtml>
               </documentation>
             </variable>
             <variable name="g_xPiston7NegativeLimit">
@@ -200,7 +200,7 @@
                 <BOOL />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston7 Negative Limit</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 7 Retracted Sensor (From PRG_Simulation)</xhtml>
               </documentation>
             </variable>
             <variable name="g_xPiston7PositiveLimit">
@@ -208,7 +208,7 @@
                 <BOOL />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston7 Positive Limit</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 7 Extended Sensor (From PRG_Simulation)</xhtml>
               </documentation>
             </variable>
             <variable name="g_xEnablePiston1">
@@ -219,7 +219,7 @@
                 <simpleValue value="TRUE" />
               </initialValue>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Enable Piston1</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Enable fbPiston1 (FALSE = Device Off)</xhtml>
               </documentation>
             </variable>
             <variable name="g_xEnablePiston2">
@@ -230,7 +230,7 @@
                 <simpleValue value="TRUE" />
               </initialValue>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Enable Piston2</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Enable fbPiston2 (FALSE = Device Off)</xhtml>
               </documentation>
             </variable>
             <variable name="g_xEnablePiston3">
@@ -241,7 +241,7 @@
                 <simpleValue value="TRUE" />
               </initialValue>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Enable Piston3</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Enable fbPiston3 (FALSE = Device Off)</xhtml>
               </documentation>
             </variable>
             <variable name="g_xEnablePiston4">
@@ -252,7 +252,7 @@
                 <simpleValue value="TRUE" />
               </initialValue>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Enable Piston4</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Enable fbPiston4 (FALSE = Device Off)</xhtml>
               </documentation>
             </variable>
             <variable name="g_xEnablePiston5">
@@ -263,7 +263,7 @@
                 <simpleValue value="TRUE" />
               </initialValue>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Enable Piston5</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Enable fbPiston5 (FALSE = Device Off)</xhtml>
               </documentation>
             </variable>
             <variable name="g_xEnablePiston6">
@@ -274,7 +274,7 @@
                 <simpleValue value="TRUE" />
               </initialValue>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Enable Piston6</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Enable fbPiston6 (FALSE = Device Off)</xhtml>
               </documentation>
             </variable>
             <variable name="g_xEnablePiston7">
@@ -285,7 +285,7 @@
                 <simpleValue value="TRUE" />
               </initialValue>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Enable Piston7</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Enable fbPiston7 (FALSE = Device Off)</xhtml>
               </documentation>
             </variable>
             <variable name="g_xPiston1DeviceCmd">
@@ -293,7 +293,7 @@
                 <BOOL />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston1 Device Cmd</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 1 Request (TRUE = Extend, Set by the Operator)</xhtml>
               </documentation>
             </variable>
             <variable name="g_xPiston2DeviceCmd">
@@ -301,7 +301,7 @@
                 <BOOL />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston2 Device Cmd</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 2 Request (TRUE = Extend, Set by the Operator)</xhtml>
               </documentation>
             </variable>
             <variable name="g_xPiston3DeviceCmd">
@@ -309,7 +309,7 @@
                 <BOOL />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston3 Device Cmd</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 3 Request (TRUE = Extend, Set by the Operator)</xhtml>
               </documentation>
             </variable>
             <variable name="g_xPiston4DeviceCmd">
@@ -317,7 +317,7 @@
                 <BOOL />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston4 Device Cmd</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 4 Request (TRUE = Extend, Set by the Operator)</xhtml>
               </documentation>
             </variable>
             <variable name="g_xPiston5DeviceCmd">
@@ -325,7 +325,7 @@
                 <BOOL />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston5 Device Cmd</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 5 Request (TRUE = Extend, Set by the Operator)</xhtml>
               </documentation>
             </variable>
             <variable name="g_xPiston6DeviceCmd">
@@ -333,7 +333,7 @@
                 <BOOL />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston6 Device Cmd</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 6 Request (TRUE = Extend, Set by the Operator)</xhtml>
               </documentation>
             </variable>
             <variable name="g_xPiston7DeviceCmd">
@@ -341,7 +341,7 @@
                 <BOOL />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston7 Device Cmd</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 7 Request (TRUE = Extend, Set by the Operator)</xhtml>
               </documentation>
             </variable>
             <variable name="g_iPiston1DeviceState">
@@ -349,7 +349,7 @@
                 <INT />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston1 Device State</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 1 State (From fbPiston1.o_eDeviceState)</xhtml>
               </documentation>
             </variable>
             <variable name="g_iPiston2DeviceState">
@@ -357,7 +357,7 @@
                 <INT />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston2 Device State</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 2 State (From fbPiston2.o_eDeviceState)</xhtml>
               </documentation>
             </variable>
             <variable name="g_iPiston3DeviceState">
@@ -365,7 +365,7 @@
                 <INT />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston3 Device State</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 3 State (From fbPiston3.o_eDeviceState)</xhtml>
               </documentation>
             </variable>
             <variable name="g_iPiston4DeviceState">
@@ -373,7 +373,7 @@
                 <INT />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston4 Device State</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 4 State (From fbPiston4.o_eDeviceState)</xhtml>
               </documentation>
             </variable>
             <variable name="g_iPiston5DeviceState">
@@ -381,7 +381,7 @@
                 <INT />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston5 Device State</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 5 State (From fbPiston5.o_eDeviceState)</xhtml>
               </documentation>
             </variable>
             <variable name="g_iPiston6DeviceState">
@@ -389,7 +389,7 @@
                 <INT />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston6 Device State</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 6 State (From fbPiston6.o_eDeviceState)</xhtml>
               </documentation>
             </variable>
             <variable name="g_iPiston7DeviceState">
@@ -397,7 +397,7 @@
                 <INT />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston7 Device State</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 7 State (From fbPiston7.o_eDeviceState)</xhtml>
               </documentation>
             </variable>
             <variable name="g_iPiston1DeviceFault">
@@ -405,7 +405,7 @@
                 <INT />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston1 Device Fault</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 1 Fault (From fbPiston1.o_eDeviceFault)</xhtml>
               </documentation>
             </variable>
             <variable name="g_iPiston2DeviceFault">
@@ -413,7 +413,7 @@
                 <INT />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston2 Device Fault</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 2 Fault (From fbPiston2.o_eDeviceFault)</xhtml>
               </documentation>
             </variable>
             <variable name="g_iPiston3DeviceFault">
@@ -421,7 +421,7 @@
                 <INT />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston3 Device Fault</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 3 Fault (From fbPiston3.o_eDeviceFault)</xhtml>
               </documentation>
             </variable>
             <variable name="g_iPiston4DeviceFault">
@@ -429,7 +429,7 @@
                 <INT />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston4 Device Fault</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 4 Fault (From fbPiston4.o_eDeviceFault)</xhtml>
               </documentation>
             </variable>
             <variable name="g_iPiston5DeviceFault">
@@ -437,7 +437,7 @@
                 <INT />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston5 Device Fault</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 5 Fault (From fbPiston5.o_eDeviceFault)</xhtml>
               </documentation>
             </variable>
             <variable name="g_iPiston6DeviceFault">
@@ -445,7 +445,7 @@
                 <INT />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston6 Device Fault</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 6 Fault (From fbPiston6.o_eDeviceFault)</xhtml>
               </documentation>
             </variable>
             <variable name="g_iPiston7DeviceFault">
@@ -453,7 +453,7 @@
                 <INT />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston7 Device Fault</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 7 Fault (From fbPiston7.o_eDeviceFault)</xhtml>
               </documentation>
             </variable>
             <addData>
@@ -796,7 +796,7 @@
                         </array>
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston Position</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Simulated Piston Positions (c_lrPistonLowerLimit..c_lrPistonUpperLimit)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xPiston1CmdForceTRUE">
@@ -804,7 +804,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston1 Cmd Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Main.g_xPiston1Cmd at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xPiston1CmdForceFALSE">
@@ -812,7 +812,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston1 Cmd Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Main.g_xPiston1Cmd at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xPiston2CmdForceTRUE">
@@ -820,7 +820,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston2 Cmd Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Main.g_xPiston2Cmd at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xPiston2CmdForceFALSE">
@@ -828,7 +828,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston2 Cmd Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Main.g_xPiston2Cmd at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xPiston3CmdForceTRUE">
@@ -836,7 +836,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston3 Cmd Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Main.g_xPiston3Cmd at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xPiston3CmdForceFALSE">
@@ -844,7 +844,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston3 Cmd Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Main.g_xPiston3Cmd at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xPiston4CmdForceTRUE">
@@ -852,7 +852,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston4 Cmd Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Main.g_xPiston4Cmd at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xPiston4CmdForceFALSE">
@@ -860,7 +860,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston4 Cmd Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Main.g_xPiston4Cmd at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xPiston5CmdForwardForceTRUE">
@@ -868,7 +868,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston5 Cmd Forward Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Main.g_xPiston5CmdForward at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xPiston5CmdForwardForceFALSE">
@@ -876,7 +876,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston5 Cmd Forward Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Main.g_xPiston5CmdForward at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xPiston5CmdBackwardForceTRUE">
@@ -884,7 +884,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston5 Cmd Backward Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Main.g_xPiston5CmdBackward at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xPiston5CmdBackwardForceFALSE">
@@ -892,7 +892,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston5 Cmd Backward Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Main.g_xPiston5CmdBackward at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xPiston6CmdForwardForceTRUE">
@@ -900,7 +900,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston6 Cmd Forward Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Main.g_xPiston6CmdForward at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xPiston6CmdForwardForceFALSE">
@@ -908,7 +908,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston6 Cmd Forward Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Main.g_xPiston6CmdForward at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xPiston6CmdBackwardForceTRUE">
@@ -916,7 +916,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston6 Cmd Backward Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Main.g_xPiston6CmdBackward at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xPiston6CmdBackwardForceFALSE">
@@ -924,7 +924,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston6 Cmd Backward Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Main.g_xPiston6CmdBackward at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xPiston7CmdForwardForceTRUE">
@@ -932,7 +932,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston7 Cmd Forward Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Main.g_xPiston7CmdForward at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xPiston7CmdForwardForceFALSE">
@@ -940,7 +940,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston7 Cmd Forward Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Main.g_xPiston7CmdForward at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xPiston7CmdBackwardForceTRUE">
@@ -948,7 +948,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston7 Cmd Backward Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Main.g_xPiston7CmdBackward at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xPiston7CmdBackwardForceFALSE">
@@ -956,7 +956,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston7 Cmd Backward Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Main.g_xPiston7CmdBackward at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xPiston2PositiveLimitForceTRUE">
@@ -964,7 +964,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston2 Positive Limit Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Main.g_xPiston2PositiveLimit at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xPiston2PositiveLimitForceFALSE">
@@ -972,7 +972,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston2 Positive Limit Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Main.g_xPiston2PositiveLimit at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xPiston3NegativeLimitForceTRUE">
@@ -980,7 +980,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston3 Negative Limit Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Main.g_xPiston3NegativeLimit at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xPiston3NegativeLimitForceFALSE">
@@ -988,7 +988,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston3 Negative Limit Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Main.g_xPiston3NegativeLimit at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xPiston4PositiveLimitForceTRUE">
@@ -996,7 +996,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston4 Positive Limit Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Main.g_xPiston4PositiveLimit at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xPiston4PositiveLimitForceFALSE">
@@ -1004,7 +1004,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston4 Positive Limit Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Main.g_xPiston4PositiveLimit at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xPiston4NegativeLimitForceTRUE">
@@ -1012,7 +1012,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston4 Negative Limit Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Main.g_xPiston4NegativeLimit at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xPiston4NegativeLimitForceFALSE">
@@ -1020,7 +1020,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston4 Negative Limit Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Main.g_xPiston4NegativeLimit at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xPiston5PositiveLimitForceTRUE">
@@ -1028,7 +1028,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston5 Positive Limit Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Main.g_xPiston5PositiveLimit at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xPiston5PositiveLimitForceFALSE">
@@ -1036,7 +1036,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston5 Positive Limit Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Main.g_xPiston5PositiveLimit at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xPiston6NegativeLimitForceTRUE">
@@ -1044,7 +1044,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston6 Negative Limit Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Main.g_xPiston6NegativeLimit at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xPiston6NegativeLimitForceFALSE">
@@ -1052,7 +1052,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston6 Negative Limit Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Main.g_xPiston6NegativeLimit at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xPiston7PositiveLimitForceTRUE">
@@ -1060,7 +1060,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston7 Positive Limit Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Main.g_xPiston7PositiveLimit at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xPiston7PositiveLimitForceFALSE">
@@ -1068,7 +1068,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston7 Positive Limit Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Main.g_xPiston7PositiveLimit at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xPiston7NegativeLimitForceTRUE">
@@ -1076,7 +1076,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston7 Negative Limit Force TRUE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Main.g_xPiston7NegativeLimit at TRUE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="xPiston7NegativeLimitForceFALSE">
@@ -1084,7 +1084,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston7 Negative Limit Force FALSE</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Test Override: Hold GVL_Main.g_xPiston7NegativeLimit at FALSE</xhtml>
                       </documentation>
                     </variable>
                     <variable name="sPiston1FaultString">
@@ -1092,7 +1092,7 @@
                         <string />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston1 Fault String</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 1 Fault Text for the Visualization</xhtml>
                       </documentation>
                     </variable>
                     <variable name="sPiston2FaultString">
@@ -1100,7 +1100,7 @@
                         <string />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston2 Fault String</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 2 Fault Text for the Visualization</xhtml>
                       </documentation>
                     </variable>
                     <variable name="sPiston3FaultString">
@@ -1108,7 +1108,7 @@
                         <string />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston3 Fault String</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 3 Fault Text for the Visualization</xhtml>
                       </documentation>
                     </variable>
                     <variable name="sPiston4FaultString">
@@ -1116,7 +1116,7 @@
                         <string />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston4 Fault String</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 4 Fault Text for the Visualization</xhtml>
                       </documentation>
                     </variable>
                     <variable name="sPiston5FaultString">
@@ -1124,7 +1124,7 @@
                         <string />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston5 Fault String</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 5 Fault Text for the Visualization</xhtml>
                       </documentation>
                     </variable>
                     <variable name="sPiston6FaultString">
@@ -1132,7 +1132,7 @@
                         <string />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston6 Fault String</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 6 Fault Text for the Visualization</xhtml>
                       </documentation>
                     </variable>
                     <variable name="sPiston7FaultString">
@@ -1140,7 +1140,7 @@
                         <string />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston7 Fault String</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 7 Fault Text for the Visualization</xhtml>
                       </documentation>
                     </variable>
                     <variable name="sPiston1StateString">
@@ -1148,7 +1148,7 @@
                         <string />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston1 State String</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 1 State Text for the Visualization</xhtml>
                       </documentation>
                     </variable>
                     <variable name="sPiston2StateString">
@@ -1156,7 +1156,7 @@
                         <string />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston2 State String</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 2 State Text for the Visualization</xhtml>
                       </documentation>
                     </variable>
                     <variable name="sPiston3StateString">
@@ -1164,7 +1164,7 @@
                         <string />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston3 State String</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 3 State Text for the Visualization</xhtml>
                       </documentation>
                     </variable>
                     <variable name="sPiston4StateString">
@@ -1172,7 +1172,7 @@
                         <string />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston4 State String</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 4 State Text for the Visualization</xhtml>
                       </documentation>
                     </variable>
                     <variable name="sPiston5StateString">
@@ -1180,7 +1180,7 @@
                         <string />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston5 State String</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 5 State Text for the Visualization</xhtml>
                       </documentation>
                     </variable>
                     <variable name="sPiston6StateString">
@@ -1188,7 +1188,7 @@
                         <string />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston6 State String</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 6 State Text for the Visualization</xhtml>
                       </documentation>
                     </variable>
                     <variable name="sPiston7StateString">
@@ -1196,7 +1196,7 @@
                         <string />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston7 State String</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 7 State Text for the Visualization</xhtml>
                       </documentation>
                     </variable>
                   </localVars>
@@ -1209,7 +1209,7 @@
                         <simpleValue value="0" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston Lower Limit</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston Home Position</xhtml>
                       </documentation>
                     </variable>
                     <variable name="c_lrPistonUpperLimit">
@@ -1220,7 +1220,7 @@
                         <simpleValue value="180" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston Upper Limit</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston Fully Extended Position</xhtml>
                       </documentation>
                     </variable>
                     <variable name="c_lrPistonIncrement">
@@ -1231,7 +1231,7 @@
                         <simpleValue value="2" />
                       </initialValue>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston Increment</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston Travel Per Scan</xhtml>
                       </documentation>
                     </variable>
                   </localVars>
@@ -1886,40 +1886,6 @@ END_IF</xhtml>
             <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
               <pou name="FB_GenericDevice" pouType="functionBlock">
                 <interface>
-                  <localVars>
-                    <variable name="l_xInternalDisableFeedback">
-                      <type>
-                        <BOOL />
-                      </type>
-                      <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Internal Disable Feedback</xhtml>
-                      </documentation>
-                    </variable>
-                    <variable name="l_xInternalEnableFeedback">
-                      <type>
-                        <BOOL />
-                      </type>
-                      <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Internal Enable Feedback</xhtml>
-                      </documentation>
-                    </variable>
-                    <variable name="l_tonInternalTimer">
-                      <type>
-                        <derived name="TON" />
-                      </type>
-                      <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Internal Timer</xhtml>
-                      </documentation>
-                    </variable>
-                    <variable name="l_xTimeOut">
-                      <type>
-                        <BOOL />
-                      </type>
-                      <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Time Out</xhtml>
-                      </documentation>
-                    </variable>
-                  </localVars>
                   <inputVars>
                     <variable name="i_xEnableGenericDevice">
                       <type>
@@ -1942,7 +1908,7 @@ END_IF</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Device Enabled Sensor</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Enabled End Position Sensor (TRUE = Reached)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="i_xDeviceDisabledSensor">
@@ -1950,7 +1916,7 @@ END_IF</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Device Disabled Sensor</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Disabled End Position Sensor (TRUE = Reached)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="i_eFeedbackType">
@@ -1958,7 +1924,7 @@ END_IF</xhtml>
                         <derived name="EN_FeedbackType" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Feedback Type</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Which End Position Sensors the Device Has</xhtml>
                       </documentation>
                     </variable>
                     <variable name="i_eActuationType">
@@ -1966,7 +1932,7 @@ END_IF</xhtml>
                         <derived name="EN_ActuationType" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Actuation Type</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Single (Spring Return) Or Double Actuation</xhtml>
                       </documentation>
                     </variable>
                     <variable name="i_tDeviceActivationTime">
@@ -1974,7 +1940,7 @@ END_IF</xhtml>
                         <TIME />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Device Activation Time</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Maximum Time to Reach the Enabled Position</xhtml>
                       </documentation>
                     </variable>
                     <variable name="i_tDeviceDeactivationTime">
@@ -1982,7 +1948,7 @@ END_IF</xhtml>
                         <TIME />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Device Deactivation Time</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Maximum Time to Reach the Disabled Position</xhtml>
                       </documentation>
                     </variable>
                   </inputVars>
@@ -1992,7 +1958,7 @@ END_IF</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Enable Device Actuator</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Actuator Output Toward the Enabled Position</xhtml>
                       </documentation>
                     </variable>
                     <variable name="o_xDisableDeviceActuator">
@@ -2000,7 +1966,7 @@ END_IF</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Disable Device Actuator</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Actuator Output Toward the Disabled Position (Double Actuation)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="o_eDeviceState">
@@ -2008,7 +1974,7 @@ END_IF</xhtml>
                         <derived name="EN_DeviceState" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Device State</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Device State (Off, Enabling, Enabled, Disabling, Disabled)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="o_eDeviceFault">
@@ -2016,10 +1982,44 @@ END_IF</xhtml>
                         <derived name="EN_DeviceFault" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Device Fault</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Device Fault (NoFault Or the Fault Found)</xhtml>
                       </documentation>
                     </variable>
                   </outputVars>
+                  <localVars>
+                    <variable name="l_xInternalDisableFeedback">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Disabled Position Reached (Sensor Or Time Based)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xInternalEnableFeedback">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Enabled Position Reached (Sensor Or Time Based)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_tonInternalTimer">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Movement Timer (Activation Or Deactivation Time)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="l_xTimeOut">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Movement Time Elapsed</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
                   <documentation>
                     <xhtml xmlns="http://www.w3.org/1999/xhtml"> Generic Device Function Block</xhtml>
                   </documentation>
@@ -2284,7 +2284,7 @@ CASE (i_eFeedbackType) OF
 	
 ELSE
 	
-	o_eDeviceFault := EN_DeviceFault.GenericFault;	// Unknown Feedback Type: Report a Fault
+	o_eDeviceFault := EN_DeviceFault.GenericFault;	// Unknown Feedback Type: Report A Fault
 	
 END_CASE</xhtml>
                   </ST>
@@ -2305,7 +2305,7 @@ END_CASE</xhtml>
                         <derived name="FB_GenericDevice" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston1</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 1: Single Actuation, No Feedback</xhtml>
                       </documentation>
                     </variable>
                     <variable name="fbPiston2">
@@ -2313,7 +2313,7 @@ END_CASE</xhtml>
                         <derived name="FB_GenericDevice" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston2</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 2: Single Actuation, Enabled Sensor</xhtml>
                       </documentation>
                     </variable>
                     <variable name="fbPiston3">
@@ -2321,7 +2321,7 @@ END_CASE</xhtml>
                         <derived name="FB_GenericDevice" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston3</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 3: Single Actuation, Disabled Sensor</xhtml>
                       </documentation>
                     </variable>
                     <variable name="fbPiston4">
@@ -2329,7 +2329,7 @@ END_CASE</xhtml>
                         <derived name="FB_GenericDevice" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston4</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 4: Single Actuation, Both Sensors</xhtml>
                       </documentation>
                     </variable>
                     <variable name="fbPiston5">
@@ -2337,7 +2337,7 @@ END_CASE</xhtml>
                         <derived name="FB_GenericDevice" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston5</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 5: Double Actuation, Enabled Sensor</xhtml>
                       </documentation>
                     </variable>
                     <variable name="fbPiston6">
@@ -2345,7 +2345,7 @@ END_CASE</xhtml>
                         <derived name="FB_GenericDevice" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston6</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 6: Double Actuation, Disabled Sensor</xhtml>
                       </documentation>
                     </variable>
                     <variable name="fbPiston7">
@@ -2353,7 +2353,7 @@ END_CASE</xhtml>
                         <derived name="FB_GenericDevice" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston7</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piston 7: Double Actuation, Both Sensors</xhtml>
                       </documentation>
                     </variable>
                   </localVars>

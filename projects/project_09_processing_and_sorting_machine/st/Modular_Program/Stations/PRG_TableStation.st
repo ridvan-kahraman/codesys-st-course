@@ -15,38 +15,38 @@ PROGRAM PRG_TableStation
 VAR_INPUT
 	
 	// Station Commands
-	i_xStart		: BOOL;	// Start
-	i_xStop			: BOOL;	// Stop
-	i_xHold			: BOOL;	// Hold
-	i_xEmergency	: BOOL;	// Emergency
+	i_xStart		: BOOL;	// Start Request (From PRG_Main)
+	i_xStop			: BOOL;	// Stop Request (From PRG_Main)
+	i_xHold			: BOOL;	// Hold Request (From PRG_Main)
+	i_xEmergency	: BOOL;	// Emergency Stop Active (From PRG_Main, TRUE = Stop)
 	
 END_VAR
 
 VAR_OUTPUT
 	
 	// Station Status
-	o_eStationState	: EN_StationState;	// Station State
+	o_eStationState	: EN_StationState;	// Station State (Read by PRG_Main)
 	
 END_VAR
 
 VAR
 	
 	// Station Sequence
-	uiState			: UINT;		// State
-	uiHoldState		: UINT;		// Hold State
-	xHoldRequest	: BOOL;		// Hold Request
-	xColor			: BOOL;		// Color
+	uiState			: UINT;	// Sequence Step (CASE Step Number, 0 = Idle)
+	uiHoldState		: UINT;	// Step to Resume After A Hold
+	xHoldRequest	: BOOL;	// Hold Requested (Taken at the Next Step That Can Hold)
+	xColor			: BOOL;	// Color of the Product on the Table (TRUE = Blue)
 	
 	// Sequence Control
-	uiSequenceControlState		: UINT;		// Sequence Control State
+	uiSequenceControlState	: UINT;	// Table Position Check Step (Fault Detection Sequence)
 	
 	// Fault Detection
-	xTablePickupSensorFault		: BOOL;		// Table Pickup Sensor Fault
-	xTableBlueSensorFault		: BOOL;		// Table Blue Sensor Fault
-	xTableRedSensorFault		: BOOL;		// Table Red Sensor Fault
-	xTableGripperFault			: BOOL;		// Table Gripper Fault
-	xTableGripperAlwaysOnFault	: BOOL;		// Table Gripper Always on Fault
-	rtProductOnTableEntry		: R_TRIG;	// Product on Table Entry
+	xTablePickupSensorFault		: BOOL;		// Table Pickup Position Sensor Fault (TRUE = Fault)
+	xTableBlueSensorFault		: BOOL;		// Table Blue Drop Position Sensor Fault (TRUE = Fault)
+	xTableRedSensorFault		: BOOL;		// Table Red Drop Position Sensor Fault (TRUE = Fault)
+	xTableGripperFault			: BOOL;		// Table Gripper Did Not Pick the Product (TRUE = Fault)
+	xTableGripperAlwaysOnFault	: BOOL;		// Table Gripper Sensor Stuck at TRUE (TRUE = Fault)
+	rtProductOnTableEntry		: R_TRIG;	// Rising Edge of the Table Entry Product Sensor
 	
 END_VAR
 
