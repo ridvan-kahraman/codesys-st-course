@@ -448,7 +448,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Request (From PRG_Main)</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Request (From PRG_MainProgramModular)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="i_xStop">
@@ -456,7 +456,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop Request (From PRG_Main)</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop Request (From PRG_MainProgramModular)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="i_xHold">
@@ -464,7 +464,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold Request (From PRG_Main)</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold Request (From PRG_MainProgramModular)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="i_xEmergency">
@@ -472,7 +472,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Stop Active (From PRG_Main, TRUE = Stop)</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Stop Pressed (From StationCall_Action, TRUE = Stop)</xhtml>
                       </documentation>
                     </variable>
                   </inputVars>
@@ -482,7 +482,7 @@
                         <derived name="EN_StationState" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Station State (Read by PRG_Main)</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Station State (Read by PRG_MainProgramModular)</xhtml>
                       </documentation>
                     </variable>
                   </outputVars>
@@ -721,7 +721,7 @@ END_IF</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Request (From PRG_Main)</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Request (From PRG_MainProgramModular)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="i_xStop">
@@ -729,7 +729,7 @@ END_IF</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop Request (From PRG_Main)</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop Request (From PRG_MainProgramModular)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="i_xHold">
@@ -737,7 +737,7 @@ END_IF</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold Request (From PRG_Main)</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold Request (From PRG_MainProgramModular)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="i_xEmergency">
@@ -745,7 +745,7 @@ END_IF</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Stop Active (From PRG_Main, TRUE = Stop)</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Stop Pressed (From StationCall_Action, TRUE = Stop)</xhtml>
                       </documentation>
                     </variable>
                   </inputVars>
@@ -755,7 +755,7 @@ END_IF</xhtml>
                         <derived name="EN_StationState" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Station State (Read by PRG_Main)</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Station State (Read by PRG_MainProgramModular)</xhtml>
                       </documentation>
                     </variable>
                   </outputVars>
@@ -3441,7 +3441,7 @@ END_IF</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Request (From PRG_Main)</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Request (From PRG_MainProgramModular)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="i_xStop">
@@ -3449,7 +3449,7 @@ END_IF</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop Request (From PRG_Main)</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop Request (From PRG_MainProgramModular)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="i_xHold">
@@ -3457,7 +3457,7 @@ END_IF</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold Request (From PRG_Main)</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold Request (From PRG_MainProgramModular)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="i_xEmergency">
@@ -3465,7 +3465,7 @@ END_IF</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Stop Active (From PRG_Main, TRUE = Stop)</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Stop Pressed (From StationCall_Action, TRUE = Stop)</xhtml>
                       </documentation>
                     </variable>
                   </inputVars>
@@ -3475,7 +3475,7 @@ END_IF</xhtml>
                         <derived name="EN_StationState" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Station State (Read by PRG_Main)</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Station State (Read by PRG_MainProgramModular)</xhtml>
                       </documentation>
                     </variable>
                   </outputVars>
@@ -3685,7 +3685,7 @@ END_IF</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Request (From PRG_Main)</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Request (From PRG_MainProgramModular)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="i_xStop">
@@ -3693,7 +3693,7 @@ END_IF</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop Request (From PRG_Main)</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop Request (From PRG_MainProgramModular)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="i_xHold">
@@ -3701,7 +3701,7 @@ END_IF</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold Request (From PRG_Main)</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold Request (From PRG_MainProgramModular)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="i_xEmergency">
@@ -3709,7 +3709,7 @@ END_IF</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Stop Active (From PRG_Main, TRUE = Stop)</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Stop Pressed (From StationCall_Action, TRUE = Stop)</xhtml>
                       </documentation>
                     </variable>
                   </inputVars>
@@ -3719,7 +3719,7 @@ END_IF</xhtml>
                         <derived name="EN_StationState" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Station State (Read by PRG_Main)</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Station State (Read by PRG_MainProgramModular)</xhtml>
                       </documentation>
                     </variable>
                   </outputVars>
@@ -3907,7 +3907,7 @@ END_IF</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Request (From PRG_Main)</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Request (From PRG_MainProgramModular)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="i_xStop">
@@ -3915,7 +3915,7 @@ END_IF</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop Request (From PRG_Main)</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop Request (From PRG_MainProgramModular)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="i_xHold">
@@ -3923,7 +3923,7 @@ END_IF</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold Request (From PRG_Main)</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hold Request (From PRG_MainProgramModular)</xhtml>
                       </documentation>
                     </variable>
                     <variable name="i_xEmergency">
@@ -3931,7 +3931,7 @@ END_IF</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Stop Active (From PRG_Main, TRUE = Stop)</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Stop Pressed (From StationCall_Action, TRUE = Stop)</xhtml>
                       </documentation>
                     </variable>
                   </inputVars>
@@ -3941,7 +3941,7 @@ END_IF</xhtml>
                         <derived name="EN_StationState" />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Station State (Read by PRG_Main)</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Station State (Read by PRG_MainProgramModular)</xhtml>
                       </documentation>
                     </variable>
                   </outputVars>

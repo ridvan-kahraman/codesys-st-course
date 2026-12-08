@@ -392,330 +392,308 @@ END_IF
 
 IF GVL_Main.g_iPiston1DeviceFault = INT#0 THEN
 	
-	sPiston1FaultString := '';
+	sPiston1FaultString := 'No Fault';
 	
 ELSIF GVL_Main.g_iPiston1DeviceFault = INT#10 THEN
 	
-	sPiston1FaultString := '';
+	sPiston1FaultString := 'Enable Feedback Fault';
 	
 ELSIF GVL_Main.g_iPiston1DeviceFault = INT#20 THEN
 	
-	sPiston1FaultString	:= '';
+	sPiston1FaultString	:= 'Disable Feedback Fault';
 	
 ELSIF GVL_Main.g_iPiston1DeviceFault = INT#30 THEN
 	
-	sPiston1FaultString	:= '';
+	sPiston1FaultString	:= 'Actuator Fault';
 	
 ELSIF GVL_Main.g_iPiston1DeviceFault = INT#40 THEN
 	
-	sPiston1FaultString	:= '';
+	sPiston1FaultString	:= 'Generic Fault';
 	
 END_IF
 
 IF GVL_Main.g_iPiston2DeviceFault = INT#0 THEN
 	
-	sPiston2FaultString := '';
+	sPiston2FaultString := 'No Fault';
 	
 ELSIF GVL_Main.g_iPiston2DeviceFault = INT#10 THEN
 	
-	sPiston2FaultString := '';
+	sPiston2FaultString := 'Enable Feedback Fault';
 	
 ELSIF GVL_Main.g_iPiston2DeviceFault = INT#20 THEN
 	
-	sPiston2FaultString	:= '';
+	sPiston2FaultString	:= 'Disable Feedback Fault';
 	
 ELSIF GVL_Main.g_iPiston2DeviceFault = INT#30 THEN
 	
-	sPiston2FaultString	:= '';
+	sPiston2FaultString	:= 'Actuator Fault';
 	
 ELSIF GVL_Main.g_iPiston2DeviceFault = INT#40 THEN
 	
-	sPiston2FaultString	:= '';
+	sPiston2FaultString	:= 'Generic Fault';
 	
 END_IF
 
 IF GVL_Main.g_iPiston3DeviceFault = INT#0 THEN
 	
-	sPiston3FaultString := '';
+	sPiston3FaultString := 'No Fault';
 	
 ELSIF GVL_Main.g_iPiston3DeviceFault = INT#10 THEN
 	
-	sPiston3FaultString := '';
+	sPiston3FaultString := 'Enable Feedback Fault';
 	
 ELSIF GVL_Main.g_iPiston3DeviceFault = INT#20 THEN
 	
-	sPiston3FaultString	:= '';
+	sPiston3FaultString	:= 'Disable Feedback Fault';
 	
 ELSIF GVL_Main.g_iPiston3DeviceFault = INT#30 THEN
 	
-	sPiston3FaultString	:= '';
+	sPiston3FaultString	:= 'Actuator Fault';
 	
 ELSIF GVL_Main.g_iPiston3DeviceFault = INT#40 THEN
 	
-	sPiston3FaultString	:= '';
+	sPiston3FaultString	:= 'Generic Fault';
 	
 END_IF
 
 IF GVL_Main.g_iPiston4DeviceFault = INT#0 THEN
 	
-	sPiston4FaultString := '';
+	sPiston4FaultString := 'No Fault';
 	
 ELSIF GVL_Main.g_iPiston4DeviceFault = INT#10 THEN
 	
-	sPiston4FaultString := '';
+	sPiston4FaultString := 'Enable Feedback Fault';
 	
 ELSIF GVL_Main.g_iPiston4DeviceFault = INT#20 THEN
 	
-	sPiston4FaultString	:= '';
+	sPiston4FaultString	:= 'Disable Feedback Fault';
 	
 ELSIF GVL_Main.g_iPiston4DeviceFault = INT#30 THEN
 	
-	sPiston4FaultString	:= '';
+	sPiston4FaultString	:= 'Actuator Fault';
 	
 ELSIF GVL_Main.g_iPiston4DeviceFault = INT#40 THEN
 	
-	sPiston4FaultString	:= '';
+	sPiston4FaultString	:= 'Generic Fault';
 	
 END_IF
 
 IF GVL_Main.g_iPiston5DeviceFault = INT#0 THEN
 	
-	sPiston5FaultString := '';
+	sPiston5FaultString := 'No Fault';
 	
 ELSIF GVL_Main.g_iPiston5DeviceFault = INT#10 THEN
 	
-	sPiston5FaultString := '';
+	sPiston5FaultString := 'Enable Feedback Fault';
 	
 ELSIF GVL_Main.g_iPiston5DeviceFault = INT#20 THEN
 	
-	sPiston5FaultString	:= '';
+	sPiston5FaultString	:= 'Disable Feedback Fault';
 	
 ELSIF GVL_Main.g_iPiston5DeviceFault = INT#30 THEN
 	
-	sPiston5FaultString	:= '';
+	sPiston5FaultString	:= 'Actuator Fault';
 	
 ELSIF GVL_Main.g_iPiston5DeviceFault = INT#40 THEN
 	
-	sPiston5FaultString	:= '';
+	sPiston5FaultString	:= 'Generic Fault';
 	
 END_IF
 
 IF GVL_Main.g_iPiston6DeviceFault = INT#0 THEN
 	
-	sPiston6FaultString := '';
+	sPiston6FaultString := 'No Fault';
 	
 ELSIF GVL_Main.g_iPiston6DeviceFault = INT#10 THEN
 	
-	sPiston6FaultString := '';
+	sPiston6FaultString := 'Enable Feedback Fault';
 	
 ELSIF GVL_Main.g_iPiston6DeviceFault = INT#20 THEN
 	
-	sPiston6FaultString	:= '';
+	sPiston6FaultString	:= 'Disable Feedback Fault';
 	
 ELSIF GVL_Main.g_iPiston6DeviceFault = INT#30 THEN
 	
-	sPiston6FaultString	:= '';
+	sPiston6FaultString	:= 'Actuator Fault';
 	
 ELSIF GVL_Main.g_iPiston6DeviceFault = INT#40 THEN
 	
-	sPiston6FaultString	:= '';
+	sPiston6FaultString	:= 'Generic Fault';
 	
 END_IF
 
 IF GVL_Main.g_iPiston7DeviceFault = INT#0 THEN
 	
-	sPiston7FaultString := '';
+	sPiston7FaultString := 'No Fault';
 	
 ELSIF GVL_Main.g_iPiston7DeviceFault = INT#10 THEN
 	
-	sPiston7FaultString := '';
+	sPiston7FaultString := 'Enable Feedback Fault';
 	
 ELSIF GVL_Main.g_iPiston7DeviceFault = INT#20 THEN
 	
-	sPiston7FaultString	:= '';
+	sPiston7FaultString	:= 'Disable Feedback Fault';
 	
 ELSIF GVL_Main.g_iPiston7DeviceFault = INT#30 THEN
 	
-	sPiston7FaultString	:= '';
+	sPiston7FaultString	:= 'Actuator Fault';
 	
 ELSIF GVL_Main.g_iPiston7DeviceFault = INT#40 THEN
 	
-	sPiston7FaultString	:= '';
+	sPiston7FaultString	:= 'Generic Fault';
 	
 END_IF
 
 IF GVL_Main.g_iPiston1DeviceState = INT#0 THEN
 	
-	sPiston1StateString := '';
+	sPiston1StateString := 'Off';
 	
 ELSIF GVL_Main.g_iPiston1DeviceState = INT#10 THEN
 	
-	sPiston1StateString := '';
+	sPiston1StateString := 'Disabled';
 	
 ELSIF GVL_Main.g_iPiston1DeviceState = INT#20 THEN
 	
-	sPiston1StateString	:= '';
+	sPiston1StateString	:= 'Enabling';
 	
 ELSIF GVL_Main.g_iPiston1DeviceState = INT#30 THEN
 	
-	sPiston1StateString	:= '';
+	sPiston1StateString	:= 'Enabled';
 	
 ELSIF GVL_Main.g_iPiston1DeviceState = INT#40 THEN
 	
-	sPiston1StateString	:= '';
-	
-END_IF
-
-IF GVL_Main.g_iPiston1DeviceState = INT#0 THEN
-	
-	sPiston1StateString := '';
-	
-ELSIF GVL_Main.g_iPiston1DeviceState = INT#10 THEN
-	
-	sPiston1StateString := '';
-	
-ELSIF GVL_Main.g_iPiston1DeviceState = INT#20 THEN
-	
-	sPiston1StateString	:= '';
-	
-ELSIF GVL_Main.g_iPiston1DeviceState = INT#30 THEN
-	
-	sPiston1StateString	:= '';
-	
-ELSIF GVL_Main.g_iPiston1DeviceState = INT#40 THEN
-	
-	sPiston1StateString	:= '';
+	sPiston1StateString	:= 'Disabling';
 	
 END_IF
 
 IF GVL_Main.g_iPiston2DeviceState = INT#0 THEN
 	
-	sPiston2StateString := '';
+	sPiston2StateString := 'Off';
 	
 ELSIF GVL_Main.g_iPiston2DeviceState = INT#10 THEN
 	
-	sPiston2StateString := '';
+	sPiston2StateString := 'Disabled';
 	
 ELSIF GVL_Main.g_iPiston2DeviceState = INT#20 THEN
 	
-	sPiston2StateString	:= '';
+	sPiston2StateString	:= 'Enabling';
 	
 ELSIF GVL_Main.g_iPiston2DeviceState = INT#30 THEN
 	
-	sPiston2StateString	:= '';
+	sPiston2StateString	:= 'Enabled';
 	
 ELSIF GVL_Main.g_iPiston2DeviceState = INT#40 THEN
 	
-	sPiston2StateString	:= '';
+	sPiston2StateString	:= 'Disabling';
 	
 END_IF
 
 IF GVL_Main.g_iPiston3DeviceState = INT#0 THEN
 	
-	sPiston3StateString := '';
+	sPiston3StateString := 'Off';
 	
 ELSIF GVL_Main.g_iPiston3DeviceState = INT#10 THEN
 	
-	sPiston3StateString := '';
+	sPiston3StateString := 'Disabled';
 	
 ELSIF GVL_Main.g_iPiston3DeviceState = INT#20 THEN
 	
-	sPiston3StateString	:= '';
+	sPiston3StateString	:= 'Enabling';
 	
 ELSIF GVL_Main.g_iPiston3DeviceState = INT#30 THEN
 	
-	sPiston3StateString	:= '';
+	sPiston3StateString	:= 'Enabled';
 	
 ELSIF GVL_Main.g_iPiston3DeviceState = INT#40 THEN
 	
-	sPiston3StateString	:= '';
+	sPiston3StateString	:= 'Disabling';
 	
 END_IF
 
 IF GVL_Main.g_iPiston4DeviceState = INT#0 THEN
 	
-	sPiston4StateString := '';
+	sPiston4StateString := 'Off';
 	
 ELSIF GVL_Main.g_iPiston4DeviceState = INT#10 THEN
 	
-	sPiston4StateString := '';
+	sPiston4StateString := 'Disabled';
 	
 ELSIF GVL_Main.g_iPiston4DeviceState = INT#20 THEN
 	
-	sPiston4StateString	:= '';
+	sPiston4StateString	:= 'Enabling';
 	
 ELSIF GVL_Main.g_iPiston4DeviceState = INT#30 THEN
 	
-	sPiston4StateString	:= '';
+	sPiston4StateString	:= 'Enabled';
 	
 ELSIF GVL_Main.g_iPiston4DeviceState = INT#40 THEN
 	
-	sPiston4StateString	:= '';
+	sPiston4StateString	:= 'Disabling';
 	
 END_IF
 
 IF GVL_Main.g_iPiston5DeviceState = INT#0 THEN
 	
-	sPiston5StateString := '';
+	sPiston5StateString := 'Off';
 	
 ELSIF GVL_Main.g_iPiston5DeviceState = INT#10 THEN
 	
-	sPiston5StateString := '';
+	sPiston5StateString := 'Disabled';
 	
 ELSIF GVL_Main.g_iPiston5DeviceState = INT#20 THEN
 	
-	sPiston5StateString	:= '';
+	sPiston5StateString	:= 'Enabling';
 	
 ELSIF GVL_Main.g_iPiston5DeviceState = INT#30 THEN
 	
-	sPiston5StateString	:= '';
+	sPiston5StateString	:= 'Enabled';
 	
 ELSIF GVL_Main.g_iPiston5DeviceState = INT#40 THEN
 	
-	sPiston5StateString	:= '';
+	sPiston5StateString	:= 'Disabling';
 	
 END_IF
 
 IF GVL_Main.g_iPiston6DeviceState = INT#0 THEN
 	
-	sPiston6StateString := '';
+	sPiston6StateString := 'Off';
 	
 ELSIF GVL_Main.g_iPiston6DeviceState = INT#10 THEN
 	
-	sPiston6StateString := '';
+	sPiston6StateString := 'Disabled';
 	
 ELSIF GVL_Main.g_iPiston6DeviceState = INT#20 THEN
 	
-	sPiston6StateString	:= '';
+	sPiston6StateString	:= 'Enabling';
 	
 ELSIF GVL_Main.g_iPiston6DeviceState = INT#30 THEN
 	
-	sPiston6StateString	:= '';
+	sPiston6StateString	:= 'Enabled';
 	
 ELSIF GVL_Main.g_iPiston6DeviceState = INT#40 THEN
 	
-	sPiston6StateString	:= '';
+	sPiston6StateString	:= 'Disabling';
 	
 END_IF
 
 IF GVL_Main.g_iPiston7DeviceState = INT#0 THEN
 	
-	sPiston7StateString := '';
+	sPiston7StateString := 'Off';
 	
 ELSIF GVL_Main.g_iPiston7DeviceState = INT#10 THEN
 	
-	sPiston7StateString := '';
+	sPiston7StateString := 'Disabled';
 	
 ELSIF GVL_Main.g_iPiston7DeviceState = INT#20 THEN
 	
-	sPiston7StateString	:= '';
+	sPiston7StateString	:= 'Enabling';
 	
 ELSIF GVL_Main.g_iPiston7DeviceState = INT#30 THEN
 	
-	sPiston7StateString	:= '';
+	sPiston7StateString	:= 'Enabled';
 	
 ELSIF GVL_Main.g_iPiston7DeviceState = INT#40 THEN
 	
-	sPiston7StateString	:= '';
+	sPiston7StateString	:= 'Disabling';
 	
 END_IF

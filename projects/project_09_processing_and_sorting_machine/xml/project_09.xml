@@ -1100,7 +1100,7 @@
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Stop Active (From PRG_Main, TRUE = Stop)</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Stop Or Active Alarm (From StationCall_Action, TRUE = Stop)</xhtml>
                       </documentation>
                     </variable>
                   </inputVars>
@@ -1920,7 +1920,7 @@ END_CASE</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Stop Active (From PRG_Main, TRUE = Stop)</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Stop Or Active Alarm (From StationCall_Action, TRUE = Stop)</xhtml>
                       </documentation>
                     </variable>
                   </inputVars>
@@ -2206,7 +2206,7 @@ GVL_SignalManagement.g_fbSignalManagement(
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Stop Active (From PRG_Main, TRUE = Stop)</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Stop Or Active Alarm (From StationCall_Action, TRUE = Stop)</xhtml>
                       </documentation>
                     </variable>
                   </inputVars>
@@ -9359,7 +9359,7 @@ END_IF</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Stop Active (From PRG_Main, TRUE = Stop)</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Stop Or Active Alarm (From StationCall_Action, TRUE = Stop)</xhtml>
                       </documentation>
                     </variable>
                   </inputVars>
@@ -9925,7 +9925,7 @@ END_IF</xhtml>
                         <BOOL />
                       </type>
                       <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Stop Active (From PRG_Main, TRUE = Stop)</xhtml>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Stop Or Active Alarm (From StationCall_Action, TRUE = Stop)</xhtml>
                       </documentation>
                     </variable>
                   </inputVars>

@@ -18,7 +18,7 @@ VAR_INPUT
 	i_xStart		: BOOL;	// Start Request (From PRG_Main)
 	i_xStop			: BOOL;	// Stop Request (From PRG_Main)
 	i_xHold			: BOOL;	// Hold Request (From PRG_Main)
-	i_xEmergency	: BOOL;	// Emergency Stop Active (From PRG_Main, TRUE = Stop)
+	i_xEmergency	: BOOL;	// Emergency Stop Or Device Fault (From StationCall_Action, TRUE = Stop)
 	
 END_VAR
 

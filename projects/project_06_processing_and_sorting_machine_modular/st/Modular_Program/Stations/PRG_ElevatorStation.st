@@ -15,17 +15,17 @@ PROGRAM PRG_ElevatorStation
 VAR_INPUT
 	
 	// Station Commands
-	i_xStart		: BOOL;	// Start Request (From PRG_Main)
-	i_xStop			: BOOL;	// Stop Request (From PRG_Main)
-	i_xHold			: BOOL;	// Hold Request (From PRG_Main)
-	i_xEmergency	: BOOL;	// Emergency Stop Active (From PRG_Main, TRUE = Stop)
+	i_xStart		: BOOL;	// Start Request (From PRG_MainProgramModular)
+	i_xStop			: BOOL;	// Stop Request (From PRG_MainProgramModular)
+	i_xHold			: BOOL;	// Hold Request (From PRG_MainProgramModular)
+	i_xEmergency	: BOOL;	// Emergency Stop Pressed (From StationCall_Action, TRUE = Stop)
 	
 END_VAR
 
 VAR_OUTPUT
 	
 	// Station Status
-	o_eStationState	: EN_StationState;	// Station State (Read by PRG_Main)
+	o_eStationState	: EN_StationState;	// Station State (Read by PRG_MainProgramModular)
 	
 END_VAR
 
