@@ -24,7 +24,7 @@
 *.cmd       text eol=crlf
 *.ps1       text eol=crlf
 
-# ST Export (Written by st_tool.py export With LF)
+# ST Export (LF)
 *.st        text eol=lf
 *.typ       text eol=lf
 
