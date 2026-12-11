@@ -81,3 +81,5 @@ All code follows one Structured Text standard:
 ## License
 
 [MIT](LICENSE) © 2026 Ridvan Kahraman
+
+CODESYS and its libraries, device descriptions and runtime components are not covered by this license. See [NOTICE](NOTICE).

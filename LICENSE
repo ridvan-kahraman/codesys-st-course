@@ -19,10 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Third-party components are not covered by this license. CODESYS, the CODESYS
-libraries, device descriptions and runtime components referenced or used by
-the course examples are the property of CODESYS GmbH (3S-Smart Software
-Solutions) and remain under their own license terms.
