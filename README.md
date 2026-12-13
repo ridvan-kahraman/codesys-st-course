@@ -4,6 +4,9 @@ Course material for PLC programming with CODESYS V3.5 and IEC 61131-3 Structured
 
 > **Not a Real Machine.** This is course and training material. The machines, their I/O, timings and alarms are invented scenarios for teaching. None of them was commissioned or run on a real machine.
 
+> [!NOTE]
+> GitHub has no IEC 61131-3 Structured Text highlighting, so `.st` files are mapped to Pascal, its closest relative. The "Pascal" label on each repo means Structured Text.
+
 > **Not a Safety Design.** Emergency stop buttons and interlocks in these projects only show how a program reacts to them. A real emergency stop belongs in a hardwired safety chain (safety relay or safety PLC). This code is not a safety design and does not replace a risk assessment.
 
 ## Requirements
