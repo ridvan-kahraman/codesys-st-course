@@ -21,7 +21,7 @@ Course material for PLC programming with CODESYS V3.5 and IEC 61131-3 Structured
 ```
 examples/ex_NN_<topic>/       One Language Feature Per Project
 projects/project_NN_<name>/   Complete Machine Programs
-    <name>.project            The CODESYS Project (Open This One)
+    src/                      The CODESYS Project: Open <name>.project
     st/                       The Code as Plain .st Text, One File Per Object
     xml/                      The Same Project as PLCopenXML
 ```
